@@ -33,8 +33,12 @@ def vectors(cells):
 
 @lru_cache(maxsize=1)
 def atlas():
-    """Do not infer status when the corresponding art is absent."""
-    return None
+    from vision_reference import bank, vectors
+    if not bank():
+        return None
+    names = bank()["conditions"].tolist()
+    wanted = np.array([i for i, key in enumerate(names) if key in WANTED])
+    return names, vectors("states"), wanted
 
 
 def locate(frame, seats, bank):

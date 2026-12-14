@@ -69,6 +69,13 @@ def menu_reference(owner):
     return result
 
 
+def icon_levels(ref):
+    if "mean_level" in ref:
+        return ref["mean_level"], ref["bright_level"]
+    patch = np.frombuffer(base64.b64decode(ref["luma_grid_b64"]), np.uint8).reshape(32,32)[7:25,7:25]
+    return patch.mean(), np.percentile(patch, 90)
+
+
 class SkillMenu:
     def __init__(self):
         self.art=None
@@ -127,11 +134,11 @@ class SkillMenu:
         for i,ref in enumerate(self.art.rows):
             if (ref["owner"],ref["name"])!=(owner,name):
                 continue
-            ref_gray=np.frombuffer(base64.b64decode(ref["luma_grid_b64"]),np.uint8).reshape(32,32)[7:25,7:25]
+            mean, bright = icon_levels(ref)
             for offset in (3,0,6):
                 crop=area[offset:offset+31]
-                if (crop.mean()>=.70*ref_gray.mean() and (self.art.references[i] @ _vector(crop)).max()>=.78
-                        and np.percentile(crop,90)>=.70*np.percentile(ref_gray,90)):
+                if (crop.mean()>=.70*mean and (self.art.references[i] @ _vector(crop)).max()>=.78
+                        and np.percentile(crop,90)>=.70*bright):
                     return True
         return False
 
@@ -168,8 +175,8 @@ class SkillMenu:
             second = max((x for x,r in zip(col,self.art.rows) if r["owner"]!=owner),default=0.)
             if col[best] < .75 or col[best]-second < .045:
                 continue
-            gray = np.frombuffer(base64.b64decode(ref["luma_grid_b64"]),np.uint8).reshape(32,32)
-            dark = bool(crops[slot-1].mean() < .56*gray[7:25,7:25].mean())
+            mean, _ = icon_levels(ref)
+            dark = bool(crops[slot-1].mean() < .56*mean)
             hits.setdefault(owner,{})[icon] = (slot, name, float(col[best]), dark)
         winners = [(n,h) for n,h in hits.items() if len(h)>=2 and max(v[2] for v in h.values())>=.84]
         required = 2
@@ -219,8 +226,8 @@ class SkillMenu:
             if col[best]<.82 or col[best]-other<.075 or menu_reference(owner).get(name,{}).get("slot")!=slot:
                 continue
             hits.setdefault(owner,{})[name]=str(slot)
-            ref_gray=np.frombuffer(base64.b64decode(ref["luma_grid_b64"]),np.uint8).reshape(32,32)
-            if crops[slot-1].mean()<.56*ref_gray[7:25,7:25].mean():
+            mean, _ = icon_levels(ref)
+            if crops[slot-1].mean()<.56*mean:
                 dark.setdefault(owner,[]).append(slot)
         candidates=[(key,n,hits[n],3,tuple(dark.get(n,()))) for key,n in seats.items() if len(hits.get(n,{}))>=2]
         return candidates[0] if len(candidates)==1 else None
@@ -230,6 +237,8 @@ class SkillMenu:
             self.tried=True
             if catalog and DEFAULT_PATH.is_file() and OFFICIAL_PATH.is_file():
                 self.art=PublicSkillIcons(catalog)
+            elif catalog:
+                self.art = PublicSkillIcons.bundled(catalog)
 
     def identify(self, vision, frame, seats, badge=None, loadouts=None):
         """Identify the owner before reading its submenu. Never infer a seat from a shared kit alone."""

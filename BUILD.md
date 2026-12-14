@@ -12,6 +12,10 @@ $py = (Resolve-Path ..\alpha-build\Scripts\python.exe).Path
 
 如果源码位于 Git 仓库，检查器会读取暂存区。发布前先确认全部暂存的路径，使用 `check_opensource_clean.py --require-index` 检查索引。它无法替代对旧提交、来源许可及压缩包内容的检查。
 
+## 识别特征
+
+请保留仓库根目录的 `vision-signatures.npz`。检查器与运行时只接受版本内登记的固定长度和 SHA-256，使用 `allow_pickle=False` 加载。不要自行打包 `private` 或开发机的 `data`。构建前会验证特征完整性。压缩参考已随源码提供，从头重建这些参考需要另备相应的参考样本。
+
 ## 生成便携程序
 
 ```powershell

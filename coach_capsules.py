@@ -18,7 +18,8 @@ LAYOUTS = (
 @lru_cache(maxsize=1)
 def four_ko_ref():
     path=Path(__file__).with_name("coach_four_ko.npy")
-    return np.load(path,allow_pickle=False) if path.is_file() else None
+    from vision_reference import levels
+    return np.load(path,allow_pickle=False) if path.is_file() else levels("four_ko")
 
 
 def four_ko(frame):
@@ -261,7 +262,8 @@ class Formation:
 @lru_cache(maxsize=1)
 def first_ko_ref():
     path=Path(__file__).with_name("coach_first_ko.npy")
-    return np.load(path,allow_pickle=False) if path.is_file() else None
+    from vision_reference import levels
+    return np.load(path,allow_pickle=False) if path.is_file() else levels("first_ko")
 
 
 def ko_pair(frame,cards):
@@ -297,7 +299,8 @@ def ko_pair(frame,cards):
 @lru_cache(maxsize=1)
 def ko_badge_ref():
     path=Path(__file__).with_name("coach_ko_badge.npy")
-    return np.load(path,allow_pickle=False) if path.is_file() else None
+    from vision_reference import levels
+    return np.load(path,allow_pickle=False) if path.is_file() else levels("ko_badge")
 
 
 def ko_badges(frame):

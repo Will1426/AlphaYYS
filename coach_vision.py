@@ -582,8 +582,11 @@ class CoachReads:
                 if (name and len(keys)==1 and scores[i]>=.9 and row.get("actor") in (None,name)
                         and scores[i]-scores[labels!=name].max(initial=0.)>=.075):
                     found=(keys[0],name)
-            if not found and not self.menu.art:
-                found=self.queue_faces.draft_holder(frame,row,candidates)
+            local = self.queue_faces.draft_holder(frame, row, candidates)
+            if found and local and found != local:
+                found = None
+            else:
+                found = found or local
             old=self.holder_probe
             self.holder_probe=(turn,stamp,found,button_patches(frame))
             if (found and old and old[0]==turn and old[2]==found and 0<stamp-old[1]<=.85

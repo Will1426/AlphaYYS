@@ -1,6 +1,7 @@
 # Public checkout is deliberately allowlisted. Everything generated locally stays local.
 /*
 !/.gitignore
+!/vision-signatures.npz
 !/*.py
 !/calculator_join.cs
 !/README.md

@@ -14,7 +14,10 @@ def _references():
     # 16x16 luminance features of the central 75% of each equipped icon.
     path = Path(__file__).with_name("coach_command_icons.npz")
     if not path.is_file():
-        return {}
+        from vision_reference import bank, levels
+        if not bank():
+            return {}
+        return dict(zip(bank()["commands"].tolist(), levels("centers").reshape(-1,3,16,16)))
     with np.load(path, allow_pickle=False) as data:
         blocks = data["features"].reshape(-1,3,16,16)
         return dict(zip(data["owners"].tolist(),blocks))

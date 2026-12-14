@@ -35,7 +35,7 @@ class Viewport:
         self.rect = rect or FULL
         self.candidate = None
         self.last_check = -10
-        self.models = _scales() if all((ROOT/"data"/name).is_file() for name in ("replay-ui.npz","viewport-anchors.npz")) else []
+        self.models = _scales() if not self.manual else []
         self.size = None
 
     def frame(self, image, seconds):
@@ -383,7 +383,8 @@ class Vision:
         self.hz=hz
         self.viewport=Viewport(rect)
         self.notices=[]
-        self.templates={}
+        from vision_reference import anchors
+        self.templates = dict(anchors())
         for name in ("replay-ui","viewport-anchors","live-ui"):
             path=ROOT/"data"/(name+".npz")
             if path.is_file():

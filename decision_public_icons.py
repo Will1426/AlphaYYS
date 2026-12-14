@@ -113,6 +113,17 @@ class PublicSkillIcons:
         self.references = np.asarray([_views(np.frombuffer(base64.b64decode(r["luma_grid_b64"]), np.uint8)
                                              .reshape(32, 32)) for r in self.rows], dtype=np.float32)
 
+    @classmethod
+    def bundled(cls, catalog):
+        from vision_reference import skill_data
+        rows, refs = skill_data()
+        if not rows:
+            return None
+        obj = cls.__new__(cls)
+        obj.catalog, obj.rows, obj.references = catalog, rows, refs
+        obj.verified_bank = True
+        return obj
+
     def _match(self, frames, button):
         x = button["x"]
         vectors = []
@@ -131,7 +142,7 @@ class PublicSkillIcons:
             return None
         row = self.rows[first]
         # Untranslated legacy art still competes for the runner-up margin.
-        if not row.get("name") or not row.get("owner") or not row.get("source_skill_id") or not row.get("sha256"):
+        if not row.get("name") or not row.get("owner") or not row.get("source_skill_id") or not (row.get("sha256") or getattr(self, "verified_bank", False)):
             return None
         return {"slot": button["slot"], "owner": row["owner"], "name": row["name"], "type": row["type"],
                 "score": round(float(median[first]), 3), "runner_score": round(float(median[second]), 3),

@@ -5,7 +5,11 @@ from functools import lru_cache
 
 @lru_cache(maxsize=1)
 def client_index():
-    return {}, {}
+    from vision_reference import bank
+    data = bank()
+    if not data:
+        return {}, {}
+    return dict.fromkeys(map(tuple, data["titles"].tolist())), dict(data["skins"].tolist())
 
 
 def portrait_owner(face):

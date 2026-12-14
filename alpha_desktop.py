@@ -34,12 +34,14 @@ def check_recognition(cpu=False):
         subprocess.run(cmd, cwd=ROOT, check=True, timeout=45,
                        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         report=json.loads((ROOT/'results/runtime-check.json').read_text('utf-8'))
+        if not report.get("references") or not all(report.get(k) for k in ("skills", "portraits", "soul_vectors", "anchors")):
+            return "识别特征未加载。请把新版完整解压到新目录，保留 _internal 文件夹。"
         reason=report.get('fallback')
         label=report['selected']
         if reason:
             label += f'（{reason}，已回退）'
         return (f"识屏自检通过 · {label} · 测试数字 3/3 · {report['digits_ms']} ms\n"
-                "已检查文字识别、采集组件和目录。未采集游戏画面，请在翻牌前打开参谋。")
+                f"已加载技能 {report['skills']} 条、角色 {report['portraits']} 条。未采集游戏画面。")
     except subprocess.TimeoutExpired:
         return '自检超时。请用兼容模式重试，并检查显卡驱动。'
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError):
@@ -90,7 +92,7 @@ class StartScreen:
                              disabledforeground='#a2b4b1',padx=px(19),pady=px(9),command=fn)
         hero=tk.Frame(root,bg=INK,padx=px(32),pady=px(20))
         hero.pack(fill='x')
-        label(hero,'ONMYOJI  STRATEGY     /     v0.1.2  ALPHA',12,GOLD,True).pack(anchor='w')
+        label(hero,'ONMYOJI  STRATEGY     /     v0.1.3  ALPHA',12,GOLD,True).pack(anchor='w')
         label(hero,'Alpha阴阳师',31,'white',True).pack(anchor='w',pady=(px(4),0))
         label(hero,'阴阳师实时斗技计算器    ·    御魂规划与对局参考',15,'#d3e3df').pack(anchor='w')
         body=tk.Frame(root,bg=PAPER,padx=px(32),pady=px(17))
@@ -138,7 +140,7 @@ class StartScreen:
         self.compat=tk.Checkbutton(body,text='兼容模式（下次启动用 CPU 识别文字）',variable=self.cpu,
                                    font=font(13),fg=MUTED,bg=PAPER,activebackground=PAPER,bd=0)
         self.compat.pack(anchor='w',pady=(px(6),0))
-        label(body,'请在翻牌前打开参谋。公开版不含私人识屏素材，识别不足时建议会留空。',13,MUTED).pack(anchor='w')
+        label(body,'请在翻牌前打开参谋，缺人时可手动补齐。认不准时建议会留空。',13,MUTED).pack(anchor='w')
         if (self.home/REPORT).is_file():
             self.summary.set('上次的顺序填空卡已保存在本机')
             self.message.set('库存有变化时，请重新导出后导入。')
@@ -285,7 +287,12 @@ def runtime_check(*, cpu_only=False):
         digits_ms=vision.ocr.verify_digits()
         cpu=CoachOCR('cpu')
         cpu(blank)
-        result=dict(kits=len(registry.names), tcl=window.tk.call('info','patchlevel'), drag=window.TkdndVersion,
+        from vision_reference import bank
+        vision.coach.menu.prepare(vision.catalog)
+        result=dict(references=bool(bank()), skills=len(vision.coach.menu.art.rows) if vision.coach.menu.art else 0,
+                    portraits=len(vision.icons.vectors) if vision.icons else 0,
+                    soul_vectors=len(vision.art.vectors), anchors=len(vision.templates),
+                    kits=len(registry.names), tcl=window.tk.call('info','patchlevel'), drag=window.TkdndVersion,
                     capture=hasattr(windows_capture,'WindowsCapture'), selected=vision.ocr.backend, cpu=cpu.backend,
                     digits_ms=digits_ms, fallback=vision.ocr.fallback_reason,
                     providers=get_available_providers(), catalog=vision.tracker is not None and vision.draft is not None,

@@ -66,6 +66,11 @@ class EquipmentArt:
                 views = native_inner_views(image)
                 self.names.extend([name] * len(views))
                 vectors.extend(views)
+        if not vectors and not exclude_video and Path(index) == INDEX:
+            from vision_reference import bank, vectors as signatures
+            if bank():
+                self.names = bank()["sets"]
+                vectors = signatures("soul")
         self.vectors=np.asarray(vectors,dtype=np.float32)
         self.names=np.asarray(self.names)
         self.classes=set(self.names)

@@ -13,7 +13,11 @@ from catalog import ROOT
 @lru_cache(maxsize=1)
 def _counter_eight():
     # Fixed denominator of the HUD counter, independent of the unit and video.
-    with np.load(Path(ROOT) / "data" / "replay-ui.npz") as templates:
+    from vision_reference import anchors
+    path = Path(ROOT) / "data" / "replay-ui.npz"
+    if not path.is_file():
+        return anchors().get("battle_orbs")
+    with np.load(path, allow_pickle=False) as templates:
         return templates["battle_orbs"]
 
 
@@ -47,7 +51,10 @@ def read_orbs(frame, recognizer=None):
               "anchor_xy": None, "ocr_text": None, "ocr_confidence": None}
     gray = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
     search = gray[448:480, 290:407]
-    score, where = cv.minMaxLoc(cv.matchTemplate(search, _counter_eight(), cv.TM_CCOEFF_NORMED))[1::2]
+    ref = _counter_eight()
+    if ref is None:
+        return result
+    score, where = cv.minMaxLoc(cv.matchTemplate(search, ref, cv.TM_CCOEFF_NORMED))[1::2]
     if score < .67:
         return result
     x, y = where[0] + 290, where[1] + 448

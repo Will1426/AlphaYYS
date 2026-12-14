@@ -93,6 +93,12 @@ class IconIndex:
                 if vector is not None:
                     vectors.append(vector)
                     names.append(name)
+        if not vectors and not exclude_video:
+            from vision_reference import bank, vectors as signatures
+            if bank():
+                self.names = bank()["people"]
+                self.vectors = signatures("card")
+                return
         self.vectors = np.array(vectors, dtype=np.float32)
         self.names = np.array(names)
 

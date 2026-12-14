@@ -32,13 +32,19 @@ def local_faces():
     if path.is_file():
         with np.load(path, allow_pickle=False) as bank:
             return {name: bank[name] for name in bank.files if bank[name].shape == (int(_MASK.sum())*3,)}
-    return {}
+    from vision_reference import bank
+    if not bank():
+        return {}
+    return dict(zip(bank()["local_labels"].tolist(), bank()["local_refs"].astype(np.float32) / 512))
 
 
 @lru_cache(maxsize=1)
 def client_faces():
-    """No secondary portraits in this distribution."""
-    return None
+    from vision_reference import bank, vectors
+    if not bank():
+        return None
+    # Anonymous portraits remain competitors, never positive identifications.
+    return bank()["rims"], vectors("rail")
 
 
 def client_name(frame, views):

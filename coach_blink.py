@@ -33,6 +33,10 @@ def commander_faces():
         with np.load(ref, allow_pickle=False) as f:
             out.update({n: f[n] for n in f.files if f[n].ndim == 2 and
                         f[n].shape[1] == int(_MASK.sum())*3 and len(f[n])})
+    else:
+        from vision_reference import bank as references
+        if references():
+            out["源赖光"] = references()["commander_refs"].astype(np.float32) / 512
     bank=client_faces()
     if bank is not None:
         labels, refs=bank

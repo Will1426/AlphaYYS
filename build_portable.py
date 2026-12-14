@@ -16,6 +16,9 @@ def main():
         raise SystemExit('打包需要 64 位 Windows Python')
     if (root/'private').exists() or (root/'data').exists() or (root/'results').exists():
         raise SystemExit('请从没有 personal data 的全新源码副本打包。')
+    from vision_reference import load, FILE
+    if not load(root / FILE):
+        raise SystemExit("识别特征文件不完整，请从完整源码重新构建。")
     os.chdir(root)
     work=output/'work'
     work.mkdir(parents=True,exist_ok=True)
@@ -33,7 +36,7 @@ def main():
           '--exclude-module=matplotlib','--exclude-module=pytest','--exclude-module=torch']
     for name in kits:
         args.append('--hidden-import=shikigami.'+name)
-    for path in (root/'offline-roster.json',root/'public-defaults.json',work/'kits.txt'):
+    for path in (root/'vision-signatures.npz',root/'offline-roster.json',root/'public-defaults.json',work/'kits.txt'):
         args.append(f'--add-data={path}{os.pathsep}.')
     for path in sorted(dnd.iterdir()):
         if path.suffix in ('.dll','.tcl'):

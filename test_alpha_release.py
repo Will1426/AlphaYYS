@@ -271,8 +271,14 @@ class ReleaseTests(unittest.TestCase):
         from coach_client_index import client_index,portrait_owner
         from coach_state_icons import atlas
         from coach_queue import client_faces
-        self.assertEqual(client_index(),({},{}))
-        self.assertIsNone(portrait_owner({'unit':'unknown'}))
-        self.assertIsNone(client_faces())
-        self.assertIsNone(atlas())
+        from unittest.mock import patch
+        readers = (client_index, client_faces, atlas)
+        for reader in readers:
+            reader.cache_clear()
+            self.addCleanup(reader.cache_clear)
+        with patch("vision_reference.bank", return_value={}):
+            self.assertEqual(client_index(),({},{}))
+            self.assertIsNone(portrait_owner({'unit':'unknown'}))
+            self.assertIsNone(client_faces())
+            self.assertIsNone(atlas())
 

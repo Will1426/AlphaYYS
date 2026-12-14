@@ -117,20 +117,28 @@ def _match(image, patch, bounds):
 
 def _scales(scales=None):
     data = Path(__file__).resolve().parent / "data"
-    with np.load(data / "replay-ui.npz") as ui, np.load(data / "viewport-anchors.npz") as extra:
-        pairs = [
-            ((402, 14), cv.cvtColor(ui["draft"], cv.COLOR_BGR2GRAY), (9, 7), extra["draft_back"]),
-            ((3, 2), cv.cvtColor(ui["gear"], cv.COLOR_BGR2GRAY), (675, 448), extra["gear_button"]),
-        ]
-        models = []
-        for xy, first, uv, second in pairs:
-            a = np.array(xy) + np.array(first.shape[::-1])/2
-            b = np.array(uv) + np.array(second.shape[::-1])/2
-            for s in np.arange(.64, 1.011, .03) if scales is None else scales:
-                patches = [cv.resize(t, None, fx=s, fy=s, interpolation=cv.INTER_AREA) for t in (first, second)]
-                slack = np.array(SIZE) * (1-s)
-                bounds = (*np.maximum(0, np.array(xy)*s-4), *(a*s + slack + np.array(first.shape[::-1])*s/2 + 5))
-                models.append((s, bounds, *patches, a, b))
+    paths = data / "replay-ui.npz", data / "viewport-anchors.npz"
+    if all(p.is_file() for p in paths):
+        with np.load(paths[0], allow_pickle=False) as a, np.load(paths[1], allow_pickle=False) as b:
+            ui, extra = dict(a), dict(b)
+    else:
+        from vision_reference import anchors
+        ui = extra = anchors()
+        if not ui:
+            return []
+    pairs = [
+        ((402, 14), cv.cvtColor(ui["draft"], cv.COLOR_BGR2GRAY), (9, 7), extra["draft_back"]),
+        ((3, 2), cv.cvtColor(ui["gear"], cv.COLOR_BGR2GRAY), (675, 448), extra["gear_button"]),
+    ]
+    models = []
+    for xy, first, uv, second in pairs:
+        a = np.array(xy) + np.array(first.shape[::-1])/2
+        b = np.array(uv) + np.array(second.shape[::-1])/2
+        for s in np.arange(.64, 1.011, .03) if scales is None else scales:
+            patches = [cv.resize(t, None, fx=s, fy=s, interpolation=cv.INTER_AREA) for t in (first, second)]
+            slack = np.array(SIZE) * (1-s)
+            bounds = (*np.maximum(0, np.array(xy)*s-4), *(a*s + slack + np.array(first.shape[::-1])*s/2 + 5))
+            models.append((s, bounds, *patches, a, b))
     return models
 
 

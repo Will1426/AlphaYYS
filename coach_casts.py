@@ -11,7 +11,8 @@ def glyph_bank():
     # High-pass text silhouettes in normalized viewport pixels, no player portraits.
     path=Path(__file__).with_name("coach_cast_text.npz")
     if not path.is_file():
-        return {}
+        from vision_reference import bank, levels
+        return {k[6:]: levels(k, 8) for k in bank() if k.startswith("glyph_")}
     with np.load(path,allow_pickle=False) as data:
         return {name:data[name] for name in data.files}
 
@@ -31,7 +32,9 @@ def banner(frame, name, bounds):
 def dream_icons():
     path=Path(__file__).with_name("coach_dream_icons.npz")
     if not path.is_file():
-        return ()
+        from vision_reference import levels
+        refs = levels("dream")
+        return () if refs is None else tuple(refs)
     with np.load(path,allow_pickle=False) as data:
         return tuple(data["refs"])
 
