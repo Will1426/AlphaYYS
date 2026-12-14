@@ -5,6 +5,7 @@ from itertools import combinations, combinations_with_replacement, product
 from math import ceil, floor, prod
 import numpy as np
 
+from import_inventory import SUPPORT_SETS
 from optimizer_inventory import FIELDS, STAT_NAMES, stat_sum, validate_six
 
 EPS = 1e-7
@@ -24,7 +25,7 @@ def target_sets(six, bonuses):
     if four is None:
         return None,None,None
     counts[four]-=4
-    pair=next((n for n,k in counts.items() if k==2),None)
+    pair=next((n for n,k in counts.items() if k==2 and n not in SUPPORT_SETS),None)
     return four,pair,PAIR_NAMES[bonuses[pair][0]] if pair in bonuses else pair
 
 

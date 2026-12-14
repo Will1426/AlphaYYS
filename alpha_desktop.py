@@ -48,7 +48,7 @@ class StartScreen:
         root.resizable(True,False)
         root.protocol('WM_DELETE_WINDOW', self.close)
         self.amount = tk.StringVar(root, value=str(DEFAULT_COUNT))
-        self.message = tk.StringVar(root, value='请选择平安志完整导出的 JSON 文件。')
+        self.message = tk.StringVar(root, value='支持平安志桌面版和 MuMu 版的全量导出 JSON。')
         self.summary = tk.StringVar(root, value='等待导入')
         # Use Windows native font scaling with an upper bound on short screens.
         scale = max(.68, min(1.65, root.winfo_fpixels('1i')/96,
@@ -66,7 +66,7 @@ class StartScreen:
                              disabledforeground='#a2b4b1',padx=px(19),pady=px(9),command=fn)
         hero=tk.Frame(root,bg=INK,padx=px(32),pady=px(20))
         hero.pack(fill='x')
-        label(hero,'ONMYOJI  STRATEGY     /     v0.1  ALPHA',12,GOLD,True).pack(anchor='w')
+        label(hero,'ONMYOJI  STRATEGY     /     v0.1.1  ALPHA',12,GOLD,True).pack(anchor='w')
         label(hero,'Alpha阴阳师',31,'white',True).pack(anchor='w',pady=(px(4),0))
         label(hero,'阴阳师实时斗技计算器    ·    御魂规划与对局参考',15,'#d3e3df').pack(anchor='w')
         body=tk.Frame(root,bg=PAPER,padx=px(32),pady=px(17))
@@ -167,8 +167,9 @@ class StartScreen:
         self.progress.start(12)
         def task():
             try:
-                result=prepare(file,n,root=self.home,progress=lambda s:self.mail.put(('status',s)))
-                self.mail.put(('ok',len(result)))
+                notices=[]
+                result=prepare(file,n,root=self.home,progress=lambda s:self.mail.put(('status',s)),notices=notices)
+                self.mail.put(('ok',(len(result),notices)))
             except Exception as err:
                 self.mail.put(('error',str(err) if isinstance(err,ValueError) else
                                f'请检查文件格式和目录写入权限（{type(err).__name__}）。'))
@@ -186,9 +187,10 @@ class StartScreen:
                 self.busy=False
                 self.controls()
                 if mode=='ok':
-                    self.recent=value
-                    self.summary.set(f'已生成 {value} 套  ·  {6*value} 件御魂互不重复')
-                    self.message.set('请按顺序核对后穿戴。条件不足时只展示通过校验的方案。')
+                    self.recent,notices=value
+                    self.summary.set(f'已生成 {self.recent} 套  ·  {6*self.recent} 件御魂互不重复')
+                    self.message.set(f'跳过 {len(notices)} 项，详见填空卡末尾。{notices[0]}' if notices else
+                                     '请按顺序核对后穿戴。条件不足时只展示通过校验的方案。')
                 else:
                     self.summary.set('本次未完成，已有方案保持不变')
                     self.message.set(value[:130])

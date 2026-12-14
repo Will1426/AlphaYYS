@@ -56,7 +56,8 @@ def snapshot_account(db, account=None):
     raise ValueError("须明确选择一个库存账号")
 
 
-def inventory_lineup_pool(path=PRIVATE_DB, *, account=None, physical=False, catalog=PUBLIC_DB, plan=None, registered_only=False):
+def inventory_lineup_pool(path=PRIVATE_DB, *, account=None, physical=False, catalog=PUBLIC_DB, plan=None, registered_only=False,
+                          on_invalid=None):
     """A verified plan for this snapshot takes precedence when constructing a coach roster."""
     if not Path(path).is_file():
         raise ValueError("未找到个人御魂库，请先导入自己的配装或用公开夹具测试。")
@@ -90,6 +91,7 @@ def inventory_lineup_pool(path=PRIVATE_DB, *, account=None, physical=False, cata
     for key, name in naked.items():
         if name in registry.names:
             instances.setdefault((key, name), [])
+    from import_inventory import SUPPORT_SETS
     pool = []
     for (key, name), equipped in instances.items():
         if registered_only and (name not in registry.names or key not in naked):
@@ -97,10 +99,20 @@ def inventory_lineup_pool(path=PRIVATE_DB, *, account=None, physical=False, cata
         if key not in naked and [s for s,_ in equipped] != [1,2,3,4,5,6]:
             continue
         if not name or any(not s for _,s in equipped):
-            raise ValueError("已穿戴实例含未映射的式神或御魂，请刷新目录")
+            if on_invalid is None:
+                raise ValueError("已穿戴实例含未映射的式神或御魂，请刷新目录")
+            on_invalid(key, name, "已穿戴未适配的套装")
+            continue
+        try:
+            panel = inventory_panel(key, path, account_key=account)
+        except ValueError:
+            if on_invalid is None:
+                raise
+            on_invalid(key, name, "导出面板缺项或属性值无效")
+            continue
         group = Counter(s for _,s in equipped)
-        soul = next((s for s,n in group.items() if n>=4), SCATTER)
-        pool.append(Worn(key,name,soul,inventory_panel(key,path,account_key=account)))
+        soul = next((s for s,n in group.items() if n>=4 and s not in SUPPORT_SETS), SCATTER)
+        pool.append(Worn(key,name,soul,panel))
     return tuple(sorted(pool,key=lambda h:(h.species,h.soul,-h.panel.speed,h.key)))
 
 

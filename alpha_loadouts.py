@@ -4,6 +4,7 @@ from dataclasses import replace
 from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import json
 import os
 import sqlite3
 
@@ -29,7 +30,7 @@ def allocate_cards(inventory, catalog, account, count, progress):
     choices = {w.key:w for w in inv.pool if w.key in audit}
     ordered = sorted(choices, key=lambda k: (priority(choices[k].species, True), choices[k].species,
                      tuple(-(v or 0) for v in audit[k]['levels']), k))
-    used, seen, cards, skipped = set(), set(), [], []
+    used, seen, cards, skipped = set(), set(), [], list(inv.warnings)
     for key in ordered:
         if len(cards) == count:
             break
@@ -80,12 +81,15 @@ article,header{padding:20px 24px;background:white;margin:14px 0;border-radius:14
 header{background:#143e42;color:#fff}strong{color:#086b62}em{font-style:normal;color:#ac4a20}
 b{display:inline-block;background:#e6f3ee;padding:2px 9px;border-radius:5px;margin-right:5px}
 footer{color:#586663;margin:20px 0} @media print{body{font-size:12px}header{color:#000}article{border:1px solid #ccc}}
-</style><header><small>ALPHA 阴阳师　 /　 LOCAL　 ·　 0.1</small>''',
+</style><header><small>ALPHA 阴阳师　 /　 LOCAL　 ·　 0.1.1</small>''',
               f'<h1>御魂顺序填空卡　{len(cards)} / {requested} 套</h1>',
               '<p>先保存游戏内原配装。计算按全部卸下后的库存，使用六星 +15、排除弃置。'
               '在游戏内计算器仅选未装备，清空数值限制，按序填写套装、二四六号位主属性和效果指标。'
               '每张先核对第 1 名的面板，再穿好这六件，继续下一张。</p>'
               '<p>如果不一致，先停下核对库存、锁定与筛选范围。不要跳卡或直接覆盖原预设。</p></header>']
+    if skipped:
+        chunks.append('<p><strong>有跳过项，请先核对。</strong> 排序只覆盖参与计算的库存。'
+                      '如有排除的御魂，游戏内结果可能不同。详情见页末。</p>')
     for c in cards:
         four = escape(c['four_filter'] or '不限')
         pair = escape(c['pair_filter'] or '不限')
@@ -107,8 +111,8 @@ footer{color:#586663;margin:20px 0} @media print{body{font-size:12px}header{colo
     return '\n'.join(chunks) + '</html>'
 
 
-def prepare(path, count=DEFAULT_COUNT, *, root=ROOT, progress=lambda text: None):
-    from import_inventory import import_file
+def prepare(path, count=DEFAULT_COUNT, *, root=ROOT, progress=lambda text: None, notices=None):
+    from import_inventory import ExportError, import_file
     if type(count) is not int or not 1 <= count <= 88:
         raise ValueError('套数请填写 1 到 88 之间的整数')
     root = Path(root)
@@ -125,10 +129,23 @@ def prepare(path, count=DEFAULT_COUNT, *, root=ROOT, progress=lambda text: None)
             snapshot = stage/'inventory.sqlite'
             try:
                 receipt = import_file(source, snapshot, catalog, include_account=True)
-            except (ValueError, KeyError, IndexError, TypeError, AttributeError, sqlite3.IntegrityError) as e:
-                raise ValueError('无法导入。请选择平安志完整的 mumu-snapshot-v1 JSON，检查文件是否完整、是否排除了御魂或式神。') from e
-            if receipt.get('unknown_sets'):
-                raise ValueError('导出包含未适配的套装，已停止计算，避免漏算套装属性。')
+            except ExportError:
+                raise
+            except json.JSONDecodeError as e:
+                raise ValueError(f'JSON 第 {e.lineno} 行第 {e.colno} 列无法解析。请确认文件已完整导出。') from e
+            except UnicodeDecodeError as e:
+                raise ValueError('文件编码不是 UTF-8。请选择平安志直接导出的 JSON。') from e
+            except KeyError as e:
+                key = e.args[0]
+                allowed = {'heroId', 'level', 'star', 'awake', 'attrs', 'skinfo', 'equips',
+                           'id', 'setId', 'slot', 'quality', 'equippedState', 'mainAttrType',
+                           'mainAttrValue', 'subAttributes', 'type', 'value'}
+                field = f' {key}' if key in allowed else ''
+                raise ValueError(f'缺少式神或御魂字段{field}，请用平安志重新全量导出。') from e
+            except sqlite3.IntegrityError as e:
+                raise ValueError('库存记录有重复项或非法槽位，请刷新穿戴数据后重新导出。') from e
+            except (ValueError, IndexError, TypeError, AttributeError, OverflowError) as e:
+                raise ValueError('式神、技能或御魂条目的结构异常，请更新平安志并重新全量导出。') from e
             account = receipt['account_key']
             cards, skipped = allocate_cards(snapshot, catalog, account, count, progress)
             with closing(sqlite3.connect(snapshot)) as db:
@@ -155,5 +172,7 @@ def prepare(path, count=DEFAULT_COUNT, *, root=ROOT, progress=lambda text: None)
                         else:
                             target.unlink(missing_ok=True)
                     raise
+    if notices is not None:
+        notices.extend(skipped)
     return cards
 

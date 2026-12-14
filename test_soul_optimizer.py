@@ -80,6 +80,30 @@ class AccountingTests(unittest.TestCase):
         self.assertEqual(base.panel(gearset, {}).hp, 1600)
         self.assertEqual(base.base[0], 1000)
 
+    def test_revision_changes_are_read_from_components_for_every_species(self):
+        old = Panel(11734, 3055, 384, 115, .1, 1.5)
+        for hp, atk, defense in [(11735, 3055, 384), (13785.1, 1876, 480.9), (16000, 2100, 500)]:
+            rows = dict(hp=(hp, 20, .15), attack=(atk, 0, 0), defense=(defense, 0, 0),
+                        speed=(115, 0, 0), crit_rate=(.1, 0, 0), crit_damage_bonus=(.5, 0, 0))
+            actual = Intrinsic.from_export(rows, Counter(hp_flat=20, hp_rate=.15), old)
+            self.assertEqual(actual.naked[:3], (hp, atk, defense))
+            self.assertEqual(actual.base, (hp, atk, defense))
+
+    def test_innate_rates_stack_without_scaling_gear_twice(self):
+        rows = dict(attack=(100, 0, .08), defense=(100, 0, .4), speed=(110, 0, 0),
+                    crit_rate=(.1, 0, 0), crit_damage_bonus=(.5, 0, 0))
+        stats = Counter(hp_flat=20, hp_rate=.25, defense_rate=.3)
+        for bonus in (0., .10, .15, .20):
+            rows["hp"] = (1000, 20, .25 + bonus)
+            base = Intrinsic.from_export(rows, stats, Panel(*BASE.naked))
+            self.assertEqual(base.base, (1000, 100, 100))
+            for value, expected in zip(base.naked, (1000 * (1 + bonus), 108, 110)):
+                self.assertAlmostEqual(value, expected)
+            self.assertAlmostEqual(base.contribution(Counter(hp_rate=.50))[0], 500)
+        for rate in (.16, .284916):
+            with self.assertRaisesRegex(ValueError, "生命加成"):
+                Intrinsic.from_export(dict(rows, hp=(1000, 20, rate)), stats, Panel(*BASE.naked))
+
     def test_readonly_ledger_gate_rejects_wrong_total_or_missing_piece_line(self):
         with TemporaryDirectory() as tmp:
             inv, cat = make_fixture(Path(tmp))

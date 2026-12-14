@@ -2,10 +2,11 @@
 from collections import Counter, defaultdict
 from contextlib import closing
 from dataclasses import astuple, dataclass
-from math import isclose
+from math import isclose, isfinite
 from pathlib import Path
 import sqlite3
 
+from import_inventory import SUPPORT_SETS
 from match_loadouts import inventory_lineup_pool, snapshot_account
 from soul_inference import Panel, catalog_panel
 
@@ -17,6 +18,18 @@ PAIR_TEXT = {"攻击加成15%": ("attack_rate", .15), "效果命中15%": ("effec
              "防御加成30%": ("defense_rate", .30)}
 STAT_NAMES = dict(zip(STATS, ("生命", "攻击", "防御", "速度", "暴击", "暴击伤害", "效果命中", "效果抵抗")))
 STAT_NAMES.update(hp_rate="生命加成", attack_rate="攻击加成", defense_rate="防御加成")
+
+
+PANEL_EPS = 1e-7
+PANEL_KEYS = ("hp", "attack", "defense", "speed", "crit_rate", "crit_damage_bonus")
+
+
+class PanelMismatch(ValueError):
+    """One unreliable instance, separate from errors affecting the whole inventory."""
+
+
+def _whole(value):
+    return isclose(value, round(value), rel_tol=0., abs_tol=PANEL_EPS)
 
 
 def readonly(path):
@@ -53,6 +66,8 @@ def stat_sum(items, bonuses):
         for _, stat, _, value in item.lines:
             result[stat] += float(value)
     for name, n in Counter(g.name for g in items).items():
+        if name in SUPPORT_SETS and n == 6:
+            raise PanelMismatch(f"{name}六件套加成尚未核验")
         if name in bonuses and n >= 2:
             stat, value = bonuses[name]
             result[stat] += value * (1 + int(n == 6))
@@ -65,33 +80,57 @@ class Intrinsic:
     naked: tuple  # eight gear-free stats, with awakening included
 
     @classmethod
-    def from_export(cls, breakdown, equipped, public, *, levelled=True):
-        rows = breakdown
-        naked, bases = [], []
-        for i, stat in enumerate(("hp", "attack", "defense", "speed", "crit_rate", "crit_damage_bonus")):
-            base, flat, rate = map(float, rows[stat])
+    def from_export(cls, breakdown, equipped, public, *, levelled=True, totals=None):
+        """Recover an instance from independent item lines and exported components.
+
+        The precise base is versioned by the snapshot. A rounded directory entry
+        can corroborate an innate bonus but must not override a newer base.
+        """
+        bases, naked = [], []
+        reference = astuple(public) if public is not None and levelled else None
+        for i, stat in enumerate(PANEL_KEYS):
+            base, flat, rate = map(float, breakdown[stat])
+            label = STAT_NAMES[STATS[i]]
             if i < 3:
                 bases.append(base)
-                innate_rate = rate - equipped[stat + "_rate"]
-                innate_flat = flat - equipped[STATS[i]]
-                recovered = base * (1 + innate_rate) + innate_flat
+                if base <= 0:
+                    raise PanelMismatch(f"{label}基础值无效")
+                extra = rate - equipped.get(stat + "_rate", 0.)
+                fixed = flat - equipped.get(STATS[i], 0.)
                 if levelled:
-                    published = (public.hp, public.attack, public.defense)[i]
-                    # Wiki display values are rounded (HP can differ by <2 points).
-                    # When the precise export base already includes awakening, do not
-                    # absorb a missing equipment line into a fictitious naked bonus.
-                    tolerance = (2., .51, .51)[i]
-                    if abs(base-published) <= tolerance:
-                        recovered = base
-                    elif abs(recovered-published) > tolerance:
-                        raise ValueError(f"觉醒裸值与目录冲突：{stat}，请检查词条/两件套")
-                naked.append(recovered)
+                    # A lost flat line must never become an innate attribute.
+                    if abs(fixed) > PANEL_EPS:
+                        raise PanelMismatch(f"{label}固定值与穿戴词条相差 {fixed:.5g}")
+                    fixed = 0.
+                    # Noise from a missing fractional roll must not turn into
+                    # an awakening bonus. Check non-integral rates independently.
+                    rounded = reference and abs(base * (1 + extra) - reference[i]) <= (2., .51, .51)[i]
+                    if extra < -PANEL_EPS or not (rounded or _whole(extra * 100)):
+                        raise PanelMismatch(f"{label}加成与穿戴词条或套装不符")
+                    if abs(extra) < 1e-12:
+                        extra = 0.
+                # Innate and equipment percentages share a denominator.
+                value = base * (1 + extra) + fixed
             else:
-                recovered = base * (1 + rate) + flat - equipped[STATS[i]] + int(i == 5)
-                naked.append((public.speed, public.crit, public.crit_damage)[i-3] if levelled else recovered)
-        # The export provides no naked/flat columns for hit or resistance. These
-        # innate stats come independently from the catalog, including SP passives.
-        return cls(tuple(bases), tuple(naked) + (public.effect_hit, public.effect_resist))
+                initial = base + int(i == 5)
+                extra = base * rate + flat - equipped.get(STATS[i], 0.)
+                value = initial + extra
+                if levelled and abs(extra) > PANEL_EPS:
+                    if extra < 0 or not (reference and isclose(value, reference[i], abs_tol=PANEL_EPS)):
+                        raise PanelMismatch(f"{label}额外加成无法从面板和御魂独立核对")
+                elif abs(extra) <= PANEL_EPS:
+                    value = initial
+            naked.append(value)
+        # Hit and resist have no independent breakdown. Prefer a naked copy
+        # or the catalog. Without either, only a zero remainder is unambiguous.
+        for i in (6, 7):
+            if public is not None:
+                naked.append(getattr(public, FIELDS[i]))
+            elif totals and abs(getattr(totals, FIELDS[i]) - equipped.get(STATS[i], 0.)) <= PANEL_EPS:
+                naked.append(0.)
+            else:
+                raise PanelMismatch(f"{STAT_NAMES[STATS[i]]}缺少可核验的基础值")
+        return cls(tuple(bases), tuple(naked))
 
     def contribution(self, stats):
         return tuple(stats.get(s, 0.) + (self.base[i] * stats.get(FIELDS[i] + "_rate", 0.) if i < 3 else 0.)
@@ -113,6 +152,7 @@ class Inventory:
     owners: dict
     bonuses: dict
     errors: dict
+    warnings: tuple = ()
 
     def eligible(self, team, mode):
         if mode not in ("A", "B"):
@@ -121,7 +161,14 @@ class Inventory:
 
 
 def load_inventory(path, catalog, account=None, *, registered_only=False):
-    pool = inventory_lineup_pool(path, account=account, physical=True, registered_only=registered_only)
+    warnings, rejected = [], set()
+
+    def reject(key, species, reason):
+        rejected.add(key)
+        warnings.append(f"{species} · {reason}，已跳过该实例及其现装")
+
+    pool = inventory_lineup_pool(path, account=account, physical=True, registered_only=registered_only,
+                                 on_invalid=reject if registered_only else None)
     with readonly(catalog) as db:
         if registered_only:
             known = {r[0] for r in db.execute("SELECT name FROM decision_unit")}
@@ -132,6 +179,8 @@ def load_inventory(path, catalog, account=None, *, registered_only=False):
         hero_rows = db.execute("SELECT hero_key,catalog_name,level,awakened FROM hero_instance WHERE account_key=?", (account,)).fetchall()
         owner_names = {k: name for k, name, _, _ in hero_rows}
         levelled = {k: level == 40 and bool(awake) for k, _, level, awake in hero_rows}
+        unknown = {r[0] for r in db.execute(
+            "SELECT soul_key FROM soul WHERE account_key=? AND catalog_name IS NULL", (account,))}
         lines = defaultdict(list)
         for key, kind, stat, unit, value in db.execute(
                 "SELECT soul_key,kind,stat_type,unit,value FROM soul_stat WHERE account_key=? ORDER BY soul_key,source_ordinal", (account,)):
@@ -146,33 +195,80 @@ def load_inventory(path, catalog, account=None, *, registered_only=False):
                              WHERE s.account_key=? ORDER BY s.slot,s.soul_key""", (account,)))
         if len({s.identity for s in items}) != len(items):
             raise ValueError("同一御魂出现在多个穿戴位置")
-        groups, rows = defaultdict(list), defaultdict(dict)
+        groups, rows, totals = defaultdict(list), defaultdict(dict), defaultdict(dict)
         for item in items:
             if item.owner is not None:
                 groups[item.owner].append(item)
-        for key, stat, base, flat, rate in db.execute(
-                "SELECT hero_key,stat_type,base_value,flat_add,rate_add_fraction FROM hero_panel WHERE account_key=?", (account,)):
+        for key, stat, base, flat, rate, total in db.execute(
+                "SELECT hero_key,stat_type,base_value,flat_add,rate_add_fraction,total_value FROM hero_panel WHERE account_key=?", (account,)):
             rows[key][stat] = (base, flat, rate)
-    if registered_only:
-        # Already bare units have an exact exported panel. Only subtracting a
-        # worn kit needs independent published stats for verification.
-        pool = tuple(h for h in pool if not groups[h.key] or h.species in known)
+            totals[key][stat] = total
+    # Validate each instance separately. A partial set is a valid current
+    # outfit, and an unworn copy is a better reference than a rounded catalog.
+    for hero in pool:
+        for i, field in enumerate(PANEL_KEYS):
+            base, flat, rate = map(float, rows[hero.key][field])
+            expected = float(totals[hero.key][field])
+            actual = base * (1 + rate) + flat
+            if (not isfinite(actual) or not isclose(actual, expected, rel_tol=0., abs_tol=PANEL_EPS)
+                    or (i < 3 and base <= 0)):
+                reason = f"{STAT_NAMES[STATS[i]]}分项与导出总值不符"
+                if not registered_only:
+                    raise ValueError(f"现装面板校验失败：{hero.species}的{reason}")
+                reject(hero.key, hero.species, reason)
+                break
+    pool = tuple(h for h in pool if h.key not in rejected)
+    bare = {h.species: h.panel for h in pool if not groups[h.key] and levelled[h.key]}
     worn, bases = {}, {}
     errors = dict.fromkeys(FIELDS, 0.)
     for hero in pool:
-        six = tuple(groups[hero.key])
-        if not six:
-            intrinsic = Intrinsic(tuple(float(rows[hero.key][f][0]) for f in FIELDS[:3]), astuple(hero.panel))
-            bases[hero.key], worn[hero.key] = intrinsic, ()
+        gear = tuple(groups[hero.key])
+        try:
+            if not gear:
+                raw = tuple(float(rows[hero.key][f][0]) for f in FIELDS[:3])
+                intrinsic = Intrinsic(raw, astuple(hero.panel))
+            else:
+                stats = stat_sum(gear, bonuses)
+                reference = bare.get(hero.species)
+                if reference is None and (not registered_only or hero.species in known):
+                    reference = catalog_panel(hero.species, catalog)
+                intrinsic = Intrinsic.from_export(rows[hero.key], stats, reference,
+                                                  levelled=levelled[hero.key], totals=hero.panel)
+                values = [a+b for a,b in zip(intrinsic.naked, intrinsic.contribution(stats))]
+                values[4] = min(1., values[4])
+                diffs = {}
+                for i, (actual, expected) in enumerate(zip(values, astuple(hero.panel))):
+                    if not isclose(actual, expected, rel_tol=0., abs_tol=PANEL_EPS):
+                        label = STAT_NAMES[STATS[i]]
+                        raise PanelMismatch(f"{label}不符（重算 {actual:.6g}，导出 {expected:.6g}）")
+                    diffs[FIELDS[i]] = abs(actual - expected)
+                for field, diff in diffs.items():
+                    errors[field] = max(errors[field], diff)
+        except PanelMismatch as exc:
+            if not registered_only:
+                raise ValueError(f"现装面板校验失败：{hero.species}的{exc}，请核对套装和词条。") from exc
+            reject(hero.key, hero.species, str(exc))
             continue
-        intrinsic = Intrinsic.from_export(rows[hero.key], stat_sum(six, bonuses), catalog_panel(hero.species, catalog), levelled=levelled[hero.key])
-        values = [a+b for a,b in zip(intrinsic.naked,intrinsic.contribution(stat_sum(six,bonuses)))]
-        values[4] = min(1.,values[4])
-        panel = Panel(*values)
-        for field, actual, expected in zip(FIELDS, astuple(panel), astuple(hero.panel)):
-            errors[field] = max(errors[field], abs(actual - expected))
-            if not isclose(actual, expected, rel_tol=0., abs_tol=1e-7):
-                raise ValueError(f"现装面板校验失败：{hero.species} {field} {actual} / {expected}")
-        worn[hero.key], bases[hero.key] = six, intrinsic
+        bases[hero.key], worn[hero.key] = intrinsic, gear
         owner_names[hero.key] = hero.label
-    return Inventory(tuple(g for g in items if not g.garbage), pool, worn, bases, owner_names, bonuses, errors)
+
+    # Candidate membership is determined by the item itself, regardless of
+    # who wore it. Quarantine inconsistent lines and unsupported full sets.
+    eligible = [g for g in items if not g.garbage and g.owner not in rejected]
+    if registered_only:
+        slots = defaultdict(set)
+        missing = 0
+        for g in eligible:
+            if g.stars == 6 and g.level == 15:
+                if g.key in unknown:
+                    missing += 1
+                elif g.name in SUPPORT_SETS:
+                    slots[g.name].add(g.slot)
+        withheld = {name for name, occupied in slots.items() if len(occupied) == 6}
+        if missing:
+            warnings.append(f"未适配套装的满级御魂 {missing} 件，已排除")
+        for name in sorted(withheld):
+            warnings.append(f"{name}可组成六件套，加成尚未核验，已排除该套装")
+        eligible = [g for g in eligible if g.key not in unknown and g.name not in withheld]
+    return Inventory(tuple(eligible), tuple(h for h in pool if h.key in bases),
+                     worn, bases, owner_names, bonuses, errors, tuple(warnings))
