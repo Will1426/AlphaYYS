@@ -173,12 +173,32 @@ class QueueFaces:
             return None
         return name
 
+    def holder_scores(self, frame):
+        views = np.stack([disk(frame, 820, y, r) for y in (333, 334, 335) for r in (17, 19, 21)])
+        return {k: float(np.einsum("ij,kj->ik", v, views).max()) for k, v in self.cards.items()}
+
+    def draft_holder(self, frame, row, candidates):
+        """Match the current portrait against this match's five friendly draft cards."""
+        if (not self.cards or row.get("side") != "ally" or not row.get("panel")
+                or row.get("auto") or row.get("nonstandard") or row.get("skill_conflict")):
+            return None
+        scores = self.holder_scores(frame)
+        allies = {k: s for k, s in scores.items() if k.startswith("ally-")}
+        # Even an unnamed card competes. Only the manual panel disambiguates a mirror.
+        key = unique(allies, .85, .10)
+        if not key or max(scores.values()) > allies[key] + .04:
+            return None
+        name = candidates.get(key)
+        if (not name or row.get("actor") not in (None, name)
+                or self.identity(row, key) != name or key in self.disputed):
+            return None
+        return key, name
+
     def bind_owner(self, frame, row):
         """Name anonymous pick cards only after two matching, identified skill panels."""
         if not self.cards or not row.get("actor"):
             return
-        views = np.stack([disk(frame, 820, y, r) for y in (333, 334, 335) for r in (17, 19, 21)])
-        scores = {k: float((v @ views.T).max()) for k, v in self.cards.items() if k.startswith("ally-")}
+        scores = {k: v for k, v in self.holder_scores(frame).items() if k.startswith("ally-")}
         key = unique(scores, .88, .10)
         actor = row["actor"]
         old = self.portrait_vote

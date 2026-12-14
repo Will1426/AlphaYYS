@@ -774,8 +774,8 @@ class Sidebar:
                         hint=spell+(" → "+target_label(dict(target_key=key),v["slots"]) if key else "")
                     rows.append(f"若{branch['enemy']}用{branch['skill']}，{hint}")
             if not rows:
-                rows.append(v.get("error") or ("正在确认鬼火" if v.get("waiting_orbs") else "正在确认血条和状态" if v.get("settling")
-                                               else "计算中" if v.get("calculating") else "等待我方可识别回合"))
+                rows.append(v.get("error") or ("正在确认鬼火，请保持底部数字可见" if v.get("waiting_orbs") else "正在确认血条和状态" if v.get("settling")
+                                               else "计算中" if v.get("calculating") else v.get("input_hint") or "等待我方手动技能栏展开"))
             protected=[s["unit"] for s in v["slots"].values() if s.get("serpent_source") and s.get("unit")]
             if protected:
                 rows.append("不洁之力免伤　"+"、".join(protected))

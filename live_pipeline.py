@@ -395,7 +395,9 @@ class Vision:
         try:
             if coach is not None:
                 from coach_ocr import CoachOCR
-                self.ocr=CoachOCR(ocr_device)
+                reader=CoachOCR(ocr_device)
+                reader.verify_digits()
+                self.ocr=reader
             else:
                 from rapidocr_onnxruntime import RapidOCR
                 self.ocr=RapidOCR(intra_op_num_threads=4,inter_op_num_threads=1,rec_batch_num=24)
@@ -521,7 +523,7 @@ class Vision:
         if scene=="other":
             both=all(len(bands.get(s,()))>=2 for s in ("enemy","ally"))
             rail=face is not None and len(points)>=4
-            if self.templates:
+            if "battle_orbs" in self.templates:
                 orbs=orb_counter(cv.cvtColor(image,cv.COLOR_BGR2GRAY),self.templates)
                 if rail and both and orbs>=.78:
                     scene="battle"
@@ -532,6 +534,14 @@ class Vision:
                 from arena_seats import fit_formation, near_view
                 view=near_view(bands)
                 if view and all(len(fit_formation(bands[s],view==s+"_near")[1])>=3 for s in ("ally","enemy")):
+                    scene="battle"
+            # Late fights can have fewer than three health bars on one side.
+            # A numeric counter can sustain an existing match, never open one.
+            if (scene=="other" and "battle_orbs" not in self.templates and self.coach
+                    and self.presence.stage=="battle" and self.rec and face and len(points)>=2
+                    and any(bands.get(side) for side in ("ally","enemy"))):
+                from decision_state import hud_balance
+                if hud_balance(image,self.hud.recognize):
                     scene="battle"
         count=geometry=None
         seeking_draft=self.presence.stage=="draft" or self.cleared_screen is not None
@@ -579,7 +589,7 @@ class Vision:
             return self._waiting(seconds,reason,settled)
         if self.presence.stage=="waiting" and settled:
             return self._waiting(seconds,settled=settled)
-        if scene=="battle" and (self.scene!="battle" or not self.templates or
+        if scene=="battle" and (self.scene!="battle" or "battle_orbs" not in self.templates or
                 orb_counter(cv.cvtColor(image,cv.COLOR_BGR2GRAY),self.templates)>=.78):
             self.since_battle=seconds
         elif scene=="draft":

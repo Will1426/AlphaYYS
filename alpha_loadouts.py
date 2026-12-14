@@ -81,7 +81,7 @@ article,header{padding:20px 24px;background:white;margin:14px 0;border-radius:14
 header{background:#143e42;color:#fff}strong{color:#086b62}em{font-style:normal;color:#ac4a20}
 b{display:inline-block;background:#e6f3ee;padding:2px 9px;border-radius:5px;margin-right:5px}
 footer{color:#586663;margin:20px 0} @media print{body{font-size:12px}header{color:#000}article{border:1px solid #ccc}}
-</style><header><small>ALPHA 阴阳师　 /　 LOCAL　 ·　 0.1.1</small>''',
+</style><header><small>ALPHA 阴阳师　 /　 LOCAL　 ·　 0.1.2</small>''',
               f'<h1>御魂顺序填空卡　{len(cards)} / {requested} 套</h1>',
               '<p>先保存游戏内原配装。计算按全部卸下后的库存，使用六星 +15、排除弃置。'
               '在游戏内计算器仅选未装备，清空数值限制，按序填写套装、二四六号位主属性和效果指标。'

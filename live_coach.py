@@ -23,7 +23,9 @@ def telemetry(view):
                 skill=choice.get("skill"),button=choice.get("path"),target=view["mark"].get("target"),
                 name=view["mark"].get("name"),area=view["mark"].get("area"),warning=view["mark"].get("warning"),
                 latency_ms=view["latency_ms"],requests=view["requests"],replies=view["replies"],
-                error=view["error"],ocr_backend=view.get("ocr_backend"))
+                error=view["error"],ocr_backend=view.get("ocr_backend"),
+                waiting_for=None if choice or view.get("calculating") else
+                ("鬼火" if view.get("waiting_orbs") else view.get("input_hint")))
 
 
 class CoachFeed:

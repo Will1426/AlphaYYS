@@ -141,6 +141,92 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("command_target",self.play(confirmed=True,skill="已有可靠标题"))
 
 
+class PublicReaderTests(unittest.TestCase):
+    def test_auto_viewport_without_template_keeps_original_frame(self):
+        from live_pipeline import Viewport
+        image = canvas()
+        circles = np.array([[[40., 30., 20.]]])
+        with patch("decision_viewport._counter_eight", side_effect=FileNotFoundError), \
+                patch("decision_viewport.cv.HoughCircles", return_value=circles):
+            viewport = Viewport()
+            viewport.models = []
+            self.assertTrue(np.array_equal(viewport.frame(image, 0.), image))
+            self.assertTrue(np.array_equal(viewport.frame(image, 1.), image))
+
+    def test_standard_fire_needs_consistent_bounded_counter_not_a_bare_digit(self):
+        from decision_state import hud_balance
+        def counter(*values):
+            def recognize(crops):
+                self.assertEqual(len(crops), 3)
+                return ([(value, .97 if value != "6/8" else .52) for value in values], 0.)
+            return hud_balance(canvas(), recognize)
+        self.assertEqual(counter("0/8", "0／8", "6/8"),
+                         dict(current=0, maximum=8, progress=None))
+        self.assertEqual(counter("8/8", "8 / 8", "")["current"], 8)
+        for marks in (("5/8", "5/8", "3/8"), ("9/8", "9/8", "1/8"),
+                      ("6/8", "6/8", ""), ("7", "7", "7/8"), ("3/3", "3/3", "3/3")):
+            self.assertIsNone(counter(*marks))
+
+    def test_confirm_counter_on_distinct_frames_without_carrying_between_turns(self):
+        from coach_vision import CoachReads
+        probe = CoachReads().stable_balance
+        first, next_value = dict(current=3), dict(current=5)
+        self.assertIsNone(probe(1, 1., first))
+        self.assertIsNone(probe(1, 1.2, first))
+        self.assertIsNone(probe(1, 1.5, next_value))
+        self.assertEqual(probe(1, 2., next_value), next_value)
+        self.assertIsNone(probe(2, 2.5, next_value))
+        self.assertIsNone(probe(2, 4., next_value))
+        self.assertIsNone(probe(2, 4.5, None))
+        self.assertIsNone(probe(2, 5., next_value))
+
+    def test_first_stable_fire_sample_already_includes_confirmed_wishes(self):
+        from coach_vision import CoachReads
+        reader = CoachReads()
+        vision = SimpleNamespace(templates={}, rec=True, hud=SimpleNamespace(recognize=None))
+        def sample(stamp, turn=2, **extra):
+            row = dict(orbs={}, slots=[seat(name="因幡辉夜姬", **extra)])
+            reader.read_resources(vision, canvas(), row, turn, stamp, True)
+            return row
+        with patch("coach_vision.hud_balance", return_value=dict(current=0, progress=None)), \
+                patch("coach_vision.wish_crescents", return_value=4):
+            first = sample(3.)
+            self.assertFalse(first["orbs"])
+            self.assertNotIn("wish_orbs", first)
+            second = sample(3.5)
+            self.assertEqual((second["orbs"], second["wish_orbs"]), ({"ally": 0}, 4))
+            self.assertNotIn("wish_orbs", sample(4., life="dead"))
+            self.assertNotIn("wish_orbs", sample(4.5, turn=3))
+
+    def test_current_ally_can_use_draft_cards_only_in_a_manual_turn(self):
+        q = QueueFaces()
+        q.cards = {"ally-2": None, "ally-3": None, "enemy-2": None}
+        sample = dict(side="ally", panel=True, slots=[seat()])
+        roster = {"ally-2": "测试"}
+        scores = {"ally-2": .93, "ally-3": .68, "enemy-2": .93}
+        with patch.object(q, "holder_scores", return_value=scores):
+            self.assertEqual(q.draft_holder(canvas(), sample, roster), ("ally-2", "测试"))
+            for change in (dict(auto=True), dict(panel=False), dict(side="enemy"),
+                           dict(nonstandard=True), dict(skill_conflict=True), dict(actor="另一个"),
+                           dict(slots=[seat(life="dead")]), dict(slots=[seat(conflict=True)])):
+                self.assertIsNone(q.draft_holder(canvas(), {**sample, **change}, roster))
+            self.assertIsNone(q.draft_holder(canvas(), sample, {}))
+            scores["ally-3"] = .91
+            self.assertIsNone(q.draft_holder(canvas(), sample, roster))
+            scores.update({"ally-3": .7, "enemy-2": .99})
+            self.assertIsNone(q.draft_holder(canvas(), sample, roster))
+
+    def test_missing_evidence_explains_waiting_state(self):
+        from coach_session import input_hint
+        active = dict(side="ally", phase="waiting", panel=True)
+        self.assertIn("自检", input_hint(dict(ocr_backend="未启用"), {}))
+        self.assertIn("自动", input_hint(dict(auto=True), {}))
+        self.assertIn("敌方", input_hint(dict(side="enemy"), {}))
+        self.assertIn("技能栏", input_hint({}, {}))
+        self.assertIn("翻牌", input_hint(active, {}))
+        self.assertIn("行动者", input_hint(active, {"ally-2": seat()}))
+
+
 class QueueTests(unittest.TestCase):
     def test_two_frames_nearest_disk_even_if_bar_is_disputed(self):
         q = QueueFaces()

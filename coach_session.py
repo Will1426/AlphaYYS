@@ -158,6 +158,27 @@ class StableLife:
         return changes
 
 
+def input_hint(row, seats):
+    """Explain which visible prerequisite is missing before spending a rollout."""
+    if row.get("ocr_backend") == "未启用":
+        return "文字识别不可用，请在主界面运行识屏自检"
+    if row.get("auto"):
+        return "当前为自动战斗，切回手动后给出建议"
+    if row.get("nonstandard"):
+        return "特殊操作回合，暂不推演"
+    if row.get("phase")=="exit_dialog":
+        return "等待关闭弹窗"
+    if row.get("side")=="enemy":
+        return "敌方行动中，等待我方出手"
+    if not row.get("panel") or row.get("phase") not in ("pre_turn","waiting"):
+        return "等待我方手动技能栏展开"
+    if not any(k.startswith("ally-") and k!="ally-4" and s.get("unit") for k,s in seats.items()):
+        return "未读到我方阵容。请从翻牌前开启参谋，翻牌时补齐空位"
+    if not row.get("actor_slot"):
+        return "已看到技能栏，尚未认出行动者。请保持行动条和技能栏可见"
+    return "正在核对行动者和席位"
+
+
 class Session:
     def __init__(self, advisor, *, layouts=None, simulate=None, mode="auto", fast=False):
         self.advisor=advisor
@@ -670,7 +691,7 @@ class Session:
                 seats.append((k,s.get("unit"),s.get("life")=="dead",s.get("equipment"),s.get("speed_bounds"),
                               s.get("speed_exact"),*bars))
             key+=(v["turn"],v["side"],v["actor"],v["actor_slot"],v["camera"],v["mark"],v["waiting_orbs"],v["settling"],
-                  v["result"],v["calculating"],v["forecast"],tuple(seats))
+                  v["result"],v["calculating"],v["forecast"],v["input_hint"],tuple(seats))
         else:
             key+=(v["status"],)
         if key!=self._presented:
@@ -695,6 +716,7 @@ class Session:
             return dict(stage=self.stage, revision=self.revision, match=self.match, turn=self.clock.alias,
                         timestamp=row.get("timestamp"), camera=camera, status=row.get("status"),
                         ocr_backend=row.get("ocr_backend"),rail_seen=bool(row.get("rail")),
+                        input_hint=input_hint(row,seats) if self.stage=="battle" and not choices and not preview else None,
                         phase=row.get("phase"),side="ally" if self.displayable else row.get("side"),
                         actor=result.get("unit") or (seats[self.actor_key].get("unit") if frozen else row.get("actor")),
                         calculating=bool(self.displayable and self.work_key and self.work_key[0]=="battle" and not self.result and not self.error),

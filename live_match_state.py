@@ -1,6 +1,7 @@
 """Boundaries measured in capture time; zero confirmed cards is a valid draft row."""
 
 DRAFT_GRACE = 4.0
+LOADING_GRACE = 12.0
 BATTLE_GRACE = 2.5
 
 
@@ -33,6 +34,8 @@ class MatchPresence:
 
     def observe(self, stamp, scene, count=None, ban=False, *, dialog=False, settled=False):
         stage = visible_stage(scene, count, ban)
+        if self.stage == "draft" and (scene in ("result", "lobby") or settled):
+            return "draft_exit"
         if self.stage == "battle":
             if settled or scene in ("result", "lobby") or (self.exit_dialog and not stage and not dialog):
                 return "battle_exit"
@@ -51,7 +54,9 @@ class MatchPresence:
     def expired(self, stamp):
         if self.last_seen is None:
             return None
-        if self.stage == "draft" and stamp - self.last_seen > DRAFT_GRACE:
+        # The five-card row vanishes several seconds before a usable battlefield.
+        grace = LOADING_GRACE if self.card_count == 5 else DRAFT_GRACE
+        if self.stage == "draft" and stamp - self.last_seen > grace:
             return "draft_exit"
         if self.stage == "battle" and stamp - self.last_seen > BATTLE_GRACE:
             return "battle_exit"

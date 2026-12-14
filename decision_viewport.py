@@ -39,8 +39,14 @@ def rim_view(frame):
     points=sorted((float(x+ox),float(y+oy),float(r)) for x,y,r in circles[0])
     proposals=[]
     search=gray[334:,180:560]
-    for approx in np.arange(.64,1.025,.04):
-        mark=cv.resize(_counter_eight(),None,fx=approx,fy=approx,interpolation=cv.INTER_AREA)
+    # Public builds may have no counter art. Keep the button-geometry
+    # fallback below, including for windows without a named render child.
+    try:
+        counter = _counter_eight()
+    except (FileNotFoundError, KeyError):
+        counter = None
+    for approx in (np.arange(.64,1.025,.04) if counter is not None else ()):
+        mark=cv.resize(counter,None,fx=approx,fy=approx,interpolation=cv.INTER_AREA)
         score,(ax,ay)=cv.minMaxLoc(cv.matchTemplate(search,mark,cv.TM_CCOEFF_NORMED))[1::2]
         if score<.70:
             continue

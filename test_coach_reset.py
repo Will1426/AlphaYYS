@@ -98,6 +98,22 @@ class LiveResetCases(unittest.TestCase):
         self.assertEqual(self.memory.rows(), [])
         self.assertFalse(self.memory.path.exists())
 
+    def test_loading_after_fifth_pick_keeps_cards_across_four_second_gap(self):
+        self.draft(5)
+        last = self.now
+        self.show(0, at=last + 4.25)
+        row = self.show(3, at=last + 4.75)
+        self.assertEqual(row["match_id"], self.first)
+        self.assertEqual(self.session.view()["stage"], "battle")
+        self.assertEqual(row["picks"]["ally"], dict(enumerate(TEAM[:5], 1)))
+
+    def test_complete_draft_does_not_survive_lobby_or_indefinite_loading(self):
+        from live_match_state import MatchPresence
+        for scene, stamp in (("lobby", 2.), ("other", 13.25)):
+            status = MatchPresence()
+            status.observe(1., "draft", count=5)
+            self.assertEqual(status.observe(stamp, scene), "draft_exit")
+
     def test_third_pick_exit_clears_all_layers_and_next_first_pick_locks(self):
         self.draft(3)
         last = self.now

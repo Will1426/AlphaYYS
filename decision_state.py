@@ -23,6 +23,24 @@ def _number_reader():
     return RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1).text_rec
 
 
+def hud_balance(frame, recognize):
+    """Read only the ordinary counter in normalized game pixels, without an art index."""
+    if frame.shape[:2] != (480, 852):
+        return None
+    # Require the denominator too. A bare digit may be a countdown or an orb gain.
+    crops = [cv.resize(frame[top:bottom, left:right], None, fx=3, fy=3, interpolation=cv.INTER_CUBIC)
+             for left, top, right, bottom in ((352,451,398,477), (355,455,398,479), (357,451,399,477))]
+    votes = []
+    for raw, confidence in recognize(crops)[0]:
+        match = re.fullmatch(r"([0-8])[/／]8", raw.replace(" ", ""))
+        if match and confidence >= .90:
+            votes.append(int(match[1]))
+    if len(votes) >= 2 and len(set(votes)) == 1:
+        # The progress cells need a separate anchor. Do not assume zero progress.
+        return {"current": votes[0], "maximum": 8, "progress": None}
+    return None
+
+
 def read_orbs(frame, recognizer=None):
     """Read current/max and the five progress cells relative to the matched /8."""
     result = {"current": None, "maximum": None, "progress": None, "cells": [],

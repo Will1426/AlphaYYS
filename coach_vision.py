@@ -7,7 +7,7 @@ import numpy as np
 
 from attention_clock import rim_side
 from decision_draft_portraits import DraftPortraits
-from decision_state import read_orbs, wish_crescents
+from decision_state import hud_balance, read_orbs, wish_crescents
 from coach_skills import SkillMenu, unavailable_buttons
 from coach_command_menu import button_patches, same_buttons
 from coach_field import FriendlyLife
@@ -294,6 +294,7 @@ class CoachReads:
         self.previous_bars = {}
         self.hp_hits = deque(maxlen=24)
         self.last_orbs = (-10., None)
+        self.balance_probe = None
         self.wish_probe = None
         self.result_probe=(-100.,None)
         self.result_match=None
@@ -380,6 +381,21 @@ class CoachReads:
                         and event.get("side")==cast["side"] and event.get("skill") in (None,cast["skill"])):
                     event.update(cast)
         self.casts.watch(frame,row,reads)
+
+    def stable_balance(self, turn, stamp, reading):
+        """Do not lock a transient digit during the opening fire animation."""
+        if reading is None:
+            self.balance_probe = None
+            return None
+        token = turn, reading["current"]
+        prev = self.balance_probe
+        if not prev or prev[0] != token or not 0 <= stamp - prev[1] <= 1.25:
+            self.balance_probe = token, stamp
+            return None
+        if stamp - prev[1] < .30:
+            return None
+        self.balance_probe = token, stamp
+        return reading
 
     def push_rail(self, strip, stamp):
         self.rail_witness.push(strip, stamp)
@@ -477,6 +493,7 @@ class CoachReads:
         open_menu = row["side"]=="ally" and player_menu(hud) and row["phase"] in ("pre_turn","waiting")
         if open_menu and not self.last_menu:
             self.last_orbs=(-10.,None)
+            self.balance_probe = self.wish_probe = None
         self.last_menu=open_menu
         portrait = face if face and face.get("vector") is not None and not face.get("action_class") else None
         if (open_menu and self.confirmed_actor and self.menu_face is not None and portrait
@@ -565,9 +582,11 @@ class CoachReads:
                 if (name and len(keys)==1 and scores[i]>=.9 and row.get("actor") in (None,name)
                         and scores[i]-scores[labels!=name].max(initial=0.)>=.075):
                     found=(keys[0],name)
+            if not found and not self.menu.art:
+                found=self.queue_faces.draft_holder(frame,row,candidates)
             old=self.holder_probe
             self.holder_probe=(turn,stamp,found,button_patches(frame))
-            if (found and old and old[0]==turn and old[2]==found and 0<stamp-old[1]<=.55
+            if (found and old and old[0]==turn and old[2]==found and 0<stamp-old[1]<=.85
                     and same_buttons(old[3],self.holder_probe[3])):
                 self.confirmed_actor=found
         if open_menu and self.menu_seat and vision.tracker and face and not face.get("action_class"):
@@ -638,25 +657,40 @@ class CoachReads:
         if row["actor_slot"] and eq.get("status") in ("confirmed","high-confidence") and eq.get("frames"):
             if vision.turns.active and eq["frames"][-1]>=vision.turns.active["start_frame"] and row["actor"]==vision.turns.actor:
                 row["gear_event"]=dict(slot=row["actor_slot"],name=eq["set"],origin=eq["state_origin"])
-        if vision.rec is not None and "battle_orbs" in vision.templates and stamp-self.last_orbs[0]>=.45:
-            read=read_orbs(frame,vision.hud.recognize)
+        self.read_resources(vision, frame, row, turn, stamp, open_menu)
+
+    def read_resources(self, vision, frame, row, turn, stamp, open_menu):
+        anchored = "battle_orbs" in vision.templates
+        probe = None
+        if vision.rec is not None and (anchored or open_menu) and stamp-self.last_orbs[0]>=.45:
+            if anchored:
+                read=read_orbs(frame,vision.hud.recognize)
+            else:
+                probe=hud_balance(frame,vision.hud.recognize)
+                read=self.stable_balance(turn,stamp,probe)
             self.last_orbs=(stamp,read)
         when,read=self.last_orbs
-        if read and stamp-when<.8 and read["current"] is not None:
-            row["orbs"]["ally"]=read["current"]
+        # Sample both counters together. Waiting for ordinary fire before taking
+        # the first wish sample can freeze a decision one frame too soon.
+        candidate=probe or read
+        if not candidate or not 0 <= stamp-when < .8 or candidate["current"] is None:
+            return
+        current=candidate["current"]
+        if read:
+            row["orbs"]["ally"]=current
             row["orb_progress"]=read["progress"]
-            # A wish is spendable only in addition to the ordinary counter.
-            # Insist on the unique living owner and a stable adjacent run.
-            owners=[s for s in row["slots"] if s["slot"].startswith("ally-") and
-                    s.get("unit")=="因幡辉夜姬" and s.get("identity") and
-                    not s.get("conflict") and s.get("life")!="dead"]
-            if len(owners)==1:
-                count=wish_crescents(frame,read["current"])
-                probe=(turn,owners[0]["slot"],read["current"],count)
-                if self.wish_probe and self.wish_probe[0]==probe and 0<stamp-self.wish_probe[1]<=.7:
-                    row.update(wish_orbs=count, wish_owner=owners[0]["slot"])
-                else:
-                    row["wish_pending"]=True
-                self.wish_probe=probe,stamp
+        owners=[s for s in row["slots"] if s["slot"].startswith("ally-") and
+                s.get("unit")=="因幡辉夜姬" and s.get("identity") and
+                not s.get("conflict") and s.get("life")!="dead"]
+        if len(owners)!=1:
+            self.wish_probe=None
+            return
+        count=wish_crescents(frame,current)
+        token=(turn,owners[0]["slot"],current,count)
+        old=self.wish_probe
+        self.wish_probe=token,stamp
+        if read:
+            if old and old[0]==token and 0<stamp-old[1]<=.7:
+                row.update(wish_orbs=count, wish_owner=owners[0]["slot"])
             else:
-                self.wish_probe=None
+                row["wish_pending"]=True

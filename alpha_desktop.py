@@ -1,4 +1,5 @@
 """Small, offline Windows entry point shared by source and onedir builds."""
+import json
 import os
 from pathlib import Path
 from queue import Empty, Queue
@@ -15,11 +16,34 @@ TEAL, LIGHT, GOLD = '#08675e', '#e8f3ed', '#f2cf86'
 FONT = 'Microsoft YaHei UI'
 
 
-def dispatch_coach():
+def app_command(*args):
     command = [sys.executable]
     if not getattr(sys, 'frozen', False):
         command.append(str(ROOT/'strategy_app.py'))
-    return subprocess.Popen([*command,'--coach'], cwd=ROOT)
+    return [*command,*args]
+
+
+def dispatch_coach(*, cpu=False):
+    return subprocess.Popen(app_command('--coach','--ocr-device','cpu' if cpu else 'auto'), cwd=ROOT)
+
+
+def check_recognition(cpu=False):
+    """Run outside the UI process so a broken graphics driver cannot freeze the launcher."""
+    try:
+        cmd = app_command('--check-runtime', *(['--cpu'] if cpu else []))
+        subprocess.run(cmd, cwd=ROOT, check=True, timeout=45,
+                       creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        report=json.loads((ROOT/'results/runtime-check.json').read_text('utf-8'))
+        reason=report.get('fallback')
+        label=report['selected']
+        if reason:
+            label += f'（{reason}，已回退）'
+        return (f"识屏自检通过 · {label} · 测试数字 3/3 · {report['digits_ms']} ms\n"
+                "已检查文字识别、采集组件和目录。未采集游戏画面，请在翻牌前打开参谋。")
+    except subprocess.TimeoutExpired:
+        return '自检超时。请用兼容模式重试，并检查显卡驱动。'
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError):
+        return '自检未通过。请完整解压到可写目录，用兼容模式重试。'
 
 
 def make_window():
@@ -66,7 +90,7 @@ class StartScreen:
                              disabledforeground='#a2b4b1',padx=px(19),pady=px(9),command=fn)
         hero=tk.Frame(root,bg=INK,padx=px(32),pady=px(20))
         hero.pack(fill='x')
-        label(hero,'ONMYOJI  STRATEGY     /     v0.1.1  ALPHA',12,GOLD,True).pack(anchor='w')
+        label(hero,'ONMYOJI  STRATEGY     /     v0.1.2  ALPHA',12,GOLD,True).pack(anchor='w')
         label(hero,'Alpha阴阳师',31,'white',True).pack(anchor='w',pady=(px(4),0))
         label(hero,'阴阳师实时斗技计算器    ·    御魂规划与对局参考',15,'#d3e3df').pack(anchor='w')
         body=tk.Frame(root,bg=PAPER,padx=px(32),pady=px(17))
@@ -106,10 +130,15 @@ class StartScreen:
         row.pack(fill='x')
         self.coach=button(row,'打开实时参谋',self.start_coach,bg='#dce9e3',fg=TEAL)
         self.coach.pack(side='right')
+        self.probe=button(row,'识屏自检',self.check_ocr,bg='#dce9e3',fg=TEAL)
+        self.probe.pack(side='right',padx=px(8))
         label(row,'实时斗技参谋',18,INK,True).pack(anchor='w')
         label(row,'实验性功能（纯画面识别参考，零游戏操作）',14,MUTED).pack(anchor='w')
-        label(body,'公开版不含私人识屏素材。遮挡或缺少模板时，建议可能留空。',13,MUTED).pack(
-            anchor='w',pady=(px(8),0))
+        self.cpu=tk.BooleanVar(root,value=False)
+        self.compat=tk.Checkbutton(body,text='兼容模式（下次启动用 CPU 识别文字）',variable=self.cpu,
+                                   font=font(13),fg=MUTED,bg=PAPER,activebackground=PAPER,bd=0)
+        self.compat.pack(anchor='w',pady=(px(6),0))
+        label(body,'请在翻牌前打开参谋。公开版不含私人识屏素材，识别不足时建议会留空。',13,MUTED).pack(anchor='w')
         if (self.home/REPORT).is_file():
             self.summary.set('上次的顺序填空卡已保存在本机')
             self.message.set('库存有变化时，请重新导出后导入。')
@@ -125,13 +154,13 @@ class StartScreen:
         root.after(80,self.poll)
 
     def controls(self):
-        for el in (self.spin,self.pick,self.coach):
+        for el in (self.spin,self.pick,self.coach,self.probe,self.compat):
             el.configure(state='disabled' if self.busy else 'normal')
         self.open_btn.configure(state='normal' if not self.busy and (self.home/REPORT).is_file() else 'disabled')
 
     def close(self):
         if self.busy:
-            self.message.set('正在生成本机结果，请稍后关闭。')
+            self.message.set('本地任务进行中，请稍后关闭。')
         else:
             self.root.destroy()
 
@@ -186,7 +215,9 @@ class StartScreen:
                 self.progress.configure(mode='determinate',value=0)
                 self.busy=False
                 self.controls()
-                if mode=='ok':
+                if mode=='ocr':
+                    self.message.set(value)
+                elif mode=='ok':
                     self.recent,notices=value
                     self.summary.set(f'已生成 {self.recent} 套  ·  {6*self.recent} 件御魂互不重复')
                     self.message.set(f'跳过 {len(notices)} 项，详见填空卡末尾。{notices[0]}' if notices else
@@ -202,9 +233,23 @@ class StartScreen:
             self.child=None
         self.root.after(80,self.poll)
 
+    def check_ocr(self):
+        if self.busy:
+            return
+        cpu=self.cpu.get()
+        self.busy=True
+        self.controls()
+        self.message.set('正在本机测试识别组件，使用合成数字，无需打开游戏。')
+        def run():
+            self.mail.put(('ocr',check_recognition(cpu)))
+        threading.Thread(target=run,daemon=True).start()
+
     def start_coach(self):
+        if self.child and self.child.poll() is None:
+            self.message.set('参谋已运行。切换识别模式前，请先关闭原侧栏。')
+            return
         try:
-            self.child=dispatch_coach()
+            self.child=dispatch_coach(cpu=self.cpu.get())
             self.message.set('参谋独立运行。导入新库存前请先关闭参谋。')
         except OSError:
             self.message.set('启动失败，请完整解压所有文件。')
@@ -216,12 +261,13 @@ class StartScreen:
             self.message.set('请在 results 目录用浏览器打开御魂顺序填空卡。')
 
 
-def runtime_check():
+def runtime_check(*, cpu_only=False):
     """Offline health check. No screen capture and no inventory import."""
     import windows_capture
     import numpy as np
     from coach_ocr import activate_directml
-    activate_directml()
+    if not cpu_only:
+        activate_directml()
     from coach_vision import CoachReads
     from live_pipeline import Vision
     from shikigami_registry import registry
@@ -231,14 +277,19 @@ def runtime_check():
     ensure_offline()
     window=make_window()
     try:
-        vision=Vision(4,coach=CoachReads())
+        vision=Vision(4,coach=CoachReads(),ocr_device='cpu' if cpu_only else 'auto')
+        if vision.ocr is None:
+            return 2
         blank=np.zeros((112,320,3),dtype=np.uint8)
         vision.ocr(blank)
+        digits_ms=vision.ocr.verify_digits()
         cpu=CoachOCR('cpu')
         cpu(blank)
         result=dict(kits=len(registry.names), tcl=window.tk.call('info','patchlevel'), drag=window.TkdndVersion,
                     capture=hasattr(windows_capture,'WindowsCapture'), selected=vision.ocr.backend, cpu=cpu.backend,
-                    providers=get_available_providers(), catalog=vision.tracker is not None, notices=vision.notices)
+                    digits_ms=digits_ms, fallback=vision.ocr.fallback_reason,
+                    providers=get_available_providers(), catalog=vision.tracker is not None and vision.draft is not None,
+                    notices=vision.notices)
         save_json(ROOT/'results/runtime-check.json',result)
         return 0 if (result['drag'] and result['capture'] and result['catalog'] and result['kits'] and result['cpu']=='CPU') else 2
     finally:
@@ -254,8 +305,8 @@ def main(argv=None):
     if os.name=='nt':
         from live_capture import dpi_mode
         dpi_mode()
-    if args==['--check-runtime']:
-        return runtime_check()
+    if args in (['--check-runtime'],['--check-runtime','--cpu']):
+        return runtime_check(cpu_only='--cpu' in args)
     root=make_window()
     app=StartScreen(root)
     if len(args)==1:

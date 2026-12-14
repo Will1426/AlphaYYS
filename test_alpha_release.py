@@ -222,6 +222,38 @@ class ReleaseTests(unittest.TestCase):
             finally:
                 window.destroy()
 
+    def test_empty_gpu_result_falls_back_but_invalid_cpu_result_fails(self):
+        from unittest.mock import Mock, patch
+        from types import SimpleNamespace
+        from coach_ocr import CoachOCR
+        gpu, cpu = Mock(), Mock()
+        gpu.text_rec.session.session.get_providers.return_value = ['DmlExecutionProvider']
+        cpu.text_rec.session.session.get_providers.return_value = ['CPUExecutionProvider']
+        gpu.text_rec.return_value = ([("", 0.)] * 3, .002)
+        cpu.text_rec.return_value = ([(x, .99) for x in ("0/8", "3/8", "7/8")], .02)
+        factory = Mock(side_effect=[gpu, cpu])
+        with patch.dict('sys.modules', onnxruntime=SimpleNamespace(get_available_providers=lambda:['DmlExecutionProvider']),
+                        rapidocr_onnxruntime=SimpleNamespace(RapidOCR=factory)):
+            engine = CoachOCR()
+            engine.verify_digits()
+            self.assertEqual(engine.backend, 'CPU')
+            self.assertIn('DirectML', engine.fallback_reason)
+            cpu.text_rec.return_value = ([], .1)
+            with self.assertRaises(ValueError):
+                engine.verify_digits()
+
+    def test_self_check_timeout_and_cpu_switch(self):
+        import subprocess
+        from unittest.mock import patch
+        from alpha_desktop import dispatch_coach, check_recognition
+        with patch("alpha_desktop.subprocess.run", side_effect=subprocess.TimeoutExpired("check", 45)) as run:
+            self.assertIn("超时", check_recognition(True))
+            self.assertEqual(run.call_args.args[0][-2:], ["--check-runtime", "--cpu"])
+        with patch("alpha_desktop.subprocess.Popen") as launch:
+            for cpu, expected in ((True, "cpu"), (False, "auto")):
+                dispatch_coach(cpu=cpu)
+                self.assertEqual(launch.call_args.args[0][-3:], ["--coach", "--ocr-device", expected])
+
     def test_directml_init_failure_uses_cpu(self):
         from unittest.mock import Mock,patch
         from types import SimpleNamespace
