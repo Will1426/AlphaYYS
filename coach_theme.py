@@ -1,0 +1,8 @@
+"""Shared colors for the local strategy windows."""
+BG = "#17272c"
+PANEL = "#20363a"
+INK = "#f4f1df"
+DIM = "#abc4be"
+GOLD = "#ffcf63"
+BLUE = "#79d7d1"
+RED = "#ecaaa3"

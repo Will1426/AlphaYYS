@@ -1,0 +1,9 @@
+imageio-ffmpeg==0.8.2
+numpy==2.5.5
+onnxruntime==1.32.0
+opencv-python==5.1.0.95
+pillow==13.0.0
+rapidocr-onnxruntime==1.4.4
+windows-capture==2.0.1 ; sys_platform == "win32"
+tkinterdnd2==0.7.0
+requests==2.34.2

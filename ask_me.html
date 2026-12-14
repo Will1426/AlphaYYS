@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斗技录像 · 快审台</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#17292d;--quiet:#51686a;--line:#cedbd7;--accent:#066956;--bg:#f2f5f1;--paper:#fff;--red:#bc333a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ed9241;outline-offset:2px}button:disabled{opacity:.45;cursor:default}header{background:#143934;color:#fff;padding:17px max(3vw,20px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:21px;margin:0;font-weight:650}header [data-stat]{font-size:14px;color:#e0eeea}#stats{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}main{max-width:1520px;margin:20px auto;padding:0 clamp(12px,2.7vw,44px)}nav,.row,.frame-label,.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between;margin-bottom:12px}.sub,small{color:var(--quiet)}.tag{padding:3px 9px;border:1px solid var(--line);border-radius:20px;font-size:12px}button{border:1px solid #b5c9c3;border-radius:6px;background:#fff;color:var(--ink);padding:6px 12px}button:hover{border-color:var(--accent);background:#edf5f0}.card{border:1px solid var(--line);border-radius:11px;background:#fff;box-shadow:0 2px 8px #203a3510;overflow:hidden}#frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#213531}.frame{margin:0;background:#142521;min-width:0}.frame figcaption{padding:7px 12px;background:#213531;color:#edf4f1;display:flex;justify-content:space-between;gap:4px;font-size:13px}.frame small{color:#c3d4cf}.frame img{display:block;width:100%;height:auto;min-height:60px}.picture{position:relative}.picture.drawing{cursor:crosshair;touch-action:none}#marker{position:absolute;pointer-events:none;border:2px dashed #ffcf45;background:#f6c44f33;display:none}.details{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,2fr);gap:25px;padding:20px 24px}.zoom{border-right:1px solid var(--line);padding-right:20px}.zoom img{max-height:190px;object-fit:contain;max-width:100%;display:block;margin:8px auto;background:#12201c;border-radius:3px}.zoom #zoom{width:100%;min-height:76px}.over{font-size:13px;color:var(--quiet)}h2{font-size:23px;line-height:1.4;margin:5px 0 12px}.choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 13px}.choices button{border-color:#86b4a6;background:#f0f8f4;font-weight:600}.choices button:hover{background:#d4ebdf}kbd{display:inline-block;font:12px system-ui,sans-serif;border:1px solid #b7c9c2;border-radius:3px;padding:0 4px;margin-right:6px;color:#405c52;background:#fafcfb}fieldset{margin:0;padding:0;border:0;min-width:0}.overrides{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}.search{position:relative;max-width:520px;flex:1;min-width:180px}input[type=text]{width:100%;padding:8px 11px;border:1px solid #91aaa2;border-radius:5px;background:#fff}#options{position:absolute;z-index:4;bottom:100%;width:100%;border:1px solid var(--line);background:white;max-height:200px;overflow:auto;box-shadow:0 4px 12px #0002}#options:empty{display:none}#options button{display:block;width:100%;border:0;border-radius:0;text-align:left}#options .on{background:#e0eee7}.primary{background:var(--accent);border-color:var(--accent);color:#fff}.primary:hover{color:var(--accent)}.archive{border-top:1px solid var(--line);padding:12px 22px;color:var(--quiet);font-size:13px}.archive label{cursor:pointer}.archive [hidden]{display:none!important}.archive select,.archive input[list]{border:1px solid #91aaa2;background:#fff;border-radius:4px;padding:5px}.archive #assetEditor{margin-top:8px}.alert{color:var(--red);min-height:1.5em;margin:6px 0}#done{text-align:center;padding:56px 10px}.progressbar{height:3px;background:#d3ded8}.progressbar i{display:block;height:3px;width:0;background:#79ad87}#saved{color:#1f6d51}.mono{font-variant-numeric:tabular-nums}button[data-kind=false_positive]{color:#873c31}#archiveThumb{max-width:100px;max-height:65px;vertical-align:middle}#queue{font-size:12px;color:#accabf}@media(max-width:760px){header{gap:5px}#stats{width:100%;margin:0;gap:12px}main{margin-top:10px}.details{grid-template-columns:1fr;padding:14px;gap:10px}.zoom{border:0;display:flex;gap:12px;align-items:center;padding:0}.zoom #zoom{width:auto;max-width:48%;height:82px;min-height:0}.frame figcaption{padding:4px;font-size:11px}.frame figcaption small{display:none}h2{font-size:20px}}
+.motion,.notes{border-top:1px solid var(--line);padding:9px 18px}.motion summary,.notes summary{cursor:pointer;color:var(--accent);font-weight:600}.motionTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.motionView{max-width:800px;margin:4px auto}.motionView video,.motionView img{width:100%;display:block;background:#13221d}.motionView [hidden],.notes[hidden],#pending[hidden]{display:none}.motion input[type=range]{width:min(300px,55vw)}.notes{padding:10px 0;margin-top:8px}.notes label{display:inline-flex;flex-direction:column;margin:5px 8px 4px 0;font-size:13px}.notes label input,.notes select,.notes textarea{font:inherit;border:1px solid #91aaa2;border-radius:4px;padding:5px}.notes textarea{display:block;width:100%;margin:5px 0}.pastTurn{color:#94461c;font-weight:600}
+.notes label[hidden],#summonChoice[hidden]{display:none}#summonChoice{margin-top:9px}#summonName{width:min(19em,100%)}
+</style></head><body><header><h1>斗技录像 · 快审台</h1><span id="queue"></span><div id="stats" class="mono" aria-live="polite"><span data-stat id="progress"></span><span data-stat id="calibration"></span><span data-stat id="controlStats"></span></div></header>
+<div class="progressbar"><i id="bar"></i></div><main>
+<nav><div class="row"><strong id="counter"></strong><span id="clip"></span><span id="usage" class="tag"></span></div><div class="row"><span id="saved"></span><button id="pending" hidden>回看待复核题</button><button id="prev">上一题</button><button id="next">下一题</button></div></nav>
+<section class="card" id="card" hidden><div id="frames">
+<figure class="frame"><figcaption>事前帧 <small id="label-before"></small></figcaption><img id="before" alt="出手前录像帧"></figure>
+<figure class="frame"><figcaption>高亮帧 <small id="label-highlight"></small></figcaption><div class="picture" id="picture"><img id="highlight" draggable="false" alt="红框定位的高亮证据"><span id="marker"></span></div></figure>
+<figure class="frame"><figcaption>结算帧 <small id="label-settlement"></small></figcaption><img id="settlement" alt="受效或相邻结算帧"></figure></div>
+<button type="button" id="jumpCast" hidden>看面板收起时的原帧</button>
+<details id="motionPanel" class="motion"><summary>看本手与后续动画</summary>
+<div class="motionTools"><button id="playTurn" type="button">播放本手</button><button id="playTail" type="button">从结算帧看后续</button><button id="pauseClip" type="button">暂停</button>
+<label>速度 <select id="rate"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select></label></div>
+<div class="motionView"><video id="movie" playsinline muted preload="none" hidden></video><img id="still" alt="所选原始录像帧" hidden></div>
+<div class="motionTools"><button id="stepBack" type="button">上一帧</button><input id="scrub" aria-label="回看原帧" type="range" step="1"><button id="stepNext" type="button">下一帧</button><span id="motionLabel"></span></div></details>
+<div class="details"><aside class="zoom"><div><strong>红框局部</strong><div class="over" id="box-source"></div></div><img id="zoom" alt="红框局部放大图"></aside>
+<fieldset id="answer"><div class="over" id="system"></div><h2 id="question"></h2><div id="raw"></div><div class="choices" id="choices"></div><details id="skillForms" hidden><summary>其他技能形态或装配</summary><div class="choices" id="formChoices"></div></details>
+<div class="controls"><button data-kind="false_positive"><kbd>9</kbd>非该类目标 / 系统字或残字误报</button><button data-kind="skip"><kbd>0</kbd>看不清 / 跳过</button></div>
+<div class="row" id="summonChoice" hidden><button type="button" id="summon">召唤物出手</button><input type="text" id="summonName" maxlength="64" aria-label="召唤物名称" placeholder="召唤物名称（可留空）"></div>
+<details class="notes" id="noCast"><summary>这几帧尚未出招</summary>
+<label>看到的画面<select id="noCastReason"><option value="">未细分</option><option value="camera_transition">切换视角</option><option value="awaiting_input">等待操作</option><option value="before_first_turn">开局结算，首回合未开始</option></select></label>
+<label id="noCastSideLabel">轮到哪一方<select id="noCastSide"><option value="">看不清</option><option value="enemy">敌方（行动条头像红框）</option><option value="ally">我方（行动条头像黄框）</option></select></label>
+<label>画面倒计时（可留空）<input id="noCastTimer" type="number" inputmode="numeric" step="1" min="0"></label>
+<button type="button" id="saveNoCast">保存这段未出招</button></details>
+<details class="notes" id="notes"><summary>目标待复核 · 记录已经看清的信息</summary>
+<label>施法者（可留空）<input id="noteActor" list="noteUnits" autocomplete="off"><datalist id="noteUnits"></datalist></label>
+<label>技能（可留空）<input id="noteSkill" list="noteSkills" autocomplete="off"><datalist id="noteSkills"></datalist></label>
+<label>受击阵营<select id="noteSide"><option value="">未知</option><option value="ally">我方</option><option value="enemy">敌方</option></select></label>
+<label>待复核原因<select id="noteReason"><option value="needs_later_animation">需看后续动画</option><option value="mechanism_unresolved">需核对技能机制</option><option value="camera_motion">镜头移动，目标待核</option><option value="selection_context">已辨认目标，补充观察</option></select></label>
+<label for="noteText">观察备注，可直接写整句话</label><textarea id="noteText" rows="2" maxlength="2000" placeholder="看到了什么？还需要哪段动画？"></textarea>
+<button id="savePartial" type="button">保存已知信息，目标待复核</button></details>
+<div id="scopeRow" hidden><span class="over">手动选择作用范围</span><div class="row" id="scopeChoices"></div></div>
+<details id="skillNote" class="notes" hidden><summary>记录技能横幅或效果</summary>
+<label for="skillEffect">看到的文字或效果</label><textarea id="skillEffect" rows="2" maxlength="2000"></textarea>
+<button type="button" id="skipWithNote">保留备注并跳过</button></details>
+<div class="overrides"><label id="searchLabel" for="search">以上都不是 · 输入目录名称</label><div class="row"><div class="search"><input type="text" autocomplete="off" id="search" placeholder="输入名称或部分汉字搜索目录" role="combobox" aria-controls="options" aria-autocomplete="list"><div id="options" role="listbox"></div></div><button class="primary" id="confirm">确认名称</button></div></div>
+</fieldset></div>
+<div class="archive" id="archive" hidden><label><input type="checkbox" id="keep"> 同时归档一张已确认的原像素裁片</label> <span id="archiveHint"></span> <img id="archiveThumb" hidden alt="待确认的原像素裁片"> <div id="assetEditor" class="row" hidden><label>裁片类型 <select id="assetKind"><option value="portrait">角色立绘 / 头像</option><option value="status">状态图标</option><option value="soul_icon">御魂图标</option></select></label><label>裁片名称 <input id="assetLabel" list="assetNames" placeholder="同类可沿用本题答案"></label><datalist id="assetNames"></datalist><button id="draw" hidden>在高亮帧框选</button></div></div></section>
+<section id="done" class="card" hidden><h2>本题库已审完</h2><button id="revisit">回看已答题目</button></section><div role="status" class="alert" id="message"></div></main>
+<script src="/ask_me_review.js"></script><script>
+"use strict";
+const $=s=>document.getElementById(s),pct=v=>(v*100).toFixed(1)+"%";
+const types={"御魂":"画面中触发了哪种御魂？","技能":"这一手施放了哪个技能？","目标":"这次施放选择了谁，或作用于哪个范围？","施法者":"这一手的施法者是谁？","抵抗":"画面里出现了哪种抵抗或免疫提示？","状态":"席位显示了什么状态？"};
+const labels={tykki:"Tykki-Mikk",main:"澄宝不睡觉",hen:"yys痕酱",kao:"yys靠脸混饭",ge:"鸽海成路",control:"十二夜梦"};
+const grounds={searched_battlefield:"全场搜索区，位置待定",observed_overlay:"已定位的文字或图标",bound_seat:"已知席位",observed_rail_portrait:"行动条头像",candidate_seats:"候选席位区",observed_button_row:"技能按钮区",observed_rail_column:"行动条候选区"};
+let boot,q=null,stats,busy=false,serial=0,selection=null,drawing=false,origin=null,suggestions=[],active=-1,chosenCategory=null;
+async function api(url,options){const r=await fetch(url,options);const v=await r.json();if(!r.ok)throw Error(v.error||r.status);return v}
+function message(s){$("message").textContent=s}
+function viewStats(s){stats=s;const pending=s.pending_review||[];$("pending").hidden=!pending.length;$("pending").textContent="回看待复核题（"+pending.length+"）";$("progress").textContent="已答 "+s.answered+" / "+s.total+" · 跳过 "+s.skipped+(s.auto_skipped?" · 系统略过 "+s.auto_skipped:"");$("calibration").textContent=s.probes?"高置信探针　自评 "+pct(s.confidence)+" · 实核 "+pct(s.accuracy)+"（"+s.correct+"/"+s.probes+"）":"高置信探针　自评 / 实核待作答";const held=s.calibration_by_usage?.calibration_only;$("controlStats").textContent=held?.probes?"独立校准　自评 "+pct(held.confidence)+" · 实核 "+held.correct+"/"+held.probes:"";$("bar").style.width=(s.total?(s.answered+(s.auto_skipped||0))/s.total*100:0)+"%"}
+const summonOwner=v=>q?.field_type==="目标"&&boot.summon_target_owners?.[v];
+const label=v=>v&&v===q?.system_actor?v+"（系统回合）":boot.scopes[v]||(summonOwner(v)?v+"（"+summonOwner(v)+"的召唤物）":v);
+const opts=()=>{
+  const choices=q.candidates.filter(c=>c.value!=="无法辨认");
+  if(q.allows_mixed_set&&!choices.some(c=>c.value==="散件"))choices.push({value:"散件"});
+  if(q.system_actor&&!choices.some(c=>c.value===q.system_actor))choices.push({value:q.system_actor});
+  return choices;
+};
+function finish(){reviewClip.clear();q=null;$("card").hidden=true;$("done").hidden=false;$("counter").textContent="已审完";for(const k of ["clip","usage","saved"])$(k).textContent="";$("prev").disabled=$("next").disabled=true}
+async function show(i){const own=++serial;reviewClip.clear();busy=true;drawing=false;origin=null;selection=null;message("");clearSearch();try{const row=await api("/api/question?index="+i);if(own!==serial)return;q=row;reviewClip.load(q);showObservation(q);showClassification(q);$("done").hidden=true;$("card").hidden=false;$("answer").disabled=false;$("counter").textContent="第 "+(i+1)+" / "+stats.total+" 题";$("clip").textContent=labels[q.clip]||q.clip;$("usage").textContent=q.usage==="development"?"开发 / 学习":"独立校准";$("prev").disabled=i===0;$("next").disabled=i+1===stats.total;$("saved").textContent=q.saved?"已保存 · "+(["value","system_turn"].includes(q.saved.kind)?label(q.saved.value):q.saved.kind==="skip"?"跳过":q.saved.kind==="partial"?"目标待复核":q.saved.kind==="summon"?"召唤物出手":"误报")+classificationSummary(q)+(q.observation?" · 有观察备注":""):"";
+for(const role of ["before","highlight","settlement","zoom"]){const im=$(role);im.src="/frame/"+q.id+"/"+role;im.onerror=()=>message("原帧载入失败，请核对本地录像。");if(role!=="zoom"){const context=(q.keyframe_evidence||{})[role];$("label-"+role).textContent="#"+q.keyframes[role]+(context&&context.includes("context")?" · 上下文":"")}}
+$("box-source").textContent=q.bbox?(grounds[q.bbox_source]||"原帧像素框"):"这道旧题缺少定位框";$("zoom").hidden=!q.bbox;
+$("system").textContent=q.field_type+"　·　"+(q.calibration_probe?"高置信校准探针":"待人工确认")+"　·　系统自评 "+pct(q.confidence||0);$("question").textContent=q.reason==="rail_equipment_circle"?"当前行动者佩戴了哪套御魂？":types[q.field_type]||("请确认"+q.field_type);$("raw").textContent=q.ocr_raw?"OCR 读数　「"+q.ocr_raw+"」":"没有文字读数";
+const forms=q.other_skill_forms||[];$("skillForms").hidden=!forms.length;$("skillForms").open=false;$("formChoices").replaceChildren();for(const value of forms){const b=document.createElement("button");b.type="button";b.textContent=value;b.onclick=()=>answer("value",value);$("formChoices").append(b)}
+$("choices").replaceChildren();opts().forEach((c,j)=>{const b=document.createElement("button");b.dataset.value=c.value;const key=document.createElement("kbd");if(j<8){key.textContent=j+1;b.append(key)}b.append(document.createTextNode(c.value==="散件"?"散件（无四件套）":label(c.value)));b.onclick=()=>answer("value",c.value);$("choices").append(b)});
+$("archive").hidden=q.usage!=="development";$("assetKind").value=q.asset?.kind||({"御魂":"soul_icon","施法者":"portrait","目标":"portrait"}[q.field_type])||"status";$("assetLabel").value="";assetNames();$("keep").checked=Boolean(q.asset)&&q.saved?.kind!=="system_turn"&&q.saved?.value!=="散件"&&!summonOwner(q.saved?.value)&&!q.classification&&!$("archive").hidden;$("marker").style.display="none";$("picture").classList.remove("drawing");$("archiveThumb").hidden=!q.asset;if(q.asset)$("archiveThumb").src="/frame/"+q.id+"/asset";setArchive()
+if(q.withdrawn){$("saved").textContent="系统已略过 · "+q.withdrawn;$("archive").hidden=true;$("answer").disabled=true}
+}catch(e){message(e.message)}finally{if(own===serial)busy=false}}
+function clearSearch(){chosenCategory=null;$("confirm").textContent="确认名称";$("search").value="";$("options").replaceChildren();suggestions=[];active=-1;$("search").setAttribute("aria-expanded","false")}
+function oneEdit(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,n=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++n>1)return false;if(a.length>=b.length)i++;if(b.length>=a.length)j++}return n+a.length-i+b.length-j<=1}
+function matches(word,query){word=word.normalize("NFKC").toLowerCase();query=query.normalize("NFKC").toLowerCase();if(word===query)return 0;if(word.startsWith(query))return 1;if(word.includes(query))return 2;let i=0;for(const c of word)if(c===query[i])i++;if(i===query.length)return 3;return query.length>=2&&oneEdit(word,query)?4:99}
+function searchCategories(){return q.field_type==="御魂"?["御魂","技能"]:[q.field_type]}
+function searchWords(category){
+  const words=boot.words[category]||[];
+  if(category==="施法者"&&q.system_actor)return [...words,q.system_actor];
+  return category==="御魂"&&q.allows_mixed_set?[...words,"散件"]:words;
+}
+function exactCategories(name){
+  const found=searchCategories().filter(c=>searchWords(c).includes(name));
+  if(q.field_type==="技能"&&boot.words["施法者"].includes(name))found.push("角色线索");
+  return found;
+}
+function confirmText(category){
+  if(category==="角色线索")$("confirm").textContent="只记角色，技能待核";
+  else $("confirm").textContent=q.field_type==="御魂"&&category==="技能"?"保存技能并标记御魂误报":"确认名称";
+}
+function ownerChoices(query, ordinary){
+  if(q.field_type!=="技能")return ordinary.slice(0,12);
+  const units=boot.words["施法者"];
+  if(units.includes(query)){
+    const skills=boot.skills_by_owner?.[query]||[];
+    const related=[...ordinary.filter(item=>item.value===query),
+      {category:"角色线索",value:query,display:"只记角色 · "+query+"（技能待核）"},
+      ...skills.filter(name=>name!==query).map(value=>({value,category:"技能",display:query+" · "+value}))];
+    return related.concat(ordinary.filter(item=>item.value!==query&&!skills.includes(item.value))
+      .slice(0,Math.max(0,12-related.length)));
+  }
+  if(query.length<2)return ordinary.slice(0,12);
+  const owners=units.filter(name=>name.includes(query)).map(value=>({value,category:"查式神",display:"查看 "+value+" 的技能"}));
+  const exact=ordinary.filter(item=>item.rank===0);
+  return [...exact,...owners,...ordinary.filter(item=>item.rank!==0)].slice(0,12);
+}
+function search(){
+  const query=$("search").value.trim();
+  chosenCategory=null;active=-1;
+  const exact=exactCategories(query);
+  confirmText(exact.length===1?exact[0]:null);
+  suggestions=[];
+  if(query){
+    for(const category of searchCategories()){
+      for(const value of searchWords(category)){
+        const rank=Math.min(matches(value,query),matches(label(value),query));
+        if(rank<99)suggestions.push({category,value,rank});
+      }
+    }
+    suggestions.sort((a,b)=>a.rank-b.rank||Number(b.category===q.field_type)-Number(a.category===q.field_type)||
+      a.value.length-b.value.length||a.value.localeCompare(b.value,"zh-CN"));
+    suggestions=ownerChoices(query,suggestions);
+  }
+  paintSuggestions();
+}
+function paintSuggestions(){
+  $("options").replaceChildren();
+  suggestions.forEach((item,i)=>{
+    const b=document.createElement("button");b.type="button";b.setAttribute("role","option");
+    b.setAttribute("aria-selected",i===active);b.textContent=item.display||((q.field_type==="御魂"?item.category+" · ":"")+label(item.value));
+    b.className=i===active?"on":"";b.onmousedown=e=>e.preventDefault();b.onclick=()=>setChoice(item);$("options").append(b);
+  });
+  $("search").setAttribute("aria-expanded",suggestions.length?"true":"false");
+}
+function setChoice(item){
+  $("search").value=item.value;
+  if(item.category==="查式神"){search();$("search").focus();return}
+  chosenCategory=item.category;suggestions=[];paintSuggestions();
+  confirmText(item.category);$("confirm").focus();
+}
+function submitName(){
+  const name=$("search").value.trim(),categories=exactCategories(name);
+  const category=chosenCategory||(categories.length===1?categories[0]:null);
+  if(category==="技能"&&q.field_type==="御魂")return answer("false_positive",null,null,{category,name});
+  if(q.field_type==="技能"&&category==="角色线索"){
+    const line="画面中认出「"+name+"」，具体技能待核。";
+    const previous=$("skillEffect").value.trim();
+    const note=previous.includes(line)?previous:[previous,line].filter(Boolean).join("\n");
+    if(note.length>2000){message("观察备注最多可写 2000 字。");return}
+    return answer("skip",null,{reason:"unresolved_skill_reading",note});
+  }
+  if(category===q.field_type)return answer("value",name);
+  if(categories.length>1){message("请选择带类别的候选名称。");return}
+  if(q.field_type==="施法者"&&name==="召唤物")return saveSummon();
+  if(q.field_type==="目标"&&name){
+    $("notes").open=true;if(!$("noteText").value)$("noteText").value=name;$("noteText").focus();
+    message("这段说明已放入观察备注。可以保存，目标名字可留空。");return;
+  }
+  message("请从目录选择完整名称。");
+}
+function assetNames(){const kind=$("assetKind").value,words=kind==="soul_icon"?boot.words["御魂"]:kind==="portrait"?boot.words["施法者"]:[...new Set([...boot.words["状态"],...boot.words["抵抗"]])];$("assetNames").replaceChildren(...words.map(name=>{const o=document.createElement("option");o.value=name;return o}))}
+$("assetKind").onchange=()=>{selection=null;$("assetLabel").value="";$("marker").style.display="none";assetNames();setArchive()};
+function setArchive(){const on=$("keep").checked;$("assetEditor").hidden=!on;$("draw").hidden=!on;$("archiveHint").textContent=on?(selection?"已框选原图区域":q.asset?"将保存右侧预览的原像素区域":"请在高亮帧框出对应立绘、状态或御魂图标"):"";if(!on){drawing=false;$("picture").classList.remove("drawing")}}
+function point(e){const im=$("highlight"),r=im.getBoundingClientRect();return [Math.min(im.naturalWidth,Math.max(0,Math.round((e.clientX-r.left)*im.naturalWidth/r.width))),Math.min(im.naturalHeight,Math.max(0,Math.round((e.clientY-r.top)*im.naturalHeight/r.height)))]}
+function mark(b){const im=$("highlight"),m=$("marker");m.style.display="block";m.style.left=b[0]/im.naturalWidth*100+"%";m.style.top=b[1]/im.naturalHeight*100+"%";m.style.width=(b[2]-b[0])/im.naturalWidth*100+"%";m.style.height=(b[3]-b[1])/im.naturalHeight*100+"%"}
+const normalized=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];
+$("draw").onclick=()=>{drawing=true;$("picture").classList.add("drawing");message("在中间原帧拖动，框住一个可辨认的图标或角色。")};
+$("picture").onpointerdown=e=>{if(!drawing)return;e.preventDefault();origin=point(e);$("picture").setPointerCapture(e.pointerId)};
+$("picture").onpointermove=e=>{if(origin)mark(normalized(origin,point(e)))};
+$("picture").onpointerup=e=>{if(!origin)return;const b=normalized(origin,point(e));origin=null;drawing=false;$("picture").classList.remove("drawing");if(b[2]-b[0]>=3&&b[3]-b[1]>=3){selection=b;mark(b);setArchive();message("")}else{$("marker").style.display="none";message("裁片太小，请重新框选。")}};
+async function answer(kind,value=null,observation=null,classification=null){if(!q||busy||q.withdrawn)return;
+if(kind==="value"&&q.system_actor&&value===q.system_actor)kind="system_turn";
+if(kind==="value"&&q.field_type==="目标"&&$("notes").open&&$("noteReason").value==="selection_context"){
+  observation={reason:"selection_context",actor:$("noteActor").value.trim(),skill:$("noteSkill").value.trim(),
+    target_side:$("noteSide").value,note:$("noteText").value};
+}
+if(kind==="value"&&q.field_type==="技能"&&$("skillNote").open){
+  const note=$("skillEffect").value.trim(), previous=q.observation;
+  if(note&&(previous?.note!==note||(previous.reason==="effect_evidence"&&previous.skill===value))){
+    observation={reason:"effect_evidence",skill:value,note};
+  }
+}
+if(!observation&&kind==="skip"&&q.field_type==="技能"&&$("skillNote").open&&$("skillEffect").value.trim()){
+  observation={reason:"unresolved_skill_reading",note:$("skillEffect").value.trim()};
+}
+if(classification&&!boot.supports_classification){message("快审台正在更新，请刷新本题后保存。");return}
+const target=q;let crop=null;
+const noDefaultPortrait=q.field_type==="目标"&&(Object.hasOwn(boot.scopes,value)||summonOwner(value));
+if(kind==="value"&&value!=="散件"&&!(noDefaultPortrait&&!$("assetLabel").value.trim())&&!$("archive").hidden&&$("keep").checked){const type=$("assetKind").value;crop=selection?{bbox:selection}:target.asset?.kind===type?{observed:true}:null;if(crop){crop.kind=type;crop.label=$("assetLabel").value.trim()||null}if(!crop){message("请先框选裁片，或取消原图归档。");return}}
+busy=true;$("answer").disabled=true;$("prev").disabled=$("next").disabled=true;message("");try{const s=await api("/api/answer",{method:"POST",headers:{"Content-Type":"application/json","X-Review-Token":boot.token},body:JSON.stringify({id:target.id,kind,value,crop,observation,classification,keep_existing_answer:kind==="skip"&&target.saved?.kind==="skip"&&Boolean(observation)&&reviewClip.lastSeen()==null,reviewed_until_frame:reviewClip.lastSeen(),reviewed_from_frame:reviewClip.firstSeen()})});viewStats(s);if(s.next===null)finish();else await show(s.next)}catch(e){message(e.message);$("answer").disabled=false;$("prev").disabled=q.index===0;$("next").disabled=q.index+1===stats.total}finally{busy=false}}
+function showClassification(row){
+  const target=row.field_type==="目标";
+  $("scopeRow").hidden=!target;
+  $("scopeChoices").replaceChildren();
+  if(target){
+    for(const [value,name] of Object.entries(boot.scopes)){
+      const button=document.createElement("button");button.type="button";button.textContent=name;
+      button.onclick=()=>answer("value",value);$("scopeChoices").append(button);
+    }
+  }
+  $("skillNote").hidden=row.field_type!=="技能";
+  const skillNote=row.field_type==="技能"&&["effect_evidence","unresolved_skill_reading"].includes(row.observation?.reason);
+  $("skillNote").open=Boolean(skillNote);
+  $("skillEffect").value=skillNote?row.observation.note:"";
+  $("summonChoice").hidden=row.field_type!=="施法者";
+  const timing=row.classification?.category==="尚未出招"?row.classification:null;
+  $("noCast").hidden=!["目标","技能","施法者"].includes(row.field_type);
+  $("noCast").open=Boolean(timing);
+  $("noCastReason").value=timing?.reason||"";
+  $("noCastSide").value=timing?.turn_side||"";
+  updateNoCastSide();
+  $("noCastTimer").value=timing?.countdown??"";
+  $("summonName").value=row.classification?.category==="召唤物"?row.classification.name||"":"";
+  $("searchLabel").textContent=row.field_type==="御魂"?"以上都不是 · 搜索御魂或技能":row.field_type==="技能"?"手动查询 · 输入技能名或式神名":target?"以上都不是 · 搜索式神或召唤物":"以上都不是 · 输入目录名称";
+}
+function classificationSummary(row){
+  const c=row.classification;
+  if(!c)return "";
+  if(c.category==="技能")return " · 技能「"+c.name+"」";
+  if(c.category==="尚未出招")return " · "+({enemy:"敌方",ally:"我方"}[c.turn_side]||"这段")+"尚未出招"+({camera_transition:" · 切换视角",awaiting_input:" · 等待操作",before_first_turn:" · 开局结算"}[c.reason]||"")+
+    (c.countdown!=null?" · 倒计时 "+c.countdown:"");
+  return (row.saved.kind==="summon"?"":" · 召唤物出手")+(c.name?" · "+c.name:" · 名称未知");
+}
+function saveSummon(){return answer("summon",null,null,{category:"召唤物",name:$("summonName").value.trim()||null})}
+$("summon").onclick=saveSummon;
+$("skipWithNote").onclick=()=>answer("skip");
+function updateNoCastSide(){
+  const beforeFirst=$("noCastReason").value==="before_first_turn";
+  $("noCastSideLabel").hidden=!boot.supports_turn_side||beforeFirst;
+  if(beforeFirst)$("noCastSide").value="";
+}
+$("noCastReason").onchange=updateNoCastSide;
+$("saveNoCast").onclick=()=>{
+  const input=$("noCastTimer");
+  if(!input.reportValidity())return;
+  return answer("false_positive",null,null,{category:"尚未出招",reason:$("noCastReason").value||null,
+    ...(boot.supports_turn_side?{turn_side:$("noCastSide").value||null}:{}),
+    countdown:input.value===""?null:input.valueAsNumber});
+};
+function showObservation(row){const o=row.observation||{};$("notes").hidden=row.field_type!=="目标";$("notes").open=Boolean(row.observation);$("noteActor").value=o.actor||"";$("noteSkill").value=o.skill||"";$("noteSide").value=o.target_side||"";$("noteReason").value=o.reason||"needs_later_animation";$("noteText").value=o.note||""}
+function loadNoteWords(){for(const [id,kind] of [["noteUnits","施法者"],["noteSkills","技能"]]){const el=$(id);el.replaceChildren(...boot.words[kind].map(name=>{const opt=document.createElement("option");opt.value=name;return opt}))}}
+$("savePartial").onclick=()=>answer("partial",null,{actor:$("noteActor").value.trim(),skill:$("noteSkill").value.trim(),target_side:$("noteSide").value,reason:$("noteReason").value,note:$("noteText").value});
+$("pending").onclick=()=>{if(busy)return;const list=stats.pending_review||[];if(list.length)show(list.find(i=>i>(q?.index??-1))??list[0])};
+$("search").oninput=search;$("search").onkeydown=e=>{if(e.isComposing)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(suggestions.length){active=(active+(e.key==="ArrowDown"?1:-1)+suggestions.length)%suggestions.length;paintSuggestions()}}else if(e.key==="Enter"){e.preventDefault();if(suggestions.length)setChoice(suggestions[Math.max(0,active)]);else submitName()}else if(e.key==="Escape"){suggestions=[];paintSuggestions();$("search").blur()}};
+$("confirm").onclick=submitName;$("keep").onchange=setArchive;
+document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>answer(b.dataset.kind));
+document.addEventListener("keydown",e=>{if(busy||!q||e.repeat||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.target.matches("input,textarea,select,[contenteditable=true]"))return;if(e.key==="9"||e.key==="0"){e.preventDefault();answer(e.key==="9"?"false_positive":"skip")}else if(/^[1-8]$/.test(e.key)){const c=opts()[Number(e.key)-1];if(c){e.preventDefault();answer("value",c.value)}}});
+$("prev").onclick=()=>{if(!busy&&q&&q.index>0)show(q.index-1)};$("next").onclick=()=>{if(!busy&&q&&q.index+1<stats.total)show(q.index+1)};$("revisit").onclick=()=>{if(stats.total)show(0)};
+(async()=>{try{boot=await api("/api/start");loadNoteWords();$("queue").textContent=boot.queue;viewStats(boot.progress);const direct=Number(new URLSearchParams(location.search).get("q"));if(Number.isInteger(direct)&&direct>=1&&direct<=stats.total)await show(direct-1);else if(stats.next===null)finish();else await show(stats.next)}catch(e){message(e.message)}})();
+</script></body></html>
