@@ -88,6 +88,7 @@ def stream(args, publish, stop, *, reset_generation=None):
         t0=time.monotonic()
         tick=0
         generation=None
+        active_generation=None
         native_rect=None
         last_status=None
         applied_reset=0
@@ -123,12 +124,18 @@ def stream(args, publish, stop, *, reset_generation=None):
                 status="录像回放"
             else:
                 frame,status=source.read(now)
-                if generation is not None and generation!=source.generation:
-                    hold=vision.cleared_screen
-                    vision=create_vision()
-                    rail_active=False
-                    vision.cleared_screen=hold
                 generation=source.generation
+                if active_generation!=generation:
+                    rail_active=False
+                    # Losing a window must immediately cancel the old display.
+                    # Build a new tracker only on the next usable source, once.
+                    if frame is not None:
+                        if active_generation is not None:
+                            hold=vision.cleared_screen
+                            vision=create_vision()
+                            vision.cleared_screen=hold
+                        active_generation=generation
+                        native_rect=None
                 desc=source.description
                 # The emulator supplies physical render bounds independently of the game scene.
                 rect=(FULL if desc.get("child_class","").lower() in ("nemuwin","therender") else None)
@@ -142,7 +149,7 @@ def stream(args, publish, stop, *, reset_generation=None):
             if frame is None:
                 rail_active=False
                 gap=None
-                if status.startswith(("渲染面全黑","画面静止或冻结")):
+                if active_generation==generation and status.startswith(("渲染面全黑","画面静止或冻结")):
                     gap=vision.capture_gap(stamp,black=status.startswith("渲染面全黑"))
                 if status!=last_status or gap and gap.get("match_reset"):
                     publish(dict(gap or {"paused":True,"notices":vision.notices},status=status,

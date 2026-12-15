@@ -23,7 +23,7 @@ def telemetry(view):
                 skill=choice.get("skill"),button=choice.get("path"),target=view["mark"].get("target"),
                 name=view["mark"].get("name"),area=view["mark"].get("area"),warning=view["mark"].get("warning"),
                 latency_ms=view["latency_ms"],requests=view["requests"],replies=view["replies"],
-                error=view["error"],ocr_backend=view.get("ocr_backend"),
+                error=view["error"],ocr_backend=view.get("ocr_backend"),status=view.get("status"),
                 waiting_for=None if choice or view.get("calculating") else
                 ("鬼火" if view.get("waiting_orbs") else view.get("input_hint")))
 
@@ -104,7 +104,15 @@ def run(args):
             stream(args,feed.receive,stop,reset_generation=feed.generation)
         except Exception as exc:
             errors.append(str(exc))
-            session.ingest({"error":True,"status":str(exc)})
+            if isinstance(exc, (ImportError, FileNotFoundError)):
+                message="识屏组件缺失，请完整解压后再自检（C11）"
+            elif isinstance(exc, PermissionError):
+                message="识屏权限不足，请检查窗口和目录权限（C12）"
+            elif isinstance(exc, OSError):
+                message="系统采集组件异常，请还原游戏并重启参谋（C13）"
+            else:
+                message="识屏线程已停止，请关闭参谋后重新自检（C10）"
+            session.ingest({"error":True,"status":message})
         finally:
             ended.set()
     worker=Thread(target=capture,name="coach-pixel-reader",daemon=True)
@@ -138,8 +146,7 @@ def run(args):
             root.update_idletasks()
             # Position before the first map if a game window is already present.
             widget.dock()
-            if not widget.hidden_for_space:
-                root.deiconify()
+            root.deiconify()
             def tick():
                 v=session.view()
                 widget.render(v)

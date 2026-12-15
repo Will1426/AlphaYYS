@@ -71,7 +71,7 @@ def unit(stat):
 
 def decimal_text(number):
     if isinstance(number, bool) or not isinstance(number, (int, Decimal)) or not Decimal(number).is_finite():
-        raise ExportError("属性数据包含无效数值，请重新全量导出。")
+        raise ExportError("属性数据包含无效数值，请重新全量导出（I10）")
     return str(number)
 
 
@@ -103,25 +103,25 @@ class ExportError(ValueError):
 
 def _check_format(raw):
     if not isinstance(raw, dict) or not isinstance(raw.get("format"), str) or raw["format"] not in SOUL_LISTS:
-        raise ExportError("格式不支持。请选择平安志桌面版或 MuMu 版「全量导出」生成的单个角色 JSON。")
+        raise ExportError("格式不支持。请选择平安志桌面版或 MuMu 版「全量导出」生成的单个角色 JSON（I11）")
     return SOUL_LISTS[raw["format"]]
 
 
 def current_snapshot(raw, secret, species, sets):
     field = _check_format(raw)
     if raw.get("completeness") != "complete":
-        raise ExportError("快照未标记为完整，请使用平安志「全量导出」。")
+        raise ExportError("快照未标记为完整，请使用平安志「全量导出」（I12）")
     heroes, souls = raw.get("heroes"), raw.get(field)
     if not isinstance(heroes, dict):
-        raise ExportError("式神清单 heroes 缺失或格式不对，请全量导出。")
+        raise ExportError("式神清单 heroes 缺失或格式不对，请全量导出（I13）")
     if not isinstance(souls, list):
-        raise ExportError(f"御魂清单 {field} 缺失或格式不对，请全量导出。")
+        raise ExportError(f"御魂清单 {field} 缺失或格式不对，请全量导出（I14）")
     if (raw.get("heroCount") != len(heroes) or raw.get("retainedCount") != len(souls)
             or raw.get("inventoryCount") != len(souls) or raw.get("excludedCount") or raw.get("excludedHeroCount")):
-        raise ExportError("导出的式神或御魂数量对不上，或勾选了排除项。请取消筛选后全量导出。")
+        raise ExportError("导出的式神或御魂数量对不上，或勾选了排除项。请取消筛选后全量导出（I15）")
     identity = raw.get("player")
     if not isinstance(identity, dict) or any(identity.get(k) in (None,"") for k in ("serverId","shortId")):
-        raise ExportError("导出未包含完整的区服与角色标识，请在本机重新全量导出。")
+        raise ExportError("导出未包含完整的区服与角色标识，请在本机重新全量导出（I16）")
     def token(*parts):
         return hmac.new(secret, packed(parts), hashlib.sha256).hexdigest()
     account = token("account", str(identity["serverId"]), str(identity["shortId"]))
@@ -133,11 +133,11 @@ def current_snapshot(raw, secret, species, sets):
         hi.append((account, hero_key, species_code, species.get(species_code), hero["level"], hero["star"],
                    hero["awake"], hero.get("lock")))
         if len(hero["attrs"]) != len(PANEL):
-            raise ExportError("式神面板不完整，应有 8 项属性，请重新导出。")
+            raise ExportError("式神面板不完整，应有 8 项属性，请重新导出（I17）")
         for i, (typ, row) in enumerate(zip(PANEL, hero["attrs"])):
             if i < 6:
                 if not isinstance(row, list) or len(row) != 4:
-                    raise ExportError("式神面板缺少基础值、固定值、加成或合计，请重新导出。")
+                    raise ExportError("式神面板缺少基础值、固定值、加成或合计，请重新导出（I18）")
                 columns = tuple(decimal_text(v) for v in row)
             else:
                 columns = (None, None, None, decimal_text(row))
@@ -146,13 +146,13 @@ def current_snapshot(raw, secret, species, sets):
             skills.append((account, hero_key, i, str(skill_code), level))
         for soul_id in hero["equips"]:
             if soul_id in worn:
-                raise ExportError("同一件御魂被多名式神同时穿戴，请刷新库存并重新导出。")
+                raise ExportError("同一件御魂被多名式神同时穿戴，请刷新库存并重新导出（I19）")
             worn[soul_id] = (source_key, hero_key, species.get(species_code))
     seen = set()
     for soul in sorted(souls, key=lambda row: row["id"]):
         source_key = soul["id"]
         if source_key in seen:
-            raise ExportError("御魂清单含重复记录，请刷新库存并重新导出。")
+            raise ExportError("御魂清单含重复记录，请刷新库存并重新导出（I20）")
         seen.add(source_key)
         soul_key = token(account, "soul", source_key)
         name = str(soul["setId"])
@@ -163,10 +163,10 @@ def current_snapshot(raw, secret, species, sets):
             match = EQUIPPED.fullmatch(state)
             if (not match or match[2] != placement[0]
                     or (placement[2] and match[1] != placement[2])):
-                raise ExportError("御魂穿戴信息与式神记录不一致，请同步库存后重新全量导出。")
+                raise ExportError("御魂穿戴信息与式神记录不一致，请同步库存后重新全量导出（I21）")
             equips.append((account, placement[1], soul_key, slot))
         elif state != "bag":
-            raise ExportError("已装备的御魂找不到对应式神，请同时全量导出式神和御魂。")
+            raise ExportError("已装备的御魂找不到对应式神，请同时全量导出式神和御魂（I22）")
         gear.append((account, soul_key, name, sets.get(name), name if name in sets or name in SUPPORT_SETS else None, slot,
                      soul["quality"], soul["level"], soul.get("garbage"), soul.get("initialSubstatCount"),
                      "equipped" if placement else "bag"))
@@ -177,7 +177,7 @@ def current_snapshot(raw, secret, species, sets):
             attrs.append((account,soul_key,i,"fixed" if attr.get("fixedAttribute") else "sub",
                           typ,unit(typ),decimal_text(attr["value"]),attr.get("enhancementCount")))
     if not set(worn) <= seen:
-        raise ExportError("导出缺少已穿戴的御魂，请取消排除项后全量导出。")
+        raise ExportError("导出缺少已穿戴的御魂，请取消排除项后全量导出（I23）")
     return account, {"hero_instance":hi,"hero_panel":panels,"hero_skill":skills,
                      "soul":gear,"soul_stat":attrs,"equipment":equips}
 
@@ -214,9 +214,9 @@ def import_file(path, target=DEFAULT_DB, catalog=PUBLIC_DB, *, allow_unmapped=Fa
     try:
         moment = datetime.fromisoformat(captured.replace("Z","+00:00"))
     except (ValueError, AttributeError, TypeError) as exc:
-        raise ExportError("快照时间 capturedAt 缺失或无效，请重新导出。") from exc
+        raise ExportError("快照时间 capturedAt 缺失或无效，请重新导出（I24）") from exc
     if moment.tzinfo is None:
-        raise ExportError("导出时间缺少时区，请更新平安志后重新导出。")
+        raise ExportError("导出时间缺少时区，请更新平安志后重新导出（I25）")
     if allow_unmapped and not catalog.is_file():
         revision, species, sets = "catalog-unavailable", {}, {}
     else:

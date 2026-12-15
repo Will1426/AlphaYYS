@@ -41,8 +41,8 @@ class LiveMatchArchive:
                 changed=sum(d["comparison"].startswith("changed_") for d in match.get("decisions",()))
                 if changed:
                     message+=f" · 改招或换目标 {changed} 手"
-            except Exception as exc:
-                message="归档失败 · "+str(exc)
+            except Exception:
+                message="归档失败，请检查目录权限或文件占用（R01）"
             with self.lock:
                 if self.last and self.last["game"]==match["game"]:
                     self.message=message

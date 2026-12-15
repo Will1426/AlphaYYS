@@ -35,17 +35,18 @@ def check_recognition(cpu=False):
                        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         report=json.loads((ROOT/'results/runtime-check.json').read_text('utf-8'))
         if not report.get("references") or not all(report.get(k) for k in ("skills", "portraits", "soul_vectors", "anchors")):
-            return "识别特征未加载。请把新版完整解压到新目录，保留 _internal 文件夹。"
+            return "识别特征未加载。请完整解压，保留 _internal 文件夹（G03）"
         reason=report.get('fallback')
         label=report['selected']
         if reason:
-            label += f'（{reason}，已回退）'
-        return (f"识屏自检通过 · {label} · 测试数字 3/3 · {report['digits_ms']} ms\n"
-                f"已加载技能 {report['skills']} 条、角色 {report['portraits']} 条。未采集游戏画面。")
+            label += ' · 已回退（G04）'
+        return (f"文字自检通过 · {label} · 数字 3/3 · {report['digits_ms']} ms\n"
+                f"技能 {report['skills']} 条 · 角色 {report['portraits']} 条 · 未采集画面\n"
+                f"{report.get('window_status', '未检查窗口，请打开参谋确认（C00）')}")
     except subprocess.TimeoutExpired:
-        return '自检超时。请用兼容模式重试，并检查显卡驱动。'
+        return '自检超时，请用兼容模式重试并检查显卡驱动（G01）'
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError):
-        return '自检未通过。请完整解压到可写目录，用兼容模式重试。'
+        return '自检未通过，请完整解压到可写目录，用兼容模式重试（G02）'
 
 
 def make_window():
@@ -92,7 +93,7 @@ class StartScreen:
                              disabledforeground='#a2b4b1',padx=px(19),pady=px(9),command=fn)
         hero=tk.Frame(root,bg=INK,padx=px(32),pady=px(20))
         hero.pack(fill='x')
-        label(hero,'ONMYOJI  STRATEGY     /     v0.1.3  ALPHA',12,GOLD,True).pack(anchor='w')
+        label(hero,'ONMYOJI  STRATEGY     /     v0.1.4  ALPHA',12,GOLD,True).pack(anchor='w')
         label(hero,'Alpha阴阳师',31,'white',True).pack(anchor='w',pady=(px(4),0))
         label(hero,'阴阳师实时斗技计算器    ·    御魂规划与对局参考',15,'#d3e3df').pack(anchor='w')
         body=tk.Frame(root,bg=PAPER,padx=px(32),pady=px(17))
@@ -125,7 +126,7 @@ class StartScreen:
         self.open_btn=button(out,'打开填空卡',self.open_report,bg=INK)
         self.open_btn.pack(side='right')
         label(out,size=17,bold=True,textvariable=self.summary).pack(anchor='w')
-        label(out,size=14,fg=MUTED,textvariable=self.message,wraplength=px(465)).pack(anchor='w',pady=(px(4),0))
+        label(out,size=14,fg=MUTED,textvariable=self.message,wraplength=px(465),height=3).pack(anchor='w',pady=(px(4),0))
         self.progress=ttk.Progressbar(body,mode='determinate',length=px(300))
         self.progress.pack(fill='x',pady=(0,px(16)))
         row=tk.Frame(body,bg=PAPER)
@@ -162,7 +163,7 @@ class StartScreen:
 
     def close(self):
         if self.busy:
-            self.message.set('本地任务进行中，请稍后关闭。')
+            self.message.set('本地任务进行中，请稍后关闭（L03）')
         else:
             self.root.destroy()
 
@@ -175,7 +176,7 @@ class StartScreen:
     def drop(self,event):
         names=self.root.tk.splitlist(event.data)
         if self.busy or len(names)!=1:
-            self.message.set('请等当前任务结束，每次只拖入一个完整 JSON。')
+            self.message.set('请等当前任务结束，每次只拖入一个完整 JSON（I08）')
             return 'refuse_drop'
         self.start(names[0])
         return 'copy'
@@ -188,7 +189,7 @@ class StartScreen:
             if not 1 <= n <= 88:
                 raise ValueError
         except ValueError:
-            self.message.set('请填写 1～88 的整数，再选择文件。')
+            self.message.set('请填写 1～88 的整数，再选择文件（I09）')
             return
         self.busy=True
         self.controls()
@@ -202,8 +203,7 @@ class StartScreen:
                 result=prepare(file,n,root=self.home,progress=lambda s:self.mail.put(('status',s)),notices=notices)
                 self.mail.put(('ok',(len(result),notices)))
             except Exception as err:
-                self.mail.put(('error',str(err) if isinstance(err,ValueError) else
-                               f'请检查文件格式和目录写入权限（{type(err).__name__}）。'))
+                self.mail.put(('error',import_message(err)))
         threading.Thread(target=task,daemon=True).start()
 
     def poll(self):
@@ -226,12 +226,12 @@ class StartScreen:
                                      '请按顺序核对后穿戴。条件不足时只展示通过校验的方案。')
                 else:
                     self.summary.set('本次未完成，已有方案保持不变')
-                    self.message.set(value[:130])
+                    self.message.set(value)
         except Empty:
             pass
         if self.child is not None and self.child.poll() is not None:
             if self.child.returncode:
-                self.message.set('参谋未能启动，请完整解压并检查目录权限。')
+                self.message.set('参谋未能启动，请完整解压并检查目录权限（G06）')
             self.child=None
         self.root.after(80,self.poll)
 
@@ -248,19 +248,35 @@ class StartScreen:
 
     def start_coach(self):
         if self.child and self.child.poll() is None:
-            self.message.set('参谋已运行。切换识别模式前，请先关闭原侧栏。')
+            self.message.set('参谋已运行。切换识别模式前，请先关闭原侧栏（G07）')
             return
         try:
             self.child=dispatch_coach(cpu=self.cpu.get())
             self.message.set('参谋独立运行。导入新库存前请先关闭参谋。')
         except OSError:
-            self.message.set('启动失败，请完整解压所有文件。')
+            self.message.set('启动失败，请完整解压所有文件（G08）')
 
     def open_report(self):
         try:
             os.startfile(str(self.home/REPORT))
         except (AttributeError,OSError):
-            self.message.set('请在 results 目录用浏览器打开御魂顺序填空卡。')
+            self.message.set('请在 results 目录用浏览器打开御魂顺序填空卡（L04）')
+
+
+def import_message(err):
+    import re
+    if isinstance(err, ValueError):
+        value = str(err)
+        suffix = re.search(r"（[IL][0-9]{2}）$", value)
+        if suffix:
+            body = value[:suffix.start()]
+            return (body[:77] + "…" if len(body)>77 else body) + suffix.group()
+        return "配装参数未通过校验，请检查导出内容（L09）"
+    if isinstance(err, PermissionError):
+        return "没有读写权限，请解压到可写目录并关闭占用文件的程序（I91）"
+    if isinstance(err, OSError):
+        return "文件读写失败，请检查文件路径和剩余空间（I92）"
+    return "生成配装时出现异常，请保留错误码反馈（L99）"
 
 
 def runtime_check(*, cpu_only=False):
@@ -289,7 +305,8 @@ def runtime_check(*, cpu_only=False):
         cpu(blank)
         from vision_reference import bank
         vision.coach.menu.prepare(vision.catalog)
-        result=dict(references=bool(bank()), skills=len(vision.coach.menu.art.rows) if vision.coach.menu.art else 0,
+        from live_capture import window_probe
+        result=dict(window_status=window_probe(), references=bool(bank()), skills=len(vision.coach.menu.art.rows) if vision.coach.menu.art else 0,
                     portraits=len(vision.icons.vectors) if vision.icons else 0,
                     soul_vectors=len(vision.art.vectors), anchors=len(vision.templates),
                     kits=len(registry.names), tcl=window.tk.call('info','patchlevel'), drag=window.TkdndVersion,

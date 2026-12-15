@@ -4,7 +4,7 @@ from pathlib import Path
 from time import monotonic
 
 from arena_seats import FLOOR
-from coach_dock import WindowFonts, dock_rect, overlap, pixel_size, place_native
+from coach_dock import WindowFonts, dock_rect, pixel_size, place_native
 from coach_state import display_percent, target_label, vital, ordered_cards
 from coach_commanders import PRESETS
 from draft_advisor import MODES
@@ -299,7 +299,7 @@ class Sidebar:
         root.option_add("*TCombobox*Listbox.font","TkTextFont")
         self.free=tk.BooleanVar(root,value=not args.no_dock and not args.simulate_video)
         self.desktop=Desktop() if os.name=="nt" and not args.simulate_video else None
-        self.hidden_for_space=False
+        self.dock_warning=""
         self.last_probe=0
         self.view={}
         self.editor=None
@@ -345,6 +345,8 @@ class Sidebar:
             self.controls.append(ttk.Checkbutton(self.toolbar,text="贴边",variable=self.free))
         self.controls.append(self.reset_button)
         self.toolbar.bind("<Configure>",self.layout_controls)
+        self.dock_info=ttk.Label(header,wraplength=245,foreground="#884618")
+        self.dock_info.bind("<Configure>",lambda e:self.wrap_to_width(e,3))
         self.archive=archive
         if archive is not None:
             footer=ttk.Frame(self.page,padding=(7,3))
@@ -624,33 +626,54 @@ class Sidebar:
         if not self.desktop or monotonic()-self.last_probe<(.22 if hwnd else 1.):
             return
         self.last_probe=monotonic()
+        try:
+            warning=self._place(hwnd) if self.free.get() else ""
+        except OSError:
+            warning="贴边失败，请手动移动参谋（W02）"
+        if warning!=self.dock_warning:
+            self.dock_warning=warning
+            self.dock_info.configure(text=warning)
+            if warning:
+                self.dock_info.pack(fill="x")
+            else:
+                self.dock_info.pack_forget()
+
+    def _place(self,hwnd):
         if not hwnd:
             try:
                 pair=self.desktop.locate(self.args.title,self.args.hwnd)
             except ValueError:
-                return
+                return ""
             hwnd=pair[0].hwnd if pair else None
         if not hwnd or self.desktop.u.IsIconic(hwnd):
-            if self.hidden_for_space:
-                self.root.deiconify()
-                self.hidden_for_space=False
-            return
+            return ""
         game=self.desktop.outer(hwnd)
+        if not game:
+            if not self.desktop.u.IsWindowVisible(hwnd):
+                return ""
+            return "获取窗口位置失败，正在重试（W02）"
         own=self.desktop.outer(self.desktop.u.GetAncestor(self.root.winfo_id(),2))
-        if not game or not self.free.get() and own and not overlap(game,own):
-            return
         destination=dock_rect(game,self.desktop.displays()["monitors"])
         if not destination:
-            self.root.withdraw()
-            self.hidden_for_space=True
-            return
-        if self.hidden_for_space:
-            self.root.deiconify()
-            self.hidden_for_space=False
+            return "贴边空间不足，请缩小游戏窗口（W01）"
         if tuple(own or ())!=destination:
             place_native(self.desktop,self.root,destination)
+        return ""
 
     def render(self,v):
+        # The game can disappear while a capture backend is returning its last frame.
+        # Invalidate that frame immediately, even if there is no new OCR revision yet.
+        source=v.get("source")
+        hwnd=source.get("root_hwnd") if isinstance(source,dict) else None
+        if hwnd and self.desktop:
+            lost=None
+            if not self.desktop.u.IsWindowVisible(hwnd):
+                lost="游戏窗口已关闭或隐藏，正在重新查找（C14）"
+            elif self.desktop.u.IsIconic(hwnd):
+                lost="MuMu 已最小化，请还原游戏窗口（C02）"
+            if lost:
+                v=dict(v,stage="waiting",status=lost,error=None,source=None,
+                       revision=(v["revision"],lost))
         if (self.editor is not None and self.editor.winfo_exists() and
                 (v["stage"]!="draft" or v["match"]!=self.view.get("match"))):
             self.editor.destroy()
@@ -670,11 +693,19 @@ class Sidebar:
         if self.stage!=v["stage"]:
             self.rebuild(v["stage"])
         if self.stage=="waiting":
-            self.title.configure(text="等待识屏")
-            status=v.get("error") or v.get("status") or "等待 MuMu 游戏画面"
+            status=v.get("error") or v.get("status") or "正在初始化识屏并查找游戏窗口（C00）"
+            connected=status=="采集中" and isinstance(v.get("source"),dict)
+            self.title.configure(text="已连上游戏 · "+v["source"].get("kind","MuMu") if connected else "等待识屏")
+            if connected:
+                status="正在等翻牌或战斗（C08）"
+                pixels=v["source"].get("pixels")
+                if pixels:
+                    status+=f"\n已收到画面 {pixels[0]} × {pixels[1]}"
+                if v["source"].get("method","").startswith("PrintWindow"):
+                    status+="\n兼容采集（C09）"
             if v.get("ocr_backend"):
                 status+=f"\n战斗文字识别　{v['ocr_backend']}"
-            self.info.configure(text=status)
+            self.info.configure(text=status+"\nv0.1.4")
         elif self.stage=="draft":
             d=v["draft"]
             self.title.configure(text="翻牌参谋")
@@ -710,6 +741,8 @@ class Sidebar:
                 best+=f" · {v['latency_ms']/1000:.2f} 秒"
             stage="我方禁选" if v.get("ban_advice") else f"第 {index} 手" if index<6 else "阴阳师"
             mode="有 Ban" if d.has_ban else "无 Ban"
+            if d.has_ban and not all(d.bans) and v.get("revealed_rounds"):
+                mode+=" · 请点空白禁选位补录（D02）"
             self.next.configure(text=f"{stage} · {mode}"+(" · 公开示例" if v["public"] else "")+("\n"+best if best else ""))
             for j,label in enumerate(self.suggestions):
                 if pending:
@@ -755,7 +788,7 @@ class Sidebar:
                 rows.append(f"{prefix}{name}　{estimate}")
             if result:
                 if not items:
-                    rows.append("低置信 · 时限内未覆盖全部可选出招")
+                    rows.append("低置信 · 时限内未覆盖全部可选出招（P04）")
                 rows.append(f"共{result.get('rollouts',0)}局 · 最深{result.get('depth',0)}手 · 局势估值")
                 if v.get("latency_ms") is not None:
                     rows.append(f"采集到出结果 {v['latency_ms']/1000:.2f} 秒")
@@ -774,8 +807,8 @@ class Sidebar:
                         hint=spell+(" → "+target_label(dict(target_key=key),v["slots"]) if key else "")
                     rows.append(f"若{branch['enemy']}用{branch['skill']}，{hint}")
             if not rows:
-                rows.append(v.get("error") or ("正在确认鬼火，请保持底部数字可见" if v.get("waiting_orbs") else "正在确认血条和状态" if v.get("settling")
-                                               else "计算中" if v.get("calculating") else v.get("input_hint") or "等待我方手动技能栏展开"))
+                rows.append(v.get("error") or ("正在确认鬼火，请保持底部数字可见（B06）" if v.get("waiting_orbs") else "正在确认血条和状态（B07）" if v.get("settling")
+                                               else "计算中" if v.get("calculating") else v.get("input_hint") or "等待我方手动技能栏展开（B01）"))
             protected=[s["unit"] for s in v["slots"].values() if s.get("serpent_source") and s.get("unit")]
             if protected:
                 rows.append("不洁之力免伤　"+"、".join(protected))

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import PureWindowsPath
 import os
 import time
+import unicodedata
 
 HANDLE = ct.c_void_p
 BOOL = wt.BOOL
@@ -16,6 +17,40 @@ RECT = wt.RECT
 POINT = wt.POINT
 MUMU = {"mumuplayer", "mumu", "mumuemulator", "mumunxdevice", "mumuvmmheadless",
         "nemuplayer", "nemuheadless", "mumunxmain", "mumunxplayer"}
+
+NO_GAME = "未找到游戏，请打开 MuMu 中的阴阳师或模拟器专版（C01）"
+MANAGER = "仅找到 MuMu 管理器，请启动设备并打开游戏（C20）"
+MULTIPLE = "发现多个游戏窗口，请只保留一个或用 --title / --hwnd 指定（C21）"
+TOO_SMALL = "游戏窗口过小或不可见，请还原并放大（C22）"
+MINIMIZED = "MuMu 已最小化，请还原游戏窗口（C02）"
+
+
+def compact_title(title):
+    return "".join(unicodedata.normalize("NFKC", title).casefold().split())
+
+
+def special_edition(title):
+    # Standalone editions can use a different process and have no separate render HWND.
+    value = compact_title(title)
+    return any(value == "阴阳师" + dash + "mumu模拟器专版" for dash in "-–—‐‑−")
+
+
+def game_kind(root):
+    return "MuMu 专版" if special_edition(root.title) else "MuMu"
+
+
+def window_probe():
+    """Check the exact same selector as capture, without acquiring any pixels."""
+    try:
+        desktop = Desktop()
+        pair = desktop.locate()
+        if not pair:
+            return desktop.locate_status
+        return MINIMIZED if pair[0].minimized else "找到" + game_kind(pair[0]) + "窗口（C07）"
+    except ValueError:
+        return MULTIPLE
+    except (AttributeError, OSError):
+        return "窗口检测不可用，请检查桌面环境（C06）"
 
 
 def bind(lib, name, result, *args):
@@ -187,25 +222,45 @@ class Desktop:
             self.u.EnumChildWindows(parent, collect, 0)
         return ids
 
-    def window(self, hwnd):
-        title, cls = ct.create_unicode_buffer(512), ct.create_unicode_buffer(256)
+    def caption(self, hwnd):
+        title = ct.create_unicode_buffer(512)
         self.u.GetWindowTextW(hwnd, title, len(title))
+        return title.value
+
+    def window(self, hwnd):
+        cls = ct.create_unicode_buffer(256)
         self.u.GetClassNameW(hwnd, cls, len(cls))
         pid = self.pid(hwnd)
-        return Window(hwnd, pid, self.process(pid), title.value, cls.value, self.client(hwnd), bool(self.u.IsIconic(hwnd)))
+        return Window(hwnd, pid, self.process(pid), self.caption(hwnd), cls.value, self.client(hwnd), bool(self.u.IsIconic(hwnd)))
 
     def locate(self, title=None, hwnd=None):
         found = []
+        self.locate_status = NO_GAME
+        wanted = self.u.GetAncestor(hwnd, 2) if hwnd else None
         for h in self.handles():
+            if hwnd and h != wanted:
+                continue
             pid = self.pid(h)
-            if self.process(pid) not in MUMU or hwnd and self.u.GetAncestor(hwnd, 2) != h:
+            # Do not query text on our own UI thread or capture an arbitrary title match.
+            if not pid or pid == os.getpid():
+                continue
+            if self.process(pid) not in MUMU and not special_edition(self.caption(h)):
                 continue
             root = self.window(h)
+            special = special_edition(root.title)
+            if root.pid != pid or (root.exe not in MUMU and not special):
+                continue
             if title and title.casefold() not in root.title.casefold():
                 continue
-            if (not root.title or "qwindowtool" in root.cls.lower() or
-                    any(tag in root.title.lower() for tag in ("多开器", "multi-instance", "多开管理", "推荐更新"))):
+            if (not root.title or root.exe in {"chrome","msedge","firefox","qq","wechat","weixin","explorer","code"}
+                    or root.cls.casefold().startswith(("mozillawindowclass", "cabinetwclass", "#32770"))
+                    or (root.exe not in MUMU and root.cls.casefold().startswith("chrome_widgetwin"))
+                    or "qwindowtool" in root.cls.casefold() or "推荐更新" in root.title):
                 continue
+            manager = not special and (compact_title(root.title) in {"mumu模拟器", "mumuplayer", "mumu多开", "mumu模拟器12"}
+                        or any(t in root.title.casefold() for t in ("多开器", "multi-instance", "多开管理")))
+            if manager and self.locate_status == NO_GAME:
+                self.locate_status = MANAGER
             children = []
             for child in self.handles(h):
                 if hwnd and hwnd != h and child != hwnd:
@@ -214,26 +269,29 @@ class Desktop:
                     continue
                 win = self.window(child)
                 rank = render_rank(win, root)
-                if rank:
+                if rank and (not manager or (rank[0] and "chrome" not in win.cls.lower())):
                     children.append((rank,win))
             if hwnd and hwnd != h and not children:
                 continue
-            if not children and root.exe=="mumunxmain":
+            if not children and (manager or root.exe=="mumunxmain" and not special and "阴阳师" not in root.title):
+                if self.locate_status == NO_GAME:
+                    self.locate_status = MANAGER
                 continue
             chosen = max(children,key=lambda x:x[0])[1] if children else root
-            if not root.minimized and render_rank(chosen,root) is None:
+            if not root.minimized and (render_rank(chosen,root) is None or
+                    special and chosen.rect[2]-chosen.rect[0] < chosen.rect[3]-chosen.rect[1]):
+                self.locate_status = TOO_SMALL
                 continue
             found.append((root,chosen))
         if len(found)>1:
-            rendered=[pair for pair in found if pair[0].hwnd!=pair[1].hwnd]
-            if rendered:
-                found=rendered
-            if len(found)==1:
-                return found[0]
             active = [p for p in found if not p[0].minimized]
-            if len(active)==1:
-                return active[0]
-            raise ValueError("发现多个模拟器窗口，请用 --title 或 --hwnd 指定实例")
+            candidates = active or found
+            explicit = [p for p in candidates if "阴阳师" in p[0].title]
+            rendered = [p for p in candidates if p[0].hwnd != p[1].hwnd]
+            candidates = explicit or rendered or candidates
+            if len(candidates)==1:
+                return candidates[0]
+            raise ValueError(MULTIPLE)
         return found[0] if found else None
 
     def print_client(self, hwnd):
@@ -390,28 +448,35 @@ class WindowSource:
             self.wgc = None
 
     def read(self,now):
+        failure = None
         try:
             pair = self.desktop.locate(self.title,self.hwnd)
-        except ValueError as e:
-            return None,str(e)
+        except ValueError:
+            pair, failure = None, MULTIPLE
+        except OSError:
+            pair, failure = None, "窗口检测失败，请检查桌面环境（C06）"
         identity = (pair[0].pid,pair[0].hwnd,pair[1].hwnd) if pair else None
         if identity != self.identity:
             self.close()
+            self.description = {}
+            self.image_stamp = None
             self.identity = identity
             self.guards.clear()
             self.wgc_error = ""
             self.generation += 1
         if not pair:
-            return None,"等待 MuMu 游戏窗口"
+            return None, failure or getattr(self.desktop, "locate_status", NO_GAME)
         root, child = pair
         if root.minimized:
             self.close()
             self.guards.clear()
-            return None,"MuMu 已最小化，等待恢复"
+            self.description = {}
+            self.image_stamp = None
+            return None,MINIMIZED
         info=MonitorInfo()
         info.size=ct.sizeof(info)
         self.desktop.u.GetMonitorInfoW(self.desktop.u.MonitorFromWindow(root.hwnd,2),ct.byref(info))
-        self.description = dict(root_hwnd=root.hwnd, child_hwnd=child.hwnd, child_class=child.cls,
+        self.description = dict(root_hwnd=root.hwnd, child_hwnd=child.hwnd, child_class=child.cls, kind=game_kind(root),
                                 monitor=info.name, dpi=self.desktop.u.GetDpiForWindow(root.hwnd),
                                 client_rect=root.rect, render_rect=child.rect, window_rect=self.desktop.outer(root.hwnd))
         def test(image, source):
@@ -425,7 +490,7 @@ class WindowSource:
             try:
                 self.wgc = WGC(root.hwnd,self.hz,coach=True) if self.coach else WGC(root.hwnd,self.hz)
             except Exception as error:
-                self.wgc_error = f"窗口采集已切换到兼容模式（{error}）"
+                self.wgc_error = "窗口采集已切换到兼容模式"
         if self.wgc and not self.wgc.closed and self.wgc.latest:
             stamp, raw = self.wgc.latest
             if time.monotonic()-stamp<2:
@@ -445,7 +510,10 @@ class WindowSource:
                 im, parent_reason = test(parent[y:b,x:r],"PrintWindow(parent)")
                 if im is not None:
                     return im,"采集中"
-        return None,{"black":"渲染面全黑","empty":"窗口暂不可读","frozen":"画面静止或冻结"}[reason]+"，暂停识别；"+(self.wgc_error or "等待窗口画面更新")
+        label, code = {"black":("渲染面全黑，请检查渲染模式","C03"),
+                       "empty":("窗口暂不可读，请还原窗口并检查权限","C05"),
+                       "frozen":("画面静止或冻结，等待画面变化","C04")}[reason]
+        return None, label + (" · 兼容采集" if self.wgc_error else "") + f"（{code}）"
 
 
     def feed_rail(self, reader, stamp, active):

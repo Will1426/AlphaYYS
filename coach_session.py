@@ -161,22 +161,22 @@ class StableLife:
 def input_hint(row, seats):
     """Explain which visible prerequisite is missing before spending a rollout."""
     if row.get("ocr_backend") == "未启用":
-        return "文字识别不可用，请在主界面运行识屏自检"
+        return "文字识别不可用，请在主界面运行识屏自检（G05）"
     if row.get("auto"):
-        return "当前为自动战斗，切回手动后给出建议"
+        return "当前为自动战斗，切回手动后给出建议（B10）"
     if row.get("nonstandard"):
-        return "特殊操作回合，暂不推演"
+        return "特殊操作回合，暂不推演（B11）"
     if row.get("phase")=="exit_dialog":
-        return "等待关闭弹窗"
+        return "等待关闭弹窗（B12）"
     if row.get("side")=="enemy":
-        return "敌方行动中，等待我方出手"
+        return "敌方行动中，等待我方出手（B13）"
     if not row.get("panel") or row.get("phase") not in ("pre_turn","waiting"):
-        return "等待我方手动技能栏展开"
+        return "等待我方手动技能栏展开（B01）"
     if not any(k.startswith("ally-") and k!="ally-4" and s.get("unit") for k,s in seats.items()):
-        return "未读到我方阵容。请从翻牌前开启参谋，翻牌时补齐空位"
+        return "未读到我方阵容。请从翻牌前开启参谋，翻牌时补齐空位（B02）"
     if not row.get("actor_slot"):
-        return "已看到技能栏，尚未认出行动者。请保持行动条和技能栏可见"
-    return "正在核对行动者和席位"
+        return "已看到技能栏，尚未认出行动者。请保持行动条和技能栏可见（B03）"
+    return "正在核对行动者和席位（B04）"
 
 
 class Session:
@@ -388,7 +388,7 @@ class Session:
                 if self.work_key or self.refining:
                     self._cancel()
                 self.cards=[]
-                self.error="已翻 "+str(self.revealed_rounds)+" 手，请点选补齐我方第 "+"、".join(missing)+" 手"
+                self.error="已翻 "+str(self.revealed_rounds)+" 手，请点选补齐我方第 "+"、".join(missing)+" 手（D01）"
                 return
             key=("draft",self.match,(d.ally,d.enemy,d.bans,d.commander,bool(d.has_ban)),bool(ban_advice))
             if key!=self.work_key:
@@ -641,9 +641,9 @@ class Session:
                 else:
                     value=self.battle.advise(*job)
                 error=None
-            except Exception as exc:
+            except Exception:
                 value=None
-                error=str(exc)
+                error="翻牌计算异常，请检查配装（D05）" if key[0]=="draft" else "战斗推演异常，请核对阵容（P03）"
             with self.condition:
                 if stale():
                     continue
@@ -661,17 +661,17 @@ class Session:
                         from coach_state import ordered_cards
                         self.cards=ordered_cards(value)
                     else:
-                        self.cards=[dict(card,score=None,samples=0,tag=error or "限时内未完成一轮对照") for card in self.cards]
+                        self.cards=[dict(card,score=None,samples=0,tag=error or "限时内未完成一轮对照（D04）") for card in self.cards]
                     if not self.cards and not self.draft.commander and not self.error:
-                        self.error="当前已亮阵容缺少可评估的配装或技能"
+                        self.error="当前已亮阵容缺少可评估的配装或技能（D03）"
                 else:
                     if value and self.latency<=seconds*1000:
                         self.result=value
                         self.replies+=1
                     elif value:
-                        self.error="本手推演超时"
+                        self.error="本手推演超时（P01）"
                     elif not self.error:
-                        self.error="本回合没有可确认的合法出招"
+                        self.error="本回合没有可确认的合法出招（P02）"
                 self._publish()
                 self.condition.notify_all()
 
@@ -680,7 +680,7 @@ class Session:
         v=self.view()
         key=(self.match,self.stage,v["error"],v["ocr_backend"])
         if self.stage=="draft":
-            key+=(self.draft,self.cards,self.refining,v["ban_advice"],v["next_pick"])
+            key+=(self.draft,self.cards,self.refining,v["ban_advice"],v["next_pick"],self.revealed_rounds)
         elif self.stage=="battle":
             seats=[]
             for k,s in v["slots"].items():
@@ -693,7 +693,10 @@ class Session:
             key+=(v["turn"],v["side"],v["actor"],v["actor_slot"],v["camera"],v["mark"],v["waiting_orbs"],v["settling"],
                   v["result"],v["calculating"],v["forecast"],v["input_hint"],tuple(seats))
         else:
-            key+=(v["status"],)
+            source=v.get("source")
+            key+=(v["status"],source.get("kind") if isinstance(source,dict) else None,
+                  source.get("method") if isinstance(source,dict) else None,
+                  source.get("pixels") if isinstance(source,dict) else None)
         if key!=self._presented:
             self.revision+=1
             self._presented=key
@@ -726,7 +729,7 @@ class Session:
                         summons=result.get("diagnostics",{}).get("summons",row.get("summons",())),
                         actor_slot=self.actor_key if self.displayable else None, countdown=row.get("countdown"),slots=seats,
                         ban_advice=bool(self.work_key and self.work_key[0]=="draft" and self.work_key[-1] is True),
-                        draft=self.draft, next_pick=next((i+1 for i in range(self.revealed_rounds,5)
+                        draft=self.draft, revealed_rounds=self.revealed_rounds, next_pick=next((i+1 for i in range(self.revealed_rounds,5)
                                                          if not self.draft.ally[i]),6),
                         cards=self.cards, refining=self.refining, result=result, mark=mark,
                         error=self.error or (row.get("status") if row.get("error") else None),
