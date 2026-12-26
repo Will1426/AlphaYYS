@@ -1,10 +1,7 @@
-"""Extra causal observations for the coach, in normalized game coordinates."""
 from collections import Counter, deque
 import re
-
 import cv2 as cv
 import numpy as np
-
 from attention_clock import rim_side
 from decision_draft_portraits import DraftPortraits
 from decision_state import hud_balance, read_orbs, wish_crescents
@@ -19,6 +16,7 @@ from coach_release import ManualRelease
 from live_manual import player_menu
 from equipment_icons import circular_badge, equipment_bands
 from match_tracker import LOCAL_IDENTITY_SOURCES, PICK_SEAT, PORTRAIT_MASK, patch, signature
+
 
 
 def _queued_portrait(frame,point,icons,allowed):
@@ -65,6 +63,7 @@ def _queued_portrait(frame,point,icons,allowed):
         return matches.pop()
 
 
+
 def forecast_rail(frame,face,points,icons,locked):
     if not face or face.get("action_class"):
         return None,None
@@ -78,9 +77,9 @@ def forecast_rail(frame,face,points,icons,locked):
     if ally and rim_side(face.get("colour"))=="enemy":
         enemy=_queued_portrait(frame,face,icons,set(locked["enemy"].values()))
     return ally,enemy
-
 SIDES = ("ally", "enemy")
 BAN_WORD = re.compile(r"禁用|禁选|禁用式神|禁选式神|禁止选用|禁用中|BAN", re.I)
+
 
 
 class BanReader:
@@ -94,6 +93,8 @@ class BanReader:
         self.previous = {}
         self.last = -10.
         self.last_marker = -10.
+        self.last_prompt = -10.
+        self.locked = False
 
     def ingest(self, annotations):
         hit = {}
@@ -108,10 +109,48 @@ class BanReader:
                 self.bans[side] = name
         self.previous = hit
 
+    def duel_prompt(self, frame, rec, names, nameplates):
+        """852x480 duel screen. Read the seal's first line and the confirmation button."""
+        if frame.shape[:2] != (480,852):
+            return False
+        button = frame[381:418,753:815]
+        # Ignore fades and the dimmed screen behind a modal dialog.
+        if cv.mean(button)[1] < 72:
+            return False
+        crops = (frame[19:45,404:449], button, frame[201:234,534:665])
+        values = rec([cv.resize(c, None, fx=2, fy=2) for c in crops])[0]
+        if len(values) != 3:
+            return False
+        (title,ts),(action,cs),(status,ss) = [(s.replace(" ",""),score) for s,score in values]
+        title_ok = title in ("禁选","禁用") and ts >= .85
+        button_ok = action in ("禁选","禁用","已禁选","已禁用") and cs >= .82
+        waiting = ("对方禁选中" in status or "对方禁用中" in status) and ss >= .75
+        if sum((title_ok,button_ok,waiting)) < 2:
+            return False
+        if button_ok and action.startswith("已"):
+            self.locked = True
+        # Initial selection can be the previous ban. Ignore the preview until
+        # the button confirms it, then require the same plaque on two scans.
+        hits = nameplates(frame) if self.locked and nameplates else {}
+        annotations = [(None,"禁选",1.,None)]
+        for side,hit in hits.items():
+            if side == "enemy" and waiting:
+                continue
+            if hit and hit.get("name") in names:
+                annotations.append((side,"已禁选",.92,hit["name"]))
+        self.ingest(annotations)
+        return True
+
     def scan(self, frame, stamp, rec, names, icons, nameplates=None):
-        if rec is None or stamp - self.last < .85:
+        if rec is None or stamp - self.last < (.4 if self.last_prompt >= 0 else .85):
             return
         self.last = stamp
+        if self.duel_prompt(frame,rec,names,nameplates):
+            self.last_prompt = self.last_marker = stamp
+            return
+        if self.last_prompt >= 0:
+            self.last_prompt = self.last_marker = -10.
+            self.previous.clear()
         # Horizontal labels in opening and top HUD. Candidate strips come from text pixels,
         # so a themed skin or translated icon does not define a fixed account-portrait box.
         band = frame[:185]
@@ -166,6 +205,7 @@ class BanReader:
             self.last_marker=stamp
 
 
+
 class SealReader:
     words={"御魂封印":True,"封印御魂":True,"御魂封印解除":False,"御魂恢复":False}
 
@@ -208,6 +248,7 @@ class SealReader:
         return out
 
 
+
 def settlement_read(frame, ocr, mid, stamp, last_battle):
     from types import SimpleNamespace
     from decision_tiers import MatchResults, _anchored_settlement, _star_settlement
@@ -225,6 +266,7 @@ def settlement_read(frame, ocr, mid, stamp, last_battle):
         return result.reads[mid][-1]["result"]
     hit=_star_settlement(frame,read) or _anchored_settlement(frame,read)
     return hit.get("result") if hit else None
+
 
 
 class RefereeClock:
@@ -255,6 +297,7 @@ class RefereeClock:
                 self.inside = False
         row.update(referee_seen=current, referee_delta=self.laps,
                    referee_laps=self.laps if self.anchored else None)
+
 
 
 class CoachReads:
@@ -328,7 +371,7 @@ class CoachReads:
             names = vision.catalog.units.keys() if vision.catalog else ()
             self.ban.scan(frame,stamp,getattr(vision,"roster_rec",vision.rec),names,vision.icons,
                           vision.draft.read_frame if vision.draft else None)
-        return self.ban.last_marker == stamp
+        return self.ban.last_marker == stamp or stamp - self.ban.last_prompt < .4
 
     def settlement(self, vision, frame, stamp, scene):
         if scene=="battle":
@@ -433,7 +476,7 @@ class CoachReads:
         manual, commander, *gear_by_seat = self.corrections(mid) if self.corrections else ({}, None)
         gear = {**self.loadouts, **gear_by_seat[0]} if gear_by_seat else self.loadouts
         locked["ally"].update({int(i):name for i,name in manual.items() if str(i).isdigit() and int(i) in PICK_SEAT})
-        row.update(match_id=mid, picks=locked, bans=dict(self.ban.bans), ban_seen=self.ban.seen,
+        row.update(match_id=mid, picks=locked, bans=dict(self.ban.bans), ban_seen=self.ban.seen, ban_locked=self.ban.locked,
                    ban_phase=row.get("match_stage")!="battle" and scene!="battle" and stamp-self.ban.last_marker<1.5,
                    camera=vision.geom.view, auto=hud.get("toggle") in ("自动","auto") and bool(hud.get("auto_cards")), actor_slot=None,
                    rail=[], orbs={}, orb_progress=None, soul_seals={},
@@ -648,11 +691,20 @@ class CoachReads:
             if row["actor_slot"]:
                 self.friendly.actor(row)
             disabled=set(row.get("disabled_buttons",()))
-            disabled.update(unavailable_buttons(frame,row.get("command_count",3)))
+            shaded=unavailable_buttons(frame,row.get("command_count",3))
+            disabled.update(shaded)
+            if (row.get("actor") and row.get("actor_slot") and row["actor_slot"]!="ally-4"
+                    and row.get("countdown") and not row.get("auto") and row.get("side")=="ally"):
+                lit=tuple(self.menu.confirmed_active(frame,row["actor"],shaded))
+                if lit:
+                    row["lit_active"]=lit
+                    disabled.difference_update(lit)
             row["disabled_buttons"]=tuple(sorted(disabled))
             row["button_check"]=True
             if row.get("actor")=="御怨般若" and 2 not in disabled:
                 row["hannya_ready"]=self.menu.lit_button(frame,"御怨般若","积重难返",2)
+            if row.get("actor")=="封阳君" and 2 in row.get("lit_active",()):
+                row["feng_switch_lit"]=True
             if row.get("command_count"):
                 row["skill_paths"]={s:p for s,p in row["skill_paths"].items() if int(p) not in disabled}
         self.observe_casts(vision,frame,row,reads)

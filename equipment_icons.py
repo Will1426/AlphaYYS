@@ -1,26 +1,8 @@
-"""Visual four-piece evidence in a registered rail or popup. All coordinates are game pixels."""
 from collections import Counter
-from contextlib import closing
-from pathlib import Path
-import sqlite3
 import cv2 as cv
 import numpy as np
-from soul_review import ROOT, LEDGER, sources
 from arena_seats import enemy_avatar_boxes, in_player_avatar
 
-INDEX=ROOT/"data/soul-inner-art.npz"
-
-def development_crops(kind,exclude_video,ledger=LEDGER,policies=None):
-    allowed=[digest for digest,row in (sources() if policies is None else policies).items()
-             if row["usage"]=="development" and digest!=exclude_video]
-    if not allowed or not Path(ledger).is_file():return []
-    marks=",".join("?" for _ in allowed)
-    sql=f"""SELECT c.label,c.png FROM crops c JOIN answers a ON a.qid=c.qid AND c.video_sha=a.video_sha
-            WHERE a.usage='development' AND a.kind='value' AND c.video_sha IN ({marks})
-            AND c.kind=? AND c.label IS NOT NULL"""
-    with closing(sqlite3.connect(Path(ledger).resolve().as_uri()+"?mode=ro",uri=True)) as cx:
-        return [(label,img) for label,png in cx.execute(sql,[*allowed,kind])
-                if (img:=cv.imdecode(np.frombuffer(png,np.uint8),cv.IMREAD_COLOR)) is not None]
 
 
 def inner_vector(image):
@@ -34,46 +16,13 @@ def inner_vector(image):
     return v/max(np.linalg.norm(v),1.)
 
 
-def native_inner_views(image):
-    """Account for the user's box including part of the rim or missing one side of the disc."""
-    height, width = image.shape[:2]
-    if min(height, width) < 6:
-        return []
-    vectors = []
-    for scale in (.62, .75, .85, 1., 1.16):
-        size = max(6, round(min(width, height) * scale))
-        for dx in (-.1875, -.125, -.0625, 0., .0625, .125, .1875):
-            for dy in (-.1875, -.125, -.0625, 0., .0625, .125, .1875):
-                center = ((width-1) * (.5+dx), (height-1) * (.5+dy))
-                crop = cv.getRectSubPix(image, (size,size), center)
-                vector = inner_vector(crop)
-                if vector is not None:
-                    vectors.append(vector)
-    return vectors
-
 
 class EquipmentArt:
-    def __init__(self,exclude_video=None,index=INDEX):
-        self.names=[];vectors=[]
-        if Path(index).is_file():
-            with np.load(index,allow_pickle=False) as packed:
-                self.names=list(packed["names"])
-                vectors=list(packed["vectors"])
-        # Standalone/live callers can omit a digest. Offline evaluation must
-        # pass the source digest to exclude that recording's own annotations.
-        if exclude_video or (exclude_video is None and Path(index)==INDEX and Path(LEDGER).is_file() and (ROOT/"data/review-sources.json").is_file()):
-            for name,image in development_crops("soul_icon",exclude_video or "live"):
-                views = native_inner_views(image)
-                self.names.extend([name] * len(views))
-                vectors.extend(views)
-        if not vectors and not exclude_video and Path(index) == INDEX:
-            from vision_reference import bank, vectors as signatures
-            if bank():
-                self.names = bank()["sets"]
-                vectors = signatures("soul")
-        self.vectors=np.asarray(vectors,dtype=np.float32)
-        self.names=np.asarray(self.names)
-        self.classes=set(self.names)
+    def __init__(self,exclude_video=None):
+        from vision_reference import bank, vectors as signatures
+        self.names = bank()["sets"]
+        self.vectors = signatures("soul")
+        self.classes = set(self.names)
 
     def nearest(self,img):
         v=inner_vector(img)
@@ -89,6 +38,7 @@ class EquipmentArt:
         i=int(scores.argmax());score=float(scores[i]);label=str(self.names[i])
         margin=score-float(scores[self.names!=label].max())
         return (label,score) if score>=.78 and margin>=.095 else None
+
 
 
 def status_tile_at(image,box,bars=(),*,rail=False):
@@ -160,8 +110,10 @@ def status_tile_at(image,box,bars=(),*,rail=False):
     return False
 
 
+
 def intersects(a,b):
     return a[0]<b[2] and b[0]<a[2] and a[1]<b[3] and b[1]<a[3]
+
 
 
 def soul_exclusion(box,bands):
@@ -176,6 +128,7 @@ def soul_exclusion(box,bands):
     return None
 
 
+
 def hud_icon_obstruction(image,box,bands,*,rail=False,status_allowed=False):
     if rail:
         reason=soul_exclusion(box,bands)
@@ -188,10 +141,12 @@ def hud_icon_obstruction(image,box,bands,*,rail=False,status_allowed=False):
     return None
 
 
+
 def equipment_bands(image):
     from arena_seats import track_bands
     # Registration deliberately crops the arena edges. Here an edge bar must veto the rail ROI too.
     return track_bands(image,include_edges=True)
+
 
 
 def circular_badge(image,face,bands=None):
@@ -262,6 +217,7 @@ def circular_badge(image,face,bands=None):
             "texture":cv.resize(gray,(12,12),interpolation=cv.INTER_AREA)}
 
 
+
 def popup_rim(image,box):
     """Confirm an independent round outline. A circular motif inside a square status tile is common."""
     x,y,right,bottom=box
@@ -307,20 +263,6 @@ def popup_rim(image,box):
     return False
 
 
-def clear_background(old,new,region,delta):
-    if old is None or delta is None or np.linalg.norm(delta)<2:return False
-    l,t,r,b=region
-    x,y=map(round,delta)
-    if l-x<0 or t-y<0 or r-x>old.shape[1] or b-y>old.shape[0]:return False
-    a=new[t:b,l:r].astype(float)
-    aligned=old[t-y:b-y,l-x:r-x].astype(float)
-    stationary=old[t:b,l:r].astype(float)
-    # Independent texture in each quadrant must follow the field instead of a fixed overlay.
-    for aa,bb,cc in zip(np.array_split(a,2),np.array_split(aligned,2),np.array_split(stationary,2)):
-        for pa,pb,pc in zip(np.array_split(aa,2,axis=1),np.array_split(bb,2,axis=1),np.array_split(cc,2,axis=1)):
-            if pa.std()<9 or np.mean(abs(pa-pb))>min(18,.78*np.mean(abs(pa-pc))):return False
-    return True
-
 
 def beam_seat(previous,image,seats):
     if previous is None or previous.shape!=image.shape:return None
@@ -339,6 +281,7 @@ def beam_seat(previous,image,seats):
                     "unit":seat["unit"],"registered":bool(seat.get("registered")),"xy":seat["xy"],
                     "box":list(map(int,(x,y,x+w,y+height)))}
     return next(iter(found.values())) if len(found)==1 else None
+
 
 
 def equipment_result(rows,actor,role,layout_seen,step):

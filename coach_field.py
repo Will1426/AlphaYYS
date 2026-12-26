@@ -1,10 +1,7 @@
-"""Time-confirmed friendly and hostile HP observations for the live sidebar."""
 import cv2 as cv
 import numpy as np
 from coach_capsules import Formation, LAYOUTS, associate, capsules, four_ko, partial, shield_strip
 
-# Kept for fixtures and tools which use the original close camera.
-LANES=((107,206,365),(262,180,335),(396,189,276),(392,262,396),(530,187,330),(682,219,369))
 
 
 def detail_overlay(frame):
@@ -22,10 +19,12 @@ def detail_overlay(frame):
                and edge[i:i+76].sum()>30 and text[i:i+76].sum()>10 for i in starts)
 
 
+
 def friendly_bars(frame):
     points=capsules(frame,"ally")
     group=max((associate(points,layout,"ally") for layout in LAYOUTS),key=len)
     return {i:(x,y,round(hp*61),round((1-hp)*61)) for i,(x,y,hp,_) in group.items()}
+
 
 
 def critical_tail(frame, xy):
@@ -54,6 +53,7 @@ def critical_tail(frame, xy):
     return bool((hit[1:]&hit[:-1]).any())
 
 
+
 class FriendlyLife:
     """Track both teams on the same calibrated court, independently of rail IDs."""
     def __init__(self):
@@ -64,6 +64,8 @@ class FriendlyLife:
         self.art_until=-1.
         self.normal_until=-1.
         self.four_until=-1.
+        self.ally_four=None
+        self.flank_votes={}
         self.last_dream=-100.
         self.extra=None
         self.banner_vote=None
@@ -305,7 +307,10 @@ class FriendlyLife:
                     continue
                 if not four and self._displaced(frame,side,i,xy,bars):
                     item["gap"]=0.
-                    if item["dead"]:
+                    if item["dead"] and side!="ally":
+                        # A fragment is enough to defer a new KO, but gold
+                        # floor lines alone cannot revive a confirmed ally.
+                        # A real bar, actor menu or rail witness can.
                         item.update(dead=False,rail_dispute=True)
                         seat.update(life="unknown",life_proof="rail_conflict")
                     continue
@@ -349,10 +354,97 @@ class FriendlyLife:
         # have been read. Do not count the frame twice or use a prior view.
         pending,self.pending_lanes=self.pending_lanes,None
         if not pending or pending[1]!=row["timestamp"] or row.get("scene")!="battle":
+            self.ally_four=None
+            self.flank_votes.clear()
             return
         self._late_casualties(frame,row,*pending,declared=declared)
         groups,stamp,_,motion=pending
+        self._friendly_four(frame,row,groups,stamp,motion,declared)
+        self._last_flanks(frame,row,groups,stamp,motion,declared)
         self._joint_losses(frame,row,groups,stamp,motion,declared)
+
+    def _last_flanks(self,frame,row,groups,stamp,motion,declared):
+        """Track the last wounded flanks even when nobody gets another menu."""
+        previous,self.flank_votes=self.flank_votes,{}
+        bars=groups.get("ally",{})
+        if (4 not in bars or len(bars)>2 or row.get("panel") or row.get("auto")
+                or row.get("detail") or row.get("nonstandard") or row.get("camera")!="ally_near"
+                or motion in ("field_motion","camera_pan") or self.formation.tinted
+                or stamp<=max(self.art_until,self.held_until) or not row.get("picks",{}).get("ally")
+                or sum(bool(self.state.get(f"ally-{n}",{}).get("dead")) for n in (1,2,3,5,6))<3):
+            return
+        def aligned(side,i):
+            anchor=self.formation.anchors[side].get(i)
+            x,y,*_=groups[side][i]
+            return anchor and abs(x-anchor[0])<=12 and abs(y-anchor[1])<=10
+        if (not all(aligned("ally",i) for i in bars)
+                or sum(bool(aligned("enemy",i)) for i in groups["enemy"])<4):
+            return
+        for seat in row["slots"]:
+            key=seat["slot"]
+            if key not in ("ally-1","ally-6") or int(key[-1]) in bars:
+                continue
+            item=self.state.get(key,{})
+            xy=item.get("verified_xy")
+            if (not xy or not item.get("seen") or item.get("dead") or item.get("rail_dispute")
+                    or key in declared or key in row.get("rail_witness",()) or key==row.get("actor_slot")
+                    or seat.get("registered") or not seat.get("identity") or not seat.get("unit")
+                    or seat.get("conflict") or seat.get("life_proof")=="menu"
+                    or not 0<stamp-item.get("last_ok",-100.)<=8 or item.get("hp",1.)>=.5
+                    or stamp-item.get("last_portrait",-100.)<4
+                    or partial(frame,"ally",xy) or self._displaced(frame,"ally",int(key[-1]),xy,bars)):
+                continue
+            token=(key,seat["unit"],self.formation.layout)
+            old=previous.get(token)
+            start,n=(old[0],old[2]+1) if old and 0<stamp-old[1]<=.55 else (stamp,1)
+            self.flank_votes[token]=start,stamp,n
+            if n>=5 and stamp-start>=1.75 and stamp-item["last_ok"]>=2:
+                item.update(dead=True,hits=0)
+                seat.update(life="dead",life_proof="lane",hp=None,shield=None,registered=False)
+                row.setdefault("joint_ko",[]).append(key)
+
+    def _friendly_four(self,frame,row,groups,stamp,motion,declared):
+        """Confirm a wipe of the four remaining fighters, even without our turn."""
+        old,self.ally_four=self.ally_four,None
+        bars=groups.get("ally",{})
+        if (set(bars)!={4} or len(groups.get("enemy",{}))<3 or self.formation.tinted
+                or stamp<=max(self.held_until,self.art_until) or motion in ("field_motion","camera_pan")
+                or row.get("panel") or row.get("detail") or row.get("nonstandard")
+                or not four_ko(frame)):
+            return
+        # The one surviving centre bar must be the same commander as before
+        # the hit. Never shift a surviving centre fighter into that seat.
+        anchor=self.formation.anchors["ally"].get(4)
+        if not anchor or abs(bars[4][0]-anchor[0])>12 or abs(bars[4][1]-anchor[1])>10:
+            return
+        victims=[]
+        for seat in row["slots"]:
+            key=seat["slot"]
+            if not key.startswith("ally-") or key[-1] not in "12356":
+                continue
+            item=self.state.get(key,{})
+            if item.get("dead"):
+                continue
+            xy=item.get("verified_xy")
+            if (not xy or not item.get("seen") or not 0<=stamp-item.get("last_ok",-100.)<=4.5
+                    or not seat.get("identity") or not seat.get("unit") or seat.get("conflict")
+                    or key in declared or key in row.get("rail_witness",()) or key==row.get("actor_slot")
+                    or partial(frame,"ally",xy) or any(abs(x-xy[0])<=18 and abs(y-xy[1])<=40
+                        for x,y,*_ in self.formation.points["ally"])):
+                return
+            victims.append(seat)
+        if len(victims)!=4:
+            return
+        keys=tuple((s["slot"],s["unit"]) for s in victims)
+        self.ally_four=(stamp,keys)
+        if not old or old[1]!=keys or not 0<stamp-old[0]<=.55:
+            return
+        for seat in victims:
+            key=seat["slot"]
+            self.state[key].update(dead=True,hits=0,gap=0.)
+            self.announced[key]=seat["unit"]
+            seat.update(life="dead",life_proof="ko_banner",hp=None,shield=None,registered=False)
+            row.setdefault("joint_ko",[]).append(key)
 
     def _survey(self, groups, stamp):
         """Keep geometry across cuts, never copy stale vitals into the battle."""

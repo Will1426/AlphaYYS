@@ -1,12 +1,9 @@
-"""Causal adapter for the existing offline vision readers; no input or review queue."""
 from collections import OrderedDict, deque
 import hashlib
 from pathlib import Path
 import sqlite3
-
 import cv2 as cv
 import numpy as np
-
 import arena_motion
 from live_manual import player_menu, themed_countdown
 from live_life import SeatLife, TEMPORARY_CUES
@@ -25,8 +22,8 @@ from live_match_state import ClearedScreen, DraftRollback, MatchPresence
 from rail_equipment import EquipmentHistory, OverlayMap
 from replay_viewport import FULL, _estimate, _scales, normalized, source_canvas, source_canvas_rect
 from replay_vision import legacy_scene
-
 ROOT = Path(__file__).resolve().parent
+
 
 
 class Viewport:
@@ -58,8 +55,10 @@ class Viewport:
         return normalized(canvas,self.rect)
 
 
+
 def no_text(crops):
     return [("",0.) for _ in crops],0.
+
 
 
 class CachedText:
@@ -82,6 +81,7 @@ class CachedText:
         return out,0.
 
 
+
 def active_banner(row,active,n):
     """Restore names lost to OCR punctuation folding and retain unique ownership."""
     names={i[0] for i in active if i[0]}
@@ -89,6 +89,7 @@ def active_banner(row,active,n):
     return dict(row,name=next(iter(names)) if len(names)==1 else row["name"],
                 title_owner=next(iter(owners)) if len(owners)==1 else None,
                 frames=[n],ocr_score=row["score"],active_title=bool(active))
+
 
 
 class LiveTurns:
@@ -303,6 +304,7 @@ class LiveTurns:
         self.events.append(dict(turn=self.turn,frame=frame,side=self.side,actor=actor,basis=basis,skill=None,confirmed=False))
 
 
+
 class LiveEquipment:
     def __init__(self, art, hz):
         self.art, self.hz = art, hz
@@ -377,19 +379,15 @@ class LiveEquipment:
             self.done=True
 
 
+
 class Vision:
-    def __init__(self,hz,rect=None,reference_source=None,coach=None,*,ocr_device="auto"):
+    def __init__(self,hz,rect=None,reference_source=None,coach=None,*,ocr_device="auto",catalog_path=None):
         self.coach=coach
         self.hz=hz
         self.viewport=Viewport(rect)
         self.notices=[]
         from vision_reference import anchors
         self.templates = dict(anchors())
-        for name in ("replay-ui","viewport-anchors","live-ui"):
-            path=ROOT/"data"/(name+".npz")
-            if path.is_file():
-                with np.load(path,allow_pickle=False) as f:
-                    self.templates.update(dict(f))
         if "draft" not in self.templates:
             self.notices.append("未装本地界面模板，使用行动条和血条定位")
         self.roster_rec=self.rec=self.ocr=None
@@ -401,14 +399,13 @@ class Vision:
                 self.ocr=reader
             else:
                 from rapidocr_onnxruntime import RapidOCR
-                self.ocr=RapidOCR(intra_op_num_threads=4,inter_op_num_threads=1,rec_batch_num=24)
+                self.ocr=RapidOCR(intra_op_num_threads=1,inter_op_num_threads=1,rec_batch_num=24)
             self.roster_rec=self.rec=self.ocr.text_rec
         except (ImportError,OSError,ValueError) as exc:
             self.notices.append("文字识别不可用："+str(exc))
-        db=ROOT/"data/onmyoji.sqlite"
+        db=Path(catalog_path) if catalog_path else ROOT/"data/onmyoji.sqlite"
         self.catalog=self.tracker=self.draft=self.reads=self.icons=None
-        dev_inputs=(ROOT/"private/human_annotations.sqlite").is_file() and (ROOT/"data/review-sources.json").is_file()
-        source=(reference_source or "live") if dev_inputs else None
+        source=None
         if db.is_file():
             try:
                 self.catalog=DecisionCatalog(db,read_only=coach is not None)
@@ -754,4 +751,3 @@ class Vision:
                 self.coach.opening.observe(image,result,tile,self.rec)
             turns.remember_panel(n,result)
         return result
-

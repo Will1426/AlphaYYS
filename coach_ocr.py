@@ -1,28 +1,6 @@
-"""Select the local Windows OCR accelerator for the live coach."""
 from functools import cached_property
-from importlib import import_module
-from pathlib import Path
-import sys
 from time import perf_counter
 
-
-DIRECTML_DIR = Path(__file__).resolve().parent / ".venv" / "coach-directml"
-
-
-def activate_directml():
-    """Select the optional wheel before the vision readers import ONNX Runtime."""
-    if sys.platform != "win32" or "onnxruntime" in sys.modules or not (DIRECTML_DIR / "onnxruntime").is_dir():
-        return
-    sys.path.insert(0, str(DIRECTML_DIR))
-    try:
-        import_module("onnxruntime")
-    except (ImportError, OSError):
-        # A wheel with an incompatible ABI must not shadow the project's CPU runtime.
-        for key in tuple(sys.modules):
-            if key.startswith("onnxruntime."):
-                sys.modules.pop(key)
-    finally:
-        sys.path.remove(str(DIRECTML_DIR))
 
 
 class CoachOCR:
@@ -42,6 +20,8 @@ class CoachOCR:
                 # A provider may be listed even when this adapter rejects the model.
                 pass
             self.fallback_reason = "DirectML 加载失败"
+        elif device != "cpu":
+            self.fallback_reason = "DirectML 不可用"
         if self.require_gpu:
             raise RuntimeError("指定的 DirectML 识别不可用")
         self.engine = self.create(**self.options)
@@ -73,6 +53,27 @@ class CoachOCR:
             self.engine = self.create(**self.options)
         raise ValueError("文字识别数字自检未通过，请检查安装目录或显卡驱动。")
 
+    def warmup(self):
+        """Prepare the HUD crop sizes and batch counts before consuming a live frame."""
+        if self.backend == 'CPU':
+            return
+        import cv2 as cv
+        import numpy as np
+        # RapidOCR pads short text to a common width, but the batch dimension
+        # changes when some tiles are already cached. verify_digits covers three.
+        crops = [cv.putText(np.zeros((h, w, 3), np.uint8), '3', (w//4, h*3//4),
+                            cv.FONT_HERSHEY_SIMPLEX, h/36, (255, 255, 255), 2, cv.LINE_AA)
+                 for h, w in ((70, 124), (108, 134), (114, 408), (64, 142))]
+        for count in (12, 10, 8, 7, 6, 5, 4, 2, 1):
+            self.text_rec((crops * 3)[:count])
+            if self.backend == 'CPU':
+                self.verify_digits()
+                break
+
+    @property
+    def label(self):
+        return self.backend + (' · 已回退（G04）' if self.fallback_reason else '')
+
     @cached_property
     def roster_recognizer(self):
         # Nameplates also decode per-glyph probabilities against the roster.
@@ -82,10 +83,14 @@ class CoachOCR:
         return self.create(**self.options).text_rec
 
     def _read(self, inputs, *, crops):
+        accelerated = self.backend != "CPU"
         try:
-            return self.engine.text_rec(inputs) if crops else self.engine(inputs)
+            result = self.engine.text_rec(inputs) if crops else self.engine(inputs)
+            if accelerated and self.backend == "CPU":
+                self.fallback_reason = "DirectML 已停用"
+            return result
         except Exception:
-            if self.require_gpu or self.backend == "CPU":
+            if self.require_gpu or not accelerated:
                 raise
             # Retry this observation if Windows resets the adapter during a match.
             self.fallback_reason = "DirectML 运行异常"

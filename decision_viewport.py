@@ -1,15 +1,13 @@
-"""Recover a bordered 16:9 battle view using button spacing and the turn-order rail."""
 from itertools import combinations
 from math import hypot
-
 import cv2 as cv
 import numpy as np
-
 from battle_hud import turn_order
 from decision_state import _counter_eight
 from panel_profile import BUTTON_PITCH, BUTTON_RADII, BUTTON_RADIUS, BUTTON_TOP, BUTTON_X, BUTTON_Y, OPEN_RIM
 from replay_actions import SelectionReader
 from replay_viewport import FULL, SIZE, normalized
+
 
 
 def panel_strength(frame):
@@ -27,6 +25,7 @@ def panel_strength(frame):
     xx=np.rint(rr*np.cos(a)).astype(int)
     strength=min(float(edge[yy,xx+cx-left].mean(axis=1).max()/255) for cx in (BUTTON_X[-2]+1,BUTTON_X[-1]))
     return max(initial,strength) if strength>=.9 else initial
+
 
 
 def rim_view(frame):
@@ -95,26 +94,3 @@ def rim_view(frame):
             if panel>.84 and len(turn_order(cv.cvtColor(view,cv.COLOR_BGR2GRAY)))>=3:
                 proposals.append((panel+.025*support,rect))
     return max(proposals,default=(0,None))[1]
-
-
-def recover_viewport(frames,viewport):
-    """Use multi-frame agreement only when draft-anchor calibration produced no fit."""
-    if isinstance(viewport,dict) and viewport.get("support",0):
-        return viewport
-    if not isinstance(viewport,dict) and tuple(viewport)!=tuple(FULL):
-        return viewport
-    rects=[]
-    for frame in frames:
-        r=rim_view(frame)
-        if r:
-            rects.append(np.array(r))
-    if len(rects)<3:
-        return viewport
-    groups=[np.array([a for a in rects if np.all(np.abs(a-r)<[11,9,14,12])]) for r in rects]
-    best=max(groups,key=len)
-    if len(best)<3 or len(best)<.55*len(rects):
-        return viewport
-    rect=np.rint(np.median(best,axis=0)).astype(int)
-    if np.max(abs(rect-np.array(FULL)))<12:
-        return viewport
-    return {"xywh":rect.tolist(),"support":len(best),"method":"skill_rims_and_rail"}

@@ -1,18 +1,14 @@
-"""Associate long HP capsules with stable floor seats before inferring absence."""
 from functools import lru_cache
 from pathlib import Path
 import cv2 as cv
 import numpy as np
-
-# Approximate left edges in the 852 x 480 viewport. Seat 4 is always the
-# commander. Enemy seats are mirrored. The close and wide views have different
-# pitch AND depth. Never compress a row simply because a character disappeared.
 LAYOUTS = (
     {"ally": ((107,266),(262,236),(396,217),(392,324),(530,238),(682,265)),
      "enemy": ((552,157),(478,158),(397,177),(397,145),(318,146),(244,162))},
     {"ally": ((176,203),(302,190),(411,170),(414,244),(523,206),(656,217)),
      "enemy": ((553,96),(484,108),(410,121),(410,97),(339,126),(267,106))},
 )
+
 
 
 @lru_cache(maxsize=1)
@@ -22,6 +18,7 @@ def four_ko_ref():
     return np.load(path,allow_pickle=False) if path.is_file() else levels("four_ko")
 
 
+
 def four_ko(frame):
     """The text of the four-KO banner, cropped without either player's icon."""
     ref=four_ko_ref()
@@ -29,6 +26,15 @@ def four_ko(frame):
         return False
     roi=cv.cvtColor(frame[82:146,337:515],cv.COLOR_BGR2GRAY)
     return cv.minMaxLoc(cv.matchTemplate(roi,ref,cv.TM_CCOEFF_NORMED))[1]>.86
+
+
+
+def amber_core(b,g,r):
+    # The painted gold lines of the arena also have a horizontal dark rim.
+    # The HP core has a deeper, saturated orange. Test just its leading run,
+    # not the white damage flash, bright cap or unfilled portion.
+    return (r>152)&(g>86)&(r-g>36)&(g-b>57)&(b<62)&(r-b>135)
+
 
 
 def capsules(frame, side):
@@ -59,6 +65,12 @@ def capsules(frame, side):
     outline=span(edge&fill,61)
     head=span(edge&fill,12)
     valid=(body>=53)&(head>=6)&(outline>=np.maximum(6,(color*55)//100))&((color>=44)|(span(dark,61)>=7))
+    if side=="ally":
+        # The highlight bleaches the entire tip below ~10% HP. Retain
+        # these only with an uninterrupted flat brown empty tube behind it.
+        core=span(amber_core(blue,green,mid)&fill,12)
+        tail=span((blue<45)&(green<57)&(mid>=40)&(mid<=82)&(mid-blue>21)&dark,61)
+        valid &= (core>=4)|((tail>=38)&(span(flash,18)>=4))
     quality=np.where(valid,body*2+outline+head,0).astype(np.uint8)
     peaks=cv.dilate(quality,np.ones((7,41),np.uint8))
     ys,xs=np.where((quality>0)&(quality==peaks))
@@ -72,6 +84,7 @@ def capsules(frame, side):
         hp=max(.01,float(fill[y,x:x+61].sum())/61) if empty>=4 else 1.
         found.append((xx,yy,hp,int(quality[y,x])))
     return found
+
 
 
 def shield_strip(frame,x,y):
@@ -103,12 +116,19 @@ def shield_strip(frame,x,y):
     return round(min(1.,max(lengths)/64),3) if lengths else None
 
 
+
 def partial(frame,side,xy):
     """An interrupted strip can veto absence, but cannot certify current HP."""
     x,y=xy
     b,g,r=cv.split(frame[y-6:y+7,x:x+62].astype(np.int16))
     if side=="ally":
-        colored=(r>145)&(r-g>12)&(g>84)&(g-b>42)
+        colored=amber_core(b,g,r)
+        # A wounded unit can have only 1–3 orange pixels before the
+        # white cap. Protect it from absence without assigning fake HP.
+        tip=(r>164)&(r-g>22)&(g>90)&(g-b>44)
+        brown=(r>=35)&(r<86)&(g<60)&(b<48)&(r-b>19)&(r>g+8)
+        if np.any((tip[:,:13].sum(axis=1)>=2)&(brown[:,18:].sum(axis=1)>=37)):
+            return True
     else:
         colored=(r>122)&(g<158)&(r-g>70)&(r-b>80)
     # Match a fragment at the recorded height, with a darker border on
@@ -121,6 +141,7 @@ def partial(frame,side,xy):
     # A critical sliver at the start of a long empty capsule is also evidence.
     dark=(mid<103)&(g[3:-3]<74)&(b[3:-3]<68)&(mid>g[3:-3]+5)
     return bool(np.any((head[:,:14].sum(axis=1)>=2)&(dark.sum(axis=1)>=44)))
+
 
 
 def associate(points, layout, side, previous=None):
@@ -156,7 +177,10 @@ def associate(points, layout, side, previous=None):
                 if abs(abs(b-previous[7-i][1])-dy)<5:
                     continue
             if side=="ally":
-                limit=18 if known else 46 if i==3 else 82 if i in (1,6) else 62
+                # A vertically shifted wide camera puts the commander as
+                # much as 70 pixels below its default row. Keep the previous
+                # depth gate once calibrated.
+                limit=18 if known else 46 if i==3 else 82 if i in (1,4,6) else 62
             else:
                 limit=10 if i in (3,4) else 38 if not known else 17
             if dx<=(15 if known else 24) and dy<=limit:
@@ -168,6 +192,7 @@ def associate(points, layout, side, previous=None):
             result[i]=points[j]
             taken.add(j)
     return result
+
 
 
 class Formation:
@@ -259,11 +284,13 @@ class Formation:
         return result,True
 
 
+
 @lru_cache(maxsize=1)
 def first_ko_ref():
     path=Path(__file__).with_name("coach_first_ko.npy")
     from vision_reference import levels
     return np.load(path,allow_pickle=False) if path.is_file() else levels("first_ko")
+
 
 
 def ko_pair(frame,cards):
@@ -296,11 +323,13 @@ def ko_pair(frame,cards):
     return tuple(pair) if pair[0].split("-")[0]!=pair[1].split("-")[0] else None
 
 
+
 @lru_cache(maxsize=1)
 def ko_badge_ref():
     path=Path(__file__).with_name("coach_ko_badge.npy")
     from vision_reference import levels
     return np.load(path,allow_pickle=False) if path.is_file() else levels("ko_badge")
+
 
 
 def ko_badges(frame):

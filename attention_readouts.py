@@ -1,27 +1,20 @@
-"""Local, time-stamped seat observations. All inputs are normalized game pixels."""
-from collections import defaultdict
-from contextlib import closing
 from math import dist
-from pathlib import Path
 import re
-import sqlite3
-
 import cv2 as cv
 import numpy as np
-
 from arena_seats import enemy_avatar_boxes, fit_formation, in_player_avatar, near_view, projection
 from decision_state import _shield, _track_length, _length_reference
-from match_tracker import signature
 from replay_titles import action_dictionary, plaques
 from replay_vision import captions, cjk, upscale
-
-
 from equipment_icons import EquipmentArt, popup_rim, status_tile_at
 from match_tracker import PICK_SEAT
+
+
 
 def visible_enemy_avatars(seats):
     return enemy_avatar_boxes((s["xy"][0]-33,s["xy"][1]-2) for s in seats
                               if s.get("side")=="enemy" and s.get("xy") and not s.get("projected"))
+
 
 
 class Seats:
@@ -125,6 +118,7 @@ class Seats:
         return output
 
 
+
 def icon_cells(frame,x,y,avatars=()):
     # Repeated square status tiles immediately above the capsule. Equality
     # of counts is never read as a specific buff, debuff or soul.
@@ -144,18 +138,6 @@ def icon_cells(frame,x,y,avatars=()):
     return cells
 
 
-class SoulArt:
-    """Catalog inventory for callers inspecting available names; image matching uses public card art."""
-    def __init__(self,db):
-        self.art=EquipmentArt()
-        with closing(sqlite3.connect(Path(db).resolve().as_uri()+"?mode=ro",uri=True)) as cx:
-            self.names=[r[0] for r in cx.execute("SELECT name FROM soul")] if cx.execute(
-                "SELECT 1 FROM sqlite_schema WHERE name='soul'").fetchone() else []
-
-    def read(self,patch):
-        found=self.art.read(patch)
-        return found if found and found[0] in self.names else None
-
 
 def owner_at(box,seats):
     x,y,r,b=box
@@ -165,6 +147,7 @@ def owner_at(box,seats):
     if not distances or distances[0][0]>65: return None
     if len(distances)>1 and distances[1][0]-distances[0][0]<13: return None
     return seats[distances[0][1]]
+
 
 
 def float_boxes(frame,seats):
@@ -182,6 +165,7 @@ def float_boxes(frame,seats):
             if 11<=h<=23 and 1.3*h<=w<=min(80,5.6*h) and .20*w*h<area<.76*w*h:
                 out.append((int(x+max(0,a-1)),int(y+max(0,b-1)),int(x+a+w+1),int(y+b+h+1)))
     return out
+
 
 
 class LocalReads:
@@ -232,19 +216,22 @@ class LocalReads:
                 self.observations.append({**m,"kind":kind,"name":name,"raw":raw,"score":round(certainty,4)})
         self.pending.clear()
 
-    def sample(self,frame_no,image,seats,opening,fps):
+    def sample(self,frame_no,image,seats,opening,fps,*,banner_limit=None):
         self.banner_text=[]
         self.scans.append(frame_no)
         boxes=[(b,"banner") for b in plaques(image)+captions(image)]
-        boxes.extend((b,"floating") for b in float_boxes(image,seats))
+        if banner_limit is None:
+            boxes.extend((b,"floating") for b in float_boxes(image,seats))
         avatars=visible_enemy_avatars(seats)
         bars=[(s["xy"][0]-33,s["xy"][1]-2) for s in seats if s.get("xy") and not s.get("projected")]
         accepted=[]
         for box,channel in boxes:
             x,y,r,b=map(int,box)
-            if in_player_avatar(box,avatars) or status_tile_at(image,box,bars):continue
+            if banner_limit is not None and len(self.pending)>=banner_limit:
+                break
             seat=owner_at(box,seats)
             if seat is None and (not opening or channel=="floating"): continue
+            if in_player_avatar(box,avatars) or status_tile_at(image,box,bars):continue
             if any(abs(x-a)+abs(y-c)+abs(r-d)+abs(b-e)<16 for a,c,d,e in accepted): continue
             crop=image[y:b,x:r]
             if crop.size==0:continue
@@ -259,6 +246,7 @@ class LocalReads:
             self.queue(upscale(crop),meta,image)
             if len(self.pending)>=32:self.flush()
         if len(self.seen)>4000:self.seen={k:v for k,v in self.seen.items() if frame_no-v[0]<fps}
+
 
 
 def location(f,seat,box,channel,opening):

@@ -3,6 +3,7 @@ from draft_plate_geometry import locate
 from replay_vision import cjk
 
 
+
 def supporting_read(frame, side, nameplates, known):
     """One-mismatched-glyph cross-check for a final pick, never a standalone identity label."""
     hits = set()

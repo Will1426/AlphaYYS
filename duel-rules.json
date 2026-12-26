@@ -1,0 +1,7485 @@
+{
+ "new_panels": {
+  "刻世命": {
+   "hp": 14696.68,
+   "attack": 2653.2,
+   "defense": 590.94,
+   "speed": 105.0,
+   "crit": 0.1,
+   "crit_damage": 1.5,
+   "effect_hit": 0.0,
+   "effect_resist": 0.0
+  }
+ },
+ "version": "0.0.856",
+ "skills": {
+  "2001": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2002": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "2003": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "revive",
+   "use": "ally_not_self",
+   "other": true,
+   "tags": [
+    "治疗"
+   ]
+  },
+  "2011": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2013": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2012": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2021": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "2022": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2023": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "2051": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "2054": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "2052": {
+   "slot": 3,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "2061": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2062": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "2063": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2071": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2073": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2072": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2081": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2082": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2083": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "2091": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2092": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2093": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2101": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2102": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "field",
+   "use": "none",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2103": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2111": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2112": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2113": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2121": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2122": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2123": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally_not_self",
+   "other": true,
+   "tags": [
+    "治疗"
+   ]
+  },
+  "2131": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2132": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2133": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "2141": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2142": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2143": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2151": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "2153": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2152": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2161": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2162": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "2163": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2171": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2172": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2173": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2181": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "other": true,
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2183": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2182": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "2191": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2192": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2193": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "控制"
+   ]
+  },
+  "2201": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2203": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2202": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self",
+   "tags": [
+    "护盾",
+    "控制",
+    "鬼火"
+   ]
+  },
+  "2211": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2212": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "2213": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2221": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2223": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2222": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2231": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2232": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "2233": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2241": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2243": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "控制"
+   ],
+   "shikigami_only": true
+  },
+  "2242": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "2251": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2253": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2252": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2261": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2262": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2263": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "field",
+   "use": "none"
+  },
+  "2271": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2272": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2273": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2281": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2282": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2283": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2301": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "2303": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害",
+    "控制"
+   ],
+   "controls": [
+    "眩晕"
+   ],
+   "use": "foe"
+  },
+  "2302": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2311": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2312": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2313": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2321": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "2323": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "2322": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2331": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2333": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "field",
+   "use": "none"
+  },
+  "2332": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2341": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2343": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "2342": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2361": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2363": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "2362": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "2371": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2373": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2372": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally"
+  },
+  "2381": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "2382": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "2383": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "2411": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2413": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "护盾",
+    "控制",
+    "治疗"
+   ]
+  },
+  "2412": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2421": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2423": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "2422": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2431": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2432": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2433": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2441": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2443": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2442": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2471": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2472": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "2473": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2481": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2482": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2483": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2491": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2493": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2492": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2501": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2503": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2502": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2511": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2513": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2512": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2521": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2523": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2522": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "2531": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2532": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2533": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "2541": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2542": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2543": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2551": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "2552": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2553": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害",
+    "控制"
+   ],
+   "controls": [
+    "变形",
+    "沉默"
+   ],
+   "use": "foe"
+  },
+  "2561": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "2562": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self"
+  },
+  "2563": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害",
+    "控制"
+   ],
+   "controls": [
+    "混乱"
+   ],
+   "use": "foe"
+  },
+  "2571": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2572": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "2573": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe"
+  },
+  "2581": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2582": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2583": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2591": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "2593": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.91,
+   "use": "foe"
+  },
+  "2592": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制",
+    "鬼火"
+   ]
+  },
+  "2601": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2602": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2603": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2611": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.2,
+   "use": "foe"
+  },
+  "2613": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally"
+  },
+  "2612": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2621": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2622": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2623": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2631": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2632": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2633": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2641": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2642": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2643": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2651": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2652": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2653": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2661": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "2662": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ],
+   "shikigami_only": true
+  },
+  "2663": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "2671": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2672": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "2673": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2681": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2683": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "field",
+   "use": "none",
+   "tags": [
+    "控制",
+    "治疗"
+   ]
+  },
+  "2682": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "2691": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2693": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2692": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2701": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2702": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2703": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2711": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.2,
+   "use": "foe"
+  },
+  "2712": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2713": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "2721": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2722": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2723": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2731": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2732": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "2733": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2741": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2742": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "2743": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "mixed",
+   "use": "any",
+   "other": true
+  },
+  "2751": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2752": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "2753": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally"
+  },
+  "2761": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2763": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2762": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2771": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2772": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2773": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2781": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "2783": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2782": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "shikigami_only": true
+  },
+  "2791": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "2793": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "2792": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "2801": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "2802": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "2803": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "2811": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2812": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2813": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2821": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "2823": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "field",
+   "use": "none",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2822": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2831": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2832": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "控制"
+   ]
+  },
+  "2833": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2851": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2852": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2853": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2861": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2862": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2863": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2871": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2872": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "2873": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2881": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "2882": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "2883": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害",
+    "护盾"
+   ],
+   "use": "foe"
+  },
+  "2891": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2892": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2893": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "控制"
+   ]
+  },
+  "2901": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2902": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2903": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2911": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2912": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "控制",
+    "治疗"
+   ]
+  },
+  "2913": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2921": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2922": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "2923": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "2931": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2932": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2933": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "2941": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2942": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2943": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2951": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2953": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally"
+  },
+  "2952": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "2961": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "2962": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "2963": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.85,
+   "use": "foe"
+  },
+  "2971": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2972": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "2973": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "治疗"
+   ],
+   "shikigami_only": true
+  },
+  "2981": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "2983": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "控制",
+    "鬼火"
+   ]
+  },
+  "2982": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "3001": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3002": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3003": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3011": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3012": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3013": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "控制",
+    "治疗"
+   ]
+  },
+  "3021": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3022": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "3023": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "3031": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3032": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "3033": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3041": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3042": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally"
+  },
+  "3043": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3051": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3052": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3053": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "3061": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3062": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "3063": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "控制",
+    "治疗"
+   ]
+  },
+  "3071": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "3072": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self"
+  },
+  "3073": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3081": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3082": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "3083": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3091": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3092": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3093": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3101": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3103": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "3102": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3111": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3112": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "减伤"
+   ]
+  },
+  "3113": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "field",
+   "use": "any",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3121": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3122": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "3123": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3131": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3132": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "3133": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3141": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3142": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3143": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3151": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3152": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "控制",
+    "鬼火"
+   ]
+  },
+  "3153": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3161": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3162": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3163": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3171": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3172": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3173": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3181": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3182": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3183": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3191": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3192": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3193": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3201": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3202": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3203": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3211": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3212": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3213": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "3221": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3222": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3223": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3231": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3232": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3233": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "3241": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "3242": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3243": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "3251": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3252": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true,
+   "shikigami_only": true
+  },
+  "3253": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3261": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 0.95,
+   "use": "foe"
+  },
+  "3262": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self"
+  },
+  "3263": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "self",
+   "use": "self"
+  },
+  "3271": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3272": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3273": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3281": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3282": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3283": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3291": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3292": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3293": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3301": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3302": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3303": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害",
+    "减伤"
+   ]
+  },
+  "3311": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3312": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self"
+  },
+  "3313": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3321": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3323": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "3322": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3331": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3332": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3333": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3341": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3342": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害",
+    "减伤",
+    "控制"
+   ]
+  },
+  "3343": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 3.35,
+   "use": "foe"
+  },
+  "3351": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3352": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "3353": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3361": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3363": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3362": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "3371": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3373": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3372": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3381": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3382": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "submenu",
+   "use": "none"
+  },
+  "3383": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3391": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3392": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3393": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3401": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3402": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "3403": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3411": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3412": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制",
+    "治疗"
+   ]
+  },
+  "3413": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "self",
+   "use": "self"
+  },
+  "3421": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3422": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3423": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "3431": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3432": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3433": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 3.02,
+   "use": "foe"
+  },
+  "3444": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3445": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "3446": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3451": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3452": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3453": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3461": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3462": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3463": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "3471": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3472": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "3473": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "3481": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.2,
+   "use": "foe"
+  },
+  "3482": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "3483": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3491": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3492": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3493": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3501": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3502": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3503": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3511": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3512": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3513": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3521": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.0,
+   "use": "foe"
+  },
+  "3522": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3523": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3531": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3532": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "submenu",
+   "use": "none"
+  },
+  "3533": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3541": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3542": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3543": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3551": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3552": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3553": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3561": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3562": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3563": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "field",
+   "use": "none"
+  },
+  "3571": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3572": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "3573": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3581": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3582": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "3583": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3591": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3593": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "35910": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3601": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害",
+    "护盾"
+   ],
+   "multiplier": 1.0,
+   "use": "foe"
+  },
+  "3603": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "self",
+   "use": "self"
+  },
+  "3602": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true
+  },
+  "3611": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3612": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "3613": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3621": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3622": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self",
+   "tags": [
+    "伤害"
+   ],
+   "shikigami_only": true
+  },
+  "3623": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3631": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3632": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "3633": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害",
+    "治疗"
+   ],
+   "use": "foe"
+  },
+  "3641": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3642": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "3643": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3651": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3652": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true,
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3653": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true
+  },
+  "3661": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3662": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3663": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "3671": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3672": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3673": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "3681": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3682": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3683": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "3691": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3692": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3693": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true
+  },
+  "3701": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3702": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self"
+  },
+  "3703": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3711": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3713": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "submenu",
+   "use": "none"
+  },
+  "3712": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3721": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3722": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self",
+   "shikigami_only": true
+  },
+  "3723": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ],
+   "use": "foe"
+  },
+  "3731": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3732": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3733": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3751": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3752": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3753": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3761": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3762": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3763": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "治疗",
+    "鬼火"
+   ]
+  },
+  "3771": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3772": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "控制"
+   ]
+  },
+  "3773": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3781": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3782": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "3783": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3791": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3793": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally"
+  },
+  "3792": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3821": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3822": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3823": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "3831": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3832": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "鬼火"
+   ],
+   "shikigami_only": true
+  },
+  "3833": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "tags": [
+    "伤害"
+   ],
+   "use": "ally_not_self",
+   "other": true,
+   "shikigami_only": true
+  },
+  "3841": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3842": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3843": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3851": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3852": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "3853": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害",
+    "控制"
+   ],
+   "controls": [
+    "变形"
+   ],
+   "use": "foe"
+  },
+  "3861": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3862": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3863": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3871": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3872": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3873": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3881": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3882": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3883": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally"
+  },
+  "3891": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3892": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ],
+   "shikigami_only": true
+  },
+  "3893": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3901": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.15,
+   "use": "foe"
+  },
+  "3902": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "3903": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3911": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3912": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "field",
+   "use": "none",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3913": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3921": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3922": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "submenu",
+   "use": "none",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "3923": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3931": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3932": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true,
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "3933": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "tags": [
+    "护盾"
+   ],
+   "use": "ally"
+  },
+  "3941": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3942": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "field",
+   "use": "none",
+   "tags": [
+    "控制"
+   ]
+  },
+  "3943": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3951": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "3952": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "3953": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally"
+  },
+  "3961": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3962": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "3963": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3971": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3972": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "3973": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3981": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "3982": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "3983": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "3991": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "3992": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "3993": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5001": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5002": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "5003": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "5501": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5502": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "5503": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5511": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5512": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "5513": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 2.28,
+   "use": "foe"
+  },
+  "5521": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5522": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "5523": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "field",
+   "use": "none"
+  },
+  "5531": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5532": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "5533": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5541": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5542": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self",
+   "tags": [
+    "控制"
+   ]
+  },
+  "5543": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "5551": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.2,
+   "use": "foe"
+  },
+  "5552": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "5553": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害",
+    "治疗"
+   ],
+   "use": "foe"
+  },
+  "5561": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5562": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ],
+   "shikigami_only": true
+  },
+  "5563": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "other": true,
+   "use": "foe"
+  },
+  "5571": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5572": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5573": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5581": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5583": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5582": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "5591": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5592": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5593": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5611": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5613": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self",
+   "tags": [
+    "伤害"
+   ],
+   "shikigami_only": true
+  },
+  "5612": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self"
+  },
+  "5621": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5622": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true,
+   "tags": [
+    "控制"
+   ]
+  },
+  "5623": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "5631": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5632": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ],
+   "shikigami_only": true
+  },
+  "5633": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "submenu",
+   "use": "none"
+  },
+  "5641": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5642": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self"
+  },
+  "5643": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true,
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "5651": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5652": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "5653": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "5661": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5662": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "5663": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true,
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "5671": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5673": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5672": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "5681": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.2,
+   "use": "foe"
+  },
+  "5682": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "5683": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5691": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5692": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "5693": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "field",
+   "use": "none",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5701": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5702": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "5703": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5711": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5712": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "5713": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true,
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5721": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5722": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害",
+    "护盾"
+   ]
+  },
+  "5723": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5731": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5732": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5733": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5741": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5742": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "5743": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "self",
+   "tags": [
+    "伤害",
+    "护盾"
+   ],
+   "use": "self",
+   "shikigami_only": true
+  },
+  "5751": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5752": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "减伤"
+   ]
+  },
+  "5753": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5761": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "5762": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5763": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "5771": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5772": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "5773": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "5781": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.2,
+   "use": "foe"
+  },
+  "5782": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "控制"
+   ]
+  },
+  "5783": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "field",
+   "use": "none"
+  },
+  "5791": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5792": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "5793": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5801": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5802": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "5803": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self"
+  },
+  "5811": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5812": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5813": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5821": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5822": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制"
+   ]
+  },
+  "5823": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "控制"
+   ]
+  },
+  "5831": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5832": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5833": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5841": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5842": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5843": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5851": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5852": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "shikigami_only": true
+  },
+  "5853": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5861": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5862": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5863": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "tags": [
+    "治疗"
+   ],
+   "use": "ally"
+  },
+  "5871": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5872": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "5873": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5881": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5882": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "5883": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5901": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5902": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "控制"
+   ]
+  },
+  "5903": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5911": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5912": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "field",
+   "use": "none",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5913": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5921": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5922": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self"
+  },
+  "5923": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ],
+   "use": "foe"
+  },
+  "5931": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5932": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "5933": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5941": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5942": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "tags": [
+    "护盾"
+   ],
+   "use": "self"
+  },
+  "5943": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "tags": [
+    "治疗"
+   ],
+   "use": "ally"
+  },
+  "5951": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5952": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally"
+  },
+  "5953": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5961": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5963": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "tags": [
+    "鬼火"
+   ],
+   "use": "ally_not_self",
+   "other": true
+  },
+  "5962": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "减伤"
+   ]
+  },
+  "5971": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5972": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally"
+  },
+  "5973": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "5981": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "5982": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "tags": [
+    "治疗"
+   ],
+   "use": "ally"
+  },
+  "5983": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5991": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5992": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "5993": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "6001": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.2,
+   "use": "foe"
+  },
+  "6002": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "shikigami_only": true
+  },
+  "6003": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "mixed",
+   "use": "any",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "6011": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.2,
+   "use": "foe"
+  },
+  "6012": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "6013": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally"
+  },
+  "6021": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "6022": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true,
+   "tags": [
+    "控制"
+   ]
+  },
+  "6023": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "ally",
+   "tags": [
+    "伤害"
+   ],
+   "use": "ally_not_self",
+   "other": true
+  },
+  "6031": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.2,
+   "use": "foe"
+  },
+  "6032": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "6033": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "6041": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "6042": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "护盾"
+   ],
+   "shikigami_only": true
+  },
+  "6043": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "6051": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "6052": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "鬼火"
+   ]
+  },
+  "6053": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "6061": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "6062": {
+   "slot": 2,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "减伤"
+   ]
+  },
+  "6063": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "submenu",
+   "use": "none"
+  },
+  "6071": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "6072": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害",
+    "治疗"
+   ]
+  },
+  "6073": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "6081": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "6082": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "mixed",
+   "other": true,
+   "use": "any",
+   "tags": [
+    "伤害"
+   ],
+   "shikigami_only": true
+  },
+  "6083": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "6091": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "6092": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally"
+  },
+  "6093": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "6111": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "6112": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "减伤"
+   ]
+  },
+  "6113": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "6121": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "6122": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self",
+   "tags": [
+    "控制"
+   ],
+   "shikigami_only": true
+  },
+  "6123": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "鬼火"
+   ]
+  },
+  "6131": {
+   "slot": 1,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "6132": {
+   "slot": 2,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "护盾"
+   ],
+   "use": "foe"
+  },
+  "6133": {
+   "slot": 3,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "1003": {
+   "slot": 0,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "1004": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1005": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1007": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1008": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1009": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害",
+    "控制"
+   ]
+  },
+  "1011": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "self",
+   "use": "self",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "9001": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1101": {
+   "slot": 0,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.4,
+   "use": "foe"
+  },
+  "1102": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "field",
+   "use": "none"
+  },
+  "1104": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "控制",
+    "治疗"
+   ],
+   "controls": [
+    "沉睡"
+   ],
+   "use": "foe"
+  },
+  "1105": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "all_enemies",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "1107": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true
+  },
+  "1111": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "ally",
+   "other": true,
+   "use": "ally_not_self"
+  },
+  "1103": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "9011": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1201": {
+   "slot": 0,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1202": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "1203": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally"
+  },
+  "1204": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1208": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "submenu",
+   "use": "none",
+   "shikigami_only": true
+  },
+  "1206": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1207": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "治疗"
+   ]
+  },
+  "9021": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "控制",
+    "治疗"
+   ]
+  },
+  "1301": {
+   "slot": 0,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1302": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1304": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1305": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "field",
+   "use": "none"
+  },
+  "1303": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "9031": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "9032": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "9033": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1501": {
+   "slot": 0,
+   "kind": "basic",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "multiplier": 1.25,
+   "use": "foe"
+  },
+  "1502": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "1503": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "all_enemies",
+   "use": "foe"
+  },
+  "1504": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "enemy",
+   "tags": [
+    "伤害"
+   ],
+   "use": "foe"
+  },
+  "1507": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally_not_self",
+   "other": true
+  },
+  "1505": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive"
+  },
+  "1506": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1508": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1601": {
+   "slot": 0,
+   "kind": "basic",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1602": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally"
+  },
+  "1603": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "all_allies",
+   "use": "ally",
+   "tags": [
+    "控制"
+   ]
+  },
+  "1604": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1607": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "enemy",
+   "use": "foe"
+  },
+  "1605": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ]
+  },
+  "1606": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "tags": [
+    "伤害"
+   ],
+   "shikigami_only": true
+  },
+  "1608": {
+   "slot": 0,
+   "kind": "passive",
+   "scope": "passive",
+   "shikigami_only": true
+  },
+  "1205": {
+   "slot": 0,
+   "kind": "active",
+   "scope": "ally",
+   "use": "ally",
+   "tags": [
+    "治疗"
+   ],
+   "shikigami_only": true
+  }
+ },
+ "kind": {
+  "失血": 2,
+  "诛邪箭": 1,
+  "盛开": 1,
+  "速度降低": 2,
+  "吸收伤害的护盾": 1,
+  "海灵": 0,
+  "紧盯": 2,
+  "攻击增加": 1,
+  "效果抵抗增加": 1,
+  "暴击伤害增加": 1,
+  "睡眠": 2,
+  "降低受到治疗效果": 2,
+  "速度增加": 1,
+  "防御降低": 2,
+  "冰冻": 2,
+  "攻击降低": 2,
+  "风袭": 2,
+  "挚友": 0,
+  "防御增加": 1,
+  "御魂效果被封印": 2,
+  "造成伤害增加": 1,
+  "承受伤害降低": 1,
+  "理性": 0,
+  "驭魂形态": 0,
+  "协战": 1,
+  "麓泽": 1,
+  "律音": 0,
+  "用餐": 0,
+  "麓蚀": 2,
+  "承受伤害增加": 2,
+  "麓压": 2,
+  "饱食": 0,
+  "永久攻击增加": 1,
+  "诛灭": 0,
+  "溟种": 0,
+  "命运星河": 0,
+  "愿力": 0,
+  "降诛锁链": 0,
+  "沉眠": 0,
+  "愿佑": 1,
+  "骸之锁": 2,
+  "愿力计数器": 1,
+  "狂": 1,
+  "星辰之力": 0,
+  "攻击力永久增加": 1,
+  "狂暴": 1,
+  "梦境意识": 0,
+  "提升伤害": 1,
+  "永久恢复生命": 1,
+  "永久暴击增加": 1,
+  "降低生命上限": 2,
+  "溟花": 1,
+  "友切": 1,
+  "狮子之子": 1,
+  "髭切": 1,
+  "天羽羽斩": 0,
+  "雷盾": 1,
+  "糖渍": 1,
+  "雷冢": 0,
+  "沉默": 2,
+  "业障": 2,
+  "暴击伤害减少": 2,
+  "潮声": 1,
+  "中毒": 2,
+  "蛇袭": 2,
+  "永久伤害增加": 1,
+  "混乱": 2,
+  "防御提升": 1,
+  "悲歌": 1,
+  "效果命中降低": 2,
+  "效果抵抗降低": 2,
+  "晕眩": 2,
+  "鬼兵部": 1,
+  "梦神": 1,
+  "美梦必成": 1,
+  "时之辉": 1,
+  "回魂": 1,
+  "祝福种子": 0,
+  "嘲讽": 2,
+  "石化": 1,
+  "伤害延迟结算": 1,
+  "幻象骰子": 1,
+  "幻象骰子·武": 1,
+  "缚足": 2,
+  "总攻击降低": 2,
+  "狐影": 1,
+  "众矢之的": 2,
+  "流光": 1,
+  "蟹壳": 1,
+  "照君": 1,
+  "集落光": 1,
+  "深度冰冻": 2,
+  "晴天娃娃复活倒计时": 0,
+  "大妖之力": 1,
+  "鬼王之躯": 0,
+  "海图守护": 0,
+  "鬼王姿态": 0,
+  "无敌": 0,
+  "叶之护": 1,
+  "林隐状态": 1,
+  "磐长花": 1,
+  "凝神": 0,
+  "灵鱼盾": 1,
+  "川流之缚": 2,
+  "滋润": 1,
+  "结怨": 2,
+  "叶烬": 2,
+  "浪涌": 0,
+  "红蚀": 2,
+  "冰封守护": 0,
+  "心羽": 1,
+  "悬赏": 0,
+  "骨盾": 0,
+  "双重暴击": 0,
+  "袭掠": 0,
+  "糖分": 1,
+  "入梦": 1,
+  "幻境": 1,
+  "通缉": 2,
+  "剑意": 1,
+  "霁雪": 0,
+  "炙烤": 0,
+  "蝉翼": 1,
+  "仇恨印记": 0,
+  "冰花": 0,
+  "熔芯": 0,
+  "抵抗1次控制效果": 1,
+  "墨灵": 1,
+  "附身": 1,
+  "普攻攻击提升": 1,
+  "义火": 0,
+  "猫咪温泉": 0,
+  "言盾": 1,
+  "腐血": 1,
+  "汐梦": 2,
+  "种子": 0,
+  "峦纹·云": 0,
+  "峦纹·山": 0,
+  "妖术反击": 0,
+  "茧化": 0,
+  "厄命": 0,
+  "速度提升": 1,
+  "消耗蒲公英之力计数器": 0,
+  "全属性提升": 0,
+  "雨四光计数": 0,
+  "猪鹿蝶": 0,
+  "花忆": 0,
+  "封札": 2,
+  "变形": 2,
+  "阎魔之目": 2,
+  "恶灵刑期": 2,
+  "被动技能被封印": 2,
+  "灵符": 0,
+  "御魂效果和被动技能被封印": 2,
+  "计数器": 0,
+  "蝶舞": 1,
+  "效果命中增加": 1,
+  "梦忍法": 1,
+  "迷兔炸弹": 0,
+  "被变形": 2,
+  "冰刃": 0,
+  "冰汐祝福": 1,
+  "不洁之力": 1,
+  "凝视": 2,
+  "冰眠": 0,
+  "麓魂": 1,
+  "暴击率降低": 2,
+  "光涤": 2,
+  "下一回合获得美梦必成": 1,
+  "天晖": 0,
+  "无灭": 0,
+  "体甲": 1,
+  "齿甲": 1,
+  "心界": 2,
+  "雨四光计数器": 0,
+  "暴击率增加": 1,
+  "屹立不倒": 0,
+  "海怒": 1,
+  "欢愉": 1,
+  "余烬": 0,
+  "淬火": 2,
+  "机灵": 1,
+  "羽茧": 1,
+  "攻防提升": 0,
+  "义理之心": 1,
+  "墓火": 1,
+  "未面": 0,
+  "虫之毒": 2,
+  "水行昭神": 0,
+  "猎目": 2,
+  "君临": 1,
+  "恐惧": 2,
+  "孤立": 2,
+  "持续损失生命": 2,
+  "庇羽": 1,
+  "智识之火": 1,
+  "防守架势": 0,
+  "花祓": 0,
+  "信仰": 1,
+  "邪执": 0,
+  "虚妄迷障": 2,
+  "幻花": 0,
+  "喰噬": 0,
+  "受到伤害降低": 1,
+  "蝙蝠": 0,
+  "布都御魂强化": 0,
+  "失彩": 2,
+  "真实伤害提升": 0,
+  "心火": 1,
+  "免疫致命伤害": 0,
+  "血色之花": 0,
+  "火幕": 1,
+  "奏乐": 1,
+  "节律": 1,
+  "共鸣": 1,
+  "转韵": 1,
+  "剑伤": 0,
+  "攻击架势": 0,
+  "系数提升": 0,
+  "福运守": 1,
+  "免疫伤害": 1,
+  "福运": 0,
+  "冰凌": 0,
+  "龙胆蓝璃层数": 0,
+  "镜音旋律": 1,
+  "复活计数器": 0,
+  "新蕊": 0,
+  "盛放": 1,
+  "明灯": 0,
+  "受到伤害获得护盾": 1,
+  "每层提升1%攻击和1%防御，上限100层 ": 0,
+  "烟雾无形": 1,
+  "不熄": 0,
+  "共鸣之墙": 1,
+  "掠火": 2,
+  "鬼面": 0,
+  "仇恨蔓延": 2,
+  "和音": 0,
+  "缴械": 2,
+  "告死暝灯": 0,
+  "暴击抵抗提升": 1,
+  "玄象": 0,
+  "象鼓": 1,
+  "心鼓": 1,
+  "福威": 1,
+  "天羽羽斩解封计数器": 0,
+  "堕化": 0,
+  "灵压": 0,
+  "破碎印记": 0,
+  "伤害系数提升": 0,
+  "灵狐守护": 1,
+  "狐火": 1,
+  "狐印": 2,
+  "属性获取": 1,
+  "缠绕": 2,
+  "三舞·白刃": 0,
+  "造成伤害降低": 2,
+  "灵元": 0,
+  "善面具强化": 0,
+  "恶面具强化": 0,
+  "奏律状态": 1,
+  "吐槽": 2,
+  "定春重击": 2,
+  "伞之盾": 1,
+  "芬芳": 1,
+  "魔力": 0,
+  "羽授": 0,
+  "星痕": 0,
+  "惑星": 0,
+  "无视防御": 0,
+  "羽念": 1,
+  "无刀取": 1,
+  "生气了": 0,
+  "缘": 0,
+  "酒火": 2,
+  "火浣": 1,
+  "狐族庇佑": 1,
+  "螺壳": 0,
+  "九尾之力": 0,
+  "贝甲": 1,
+  "孔雀翎": 1,
+  "普攻伤害降低": 2,
+  "开屏": 0,
+  "翎羽": 0,
+  "抵挡伤害": 0,
+  "霹雳娃娃": 0,
+  "晴空娃娃": 0,
+  "节奏": 0,
+  "梦茧": 1,
+  "受到治疗增加": 1,
+  "晴空": 0,
+  "毁灭": 1,
+  "拉条强化": 1,
+  "凋零": 0,
+  "沉沦": 2,
+  "恶楼之力": 0,
+  "恶楼封印状态": 2,
+  "御魂被转移": 0,
+  "御魂转移": 0,
+  "神火形态": 1,
+  "兵刃": 1,
+  "五山火祭": 0,
+  "跳跳弟弟毒伤": 2,
+  "咒纱": 0,
+  "蚀月为冕": 0,
+  "道符": 0,
+  "冰护": 0,
+  "大妖姿态": 0,
+  "念火": 1,
+  "暴击抵抗": 1,
+  "运势骰子": 0,
+  "咒蚀": 2,
+  "守护之印": 1,
+  "符咒·破": 2,
+  "心之弦": 1,
+  "神镜庇佑": 1,
+  "红枫": 2,
+  "落樱": 2,
+  "花纸盾": 1,
+  "斑": 1,
+  "草药": 1,
+  "月之祝福": 1,
+  "治疗提升": 1,
+  "霜冻": 2,
+  "挚友之怒": 0,
+  "季灵附加": 0,
+  "时之缝": 2,
+  "四季流转": 0,
+  "季灵": 0,
+  "死裁": 2,
+  "一线目": 0,
+  "护盾": 1,
+  "小煤球": 0,
+  "危": 2,
+  "影切计数器": 0,
+  "影切": 0,
+  "杀意": 1,
+  "百折": 1
+ },
+ "alias": {
+  "眩晕": "晕眩",
+  "沉睡": "睡眠",
+  "深度睡眠": "睡眠"
+ },
+ "rarity": {
+  "桃花妖": "SR",
+  "雪女": "SR",
+  "三尾狐": "R",
+  "座敷童子": "R",
+  "鲤鱼精": "R",
+  "九命猫": "R",
+  "狸猫": "R",
+  "河童": "R",
+  "鬼使白": "SR",
+  "鬼使黑": "SR",
+  "童男": "R",
+  "童女": "R",
+  "饿鬼": "R",
+  "孟婆": "SR",
+  "巫蛊师": "R",
+  "大天狗": "SSR",
+  "鸦天狗": "R",
+  "酒吞童子": "SSR",
+  "犬神": "SR",
+  "食发鬼": "R",
+  "武士之灵": "R",
+  "骨女": "SR",
+  "雨女": "R",
+  "跳跳弟弟": "R",
+  "跳跳妹妹": "R",
+  "兵俑": "R",
+  "丑时之女": "R",
+  "独眼小僧": "R",
+  "鬼女红叶": "SR",
+  "铁鼠": "R",
+  "跳跳哥哥": "SR",
+  "椒图": "R",
+  "管狐": "R",
+  "山兔": "R",
+  "萤草": "R",
+  "蝴蝶精": "R",
+  "傀儡师": "SR",
+  "山童": "R",
+  "首无": "R",
+  "海坊主": "SR",
+  "荒川之主": "SSR",
+  "觉": "R",
+  "青蛙瓷器": "R",
+  "判官": "SR",
+  "凤凰火": "SR",
+  "吸血姬": "SR",
+  "妖狐": "SR",
+  "阎魔": "SSR",
+  "妖琴师": "SR",
+  "食梦貘": "SR",
+  "两面佛": "SSR",
+  "小鹿男": "SSR",
+  "清姬": "SR",
+  "镰鼬": "SR",
+  "姑获鸟": "SR",
+  "二口女": "SR",
+  "白狼": "SR",
+  "茨木童子": "SSR",
+  "青行灯": "SSR",
+  "樱花妖": "SR",
+  "惠比寿": "SR",
+  "妖刀姬": "SSR",
+  "络新妇": "SR",
+  "般若": "SR",
+  "一目连": "SSR",
+  "青坊主": "SR",
+  "古笼火": "R",
+  "万年竹": "SR",
+  "夜叉": "SR",
+  "黑童子": "SR",
+  "白童子": "SR",
+  "花鸟卷": "SSR",
+  "辉夜姬": "SSR",
+  "烟烟罗": "SR",
+  "金鱼姬": "SR",
+  "荒": "SSR",
+  "鸩": "SR",
+  "以津真天": "SR",
+  "匣中少女": "SR",
+  "彼岸花": "SSR",
+  "兔丸": "R",
+  "小松丸": "SR",
+  "书翁": "SR",
+  "雪童子": "SSR",
+  "百目鬼": "SR",
+  "奴良陆生": "SSR",
+  "追月神": "SR",
+  "山风": "SSR",
+  "日和坊": "SR",
+  "薰": "SR",
+  "玉藻前": "SSR",
+  "数珠": "R",
+  "小袖之手": "R",
+  "弈": "SR",
+  "御馔津": "SSR",
+  "卖药郎": "SSR",
+  "虫师": "R",
+  "猫掌柜": "SR",
+  "鬼灯": "SSR",
+  "阿香": "SR",
+  "蜜桃&芥子": "R",
+  "面灵气": "SSR",
+  "鬼切": "SSR",
+  "犬夜叉": "SSR",
+  "杀生丸": "SSR",
+  "少羽大天狗": "SP",
+  "白藏主": "SSR",
+  "人面树": "SR",
+  "於菊虫": "SR",
+  "桔梗": "SSR",
+  "一反木绵": "SR",
+  "入殓师": "SR",
+  "炼狱茨木童子": "SP",
+  "天井下": "R",
+  "化鲸": "SR",
+  "八岐大蛇": "SSR",
+  "稻荷神御馔津": "SP",
+  "苍风一目连": "SP",
+  "赤影妖刀姬": "SP",
+  "海忍": "SR",
+  "不知火": "SSR",
+  "御怨般若": "SP",
+  "久次良": "SR",
+  "大岳丸": "SSR",
+  "骁浪荒川之主": "SP",
+  "蟹姬": "SR",
+  "朽木露琪亚": "SR",
+  "黑崎一护": "SSR",
+  "泷夜叉姬": "SSR",
+  "烬天玉藻前": "SP",
+  "纸舞": "SR",
+  "鬼王酒吞童子": "SP",
+  "星熊童子": "SR",
+  "天剑韧心鬼切": "SP",
+  "云外镜": "SSR",
+  "鬼童丸": "SSR",
+  "聆海金鱼姬": "SP",
+  "缘结神": "SSR",
+  "浮世青行灯": "SP",
+  "风狸": "SR",
+  "蝎女": "SR",
+  "铃鹿御前": "SSR",
+  "缚骨清姬": "SP",
+  "紧那罗": "SSR",
+  "待宵姑获鸟": "SP",
+  "麓铭大岳丸": "SP",
+  "千姬": "SSR",
+  "初翎山风": "SP",
+  "夜溟彼岸花": "SP",
+  "灶门炭治郎": "SSR",
+  "灶门祢豆子": "SSR",
+  "垢尝": "R",
+  "蝉冰雪女": "SP",
+  "帝释天": "SSR",
+  "阿修罗": "SSR",
+  "入内雀": "SR",
+  "空相面灵气": "SP",
+  "绘世花鸟卷": "SP",
+  "饴细工": "SR",
+  "食灵": "SSR",
+  "饭笥": "SSR",
+  "川猿": "SR",
+  "因幡辉夜姬": "SP",
+  "夜刀神": "SSR",
+  "影鳄": "R",
+  "铃彦姬": "SSR",
+  "梦寻山兔": "SP",
+  "迦楼罗": "SR",
+  "不见岳": "SSR",
+  "灵海蝶": "SR",
+  "神堕八岐大蛇": "SP",
+  "粉婆婆": "SR",
+  "大夜摩天阎魔": "SP",
+  "我妻善逸": "SSR",
+  "嘴平伊之助": "SSR",
+  "心狩鬼女红叶": "SP",
+  "须佐之男": "SSR",
+  "神启荒": "SP",
+  "寻香行": "SSR",
+  "季": "SSR",
+  "禅心云外镜": "SP",
+  "月读": "SSR",
+  "流光追月神": "SP",
+  "修罗鬼童丸": "SP",
+  "坂田银时": "SSR",
+  "天逆每": "SR",
+  "言灵": "SSR",
+  "神乐&定春": "SSR",
+  "孔雀明王": "SSR",
+  "寻森小鹿男": "SP",
+  "慧明灯": "SR",
+  "闻人翊悬": "SSR",
+  "纺愿缘结神": "SP",
+  "渺念萤草": "SP",
+  "天照": "SSR",
+  "伊邪那美": "SSR",
+  "盗人神": "SR",
+  "本真三尾狐": "SP",
+  "泷": "SSR",
+  "鲸汐千姬": "SP",
+  "初音未来": "SSR",
+  "镜音铃·连": "SSR",
+  "福悦座敷童子": "SP",
+  "晨晖惠比寿": "SP",
+  "申屠子夜": "SSR",
+  "龙吟铃鹿御前": "SP",
+  "猫川": "SSR",
+  "祸津神": "SSR",
+  "湍津姬": "SR",
+  "遥念烟烟罗": "SP",
+  "龙珏": "SSR",
+  "心友犬神": "SP",
+  "封阳君": "SSR",
+  "夏目&猫老师": "SSR",
+  "鬼金羊": "SSR",
+  "神酿星熊童子": "SP",
+  "瑶音紧那罗": "SP",
+  "晴思日和坊": "SP",
+  "歌留多": "SSR",
+  "巡音流歌": "SSR",
+  "卑弥呼": "SSR",
+  "时曜泷夜叉姬": "SP",
+  "荒骷髅": "SSR",
+  "云间不见岳": "SP",
+  "木之本樱": "SSR",
+  "李小狼": "SSR",
+  "妙主九命猫": "SP",
+  "雪御前": "SSR",
+  "平将门": "SSR",
+  "妖刀姬·绯夜猎刃": "UR",
+  "梦引蝴蝶精": "SP",
+  "梦山白藏主": "SP",
+  "神无月": "SSR",
+  "葛叶": "SSR",
+  "灼华桃花妖": "SP",
+  "蚀月吸血姬": "SP",
+  "市加美": "SSR",
+  "思金神": "SSR",
+  "天火命铃彦姬": "SP",
+  "毗沙门天": "SSR",
+  "不相狐禅": "SSR",
+  "洛天依": "SSR",
+  "言和": "SSR",
+  "百羽凤凰火": "SP",
+  "石长姬": "SSR",
+  "咲耶": "SSR",
+  "大天狗·高天铁羽": "UR",
+  "笼梦祸津神": "SP",
+  "刻世命": "SSR"
+ }
+}

@@ -1,22 +1,18 @@
-"""The two-sided HUD clock. Frame numbers always refer to the source recording."""
 from collections import Counter, defaultdict
 from math import dist
-
 import cv2 as cv
 import numpy as np
-
 from battle_hud import current_referee, turn_order
 from match_tracker import patch, signature
-
-
-# Colours of the team rim on a rail portrait, in the recording player's camp.
 RIM_SIDES = {"red": "enemy", "gold": "ally"}
+
 
 
 def rim_side(colour, palette=None):
     if colour in RIM_SIDES:
         return RIM_SIDES[colour]
     return (palette or {}).get(colour)
+
 
 
 def frame_colour(frame, x, y, radius):
@@ -41,6 +37,7 @@ def frame_colour(frame, x, y, radius):
     return a[2] if a[0] >= 4 and a[1] >= 1.35*b[1] else None
 
 
+
 def rim_consensus(frame,x,y,r):
     # Hough can find the outer UI ornament instead of the coloured inner rim.
     # A clipped portrait at the edge still has a visible left and top arc.
@@ -54,6 +51,7 @@ def rim_consensus(frame,x,y,r):
     votes.pop(None,None)
     best=votes.most_common(2)
     return best[0][0] if best and best[0][1]>=2 and (len(best)==1 or best[0][1]>best[1][1]) else None
+
 
 
 def rail_sample(frame, icons=None, roster=None, *, refine_rim=False):
@@ -103,6 +101,7 @@ def rail_sample(frame, icons=None, roster=None, *, refine_rim=False):
     if current:
         points.append(current)
     return current,points
+
 
 
 class RailClock:
@@ -220,6 +219,7 @@ class RailClock:
         return self.turns
 
 
+
 def dominant_rim(turn):
     votes = Counter(turn["colours"]).most_common(2)
     if not votes or votes[0][1] < 2 or (len(votes)>1 and votes[0][1] < 2*votes[1][1]):
@@ -227,122 +227,6 @@ def dominant_rim(turn):
     return votes[0][0]
 
 
+
 def side_of(turn, palette=None):
     return rim_side(dominant_rim(turn), palette)
-
-
-def pair_panels(turns, events, fps):
-    """Only an in-interval panel may corroborate a turn. Never bridge a cut."""
-    groups=defaultdict(list)
-    explicit={(t["match_id"],t["manual_frame"]):j for j,t in enumerate(turns) if t.get("manual_frame") is not None}
-    for i,event in enumerate(events):
-        release=round(event["time_s"]*fps)
-        key=(event["match"]["match_id"],release)
-        if key in explicit:
-            groups[explicit[key]].append(i)
-            continue
-        for j,t in enumerate(turns):
-            if t["match_id"]==event["match"]["match_id"] and t["start_frame"]<=release<t["end_frame"]:
-                groups[j].append(i)
-                break
-    return groups
-
-
-def reconcile_clock(turns, panels, fps, windows, hud=None):
-    """Reconnect a verified face through a cut. A measured manual input owns its ready frames."""
-    by_match=defaultdict(list)
-    for event in panels:
-        by_match[event["match"]["match_id"]].append(round(event["time_s"]*fps))
-    def same_portrait(a,b):
-        if a["match_id"]!=b["match_id"]:return False
-        if a.get("action_class") or b.get("action_class"):
-            return a.get("action_class")==b.get("action_class")
-        left=set(a["names"]); right=set(b["names"])
-        if left and right and left.isdisjoint(right):return False
-        ca=Counter(a["colours"]).most_common(1); cb=Counter(b["colours"]).most_common(1)
-        if ca and cb and ca[0][0]!=cb[0][0]:return False
-        va,vb=a.get("descriptor"),b.get("descriptor")
-        return bool(left & right or va is not None and vb is not None and float(np.dot(va,vb))>=.83)
-    from cast_lifecycle import manual_edges
-    observed=list(manual_edges(hud or [],fps))
-    edges=[n for n,_,_ in observed]
-    def in_window(a,b):
-        return any(lo<=a<=b<hi for lo,hi in windows)
-    merged=[]
-    for row in turns:
-        prev=merged[-1] if merged else None
-        same=prev and same_portrait(prev,row) and row.get("boundary")!="rail_advance"
-        if same and in_window(prev["start_frame"],row["start_frame"]):
-            left=prev["end_frame"];right=row["start_frame"]
-            # A second independently witnessed manual input across a rail blackout can indicate an extra turn.
-            times=edges if hud is not None else by_match[row["match_id"]]
-            two_edges=left<right and any(prev["start_frame"]<=f<left for f in times) and any(right<=f<row["end_frame"] for f in times)
-            gap=right-left
-            if not two_edges and (gap<=round(2.5*fps) or row.get("boundary")=="reacquired_same_face" and gap<=round(.85*fps)):
-                if gap>0:prev["unseen_intervals"].append([left,right])
-                prev["unseen_intervals"].extend(row["unseen_intervals"])
-                prev["end_frame"]=row["end_frame"]
-                prev["last_frame"]=row["last_frame"]
-                for field in ("names","colours"):prev[field]=Counter(prev[field])+Counter(row[field])
-                prev["reconnections"]=prev.get("reconnections",0)+1
-                continue
-        merged.append({**row,"unseen_intervals":list(row["unseen_intervals"])})
-    # Positive panel cues can survive a completely obscured rail. Reserve a
-    # disjoint interval for each verified click instead of double-counting it.
-    manual=[]
-    used_holders=set()
-    def preference(event):
-        f=round(event["time_s"]*fps)
-        return (not any(abs(n-f)<=.52*fps for n in edges),f)
-    for e in sorted(panels,key=preference):
-        d=e.get("decision_evidence",{})
-        closure=d.get("panel_closure") or {}
-        support=closure.get("verification") or d.get("button_geometry")
-        if not support:continue
-        mid=e["match"]["match_id"]
-        f=round(e["time_s"]*fps)
-        interval=next(((lo,hi) for lo,hi in windows if lo<=f<hi),None)
-        if not interval:continue
-        lo,hi=interval
-        times=(closure.get("row_evidence") or {}).get("open_evidence_s") or []
-        start=max(lo,min([f-round(.30*fps)]+[round(t*fps) for t in times if 0<e["time_s"]-t<=1]))
-        edge=min((n for n in edges if abs(f-n)<=.52*fps),key=lambda n:abs(f-n),default=f)
-        own=next((r for r in merged if r["match_id"]==mid and r["start_frame"]<=edge<r["end_frame"]),None)
-        if own is None:own=next((r for r in merged if r["match_id"]==mid and r["start_frame"]<=f<r["end_frame"]),None)
-        if own and (own.get("action_class")=="duel_referee" or id(own) in used_holders):continue
-        stop=min(hi,f+round(2.5*fps)+1)
-        # A new stable holder ends the response window. A portrait transition
-        # during the last few ready frames is superseded by the observed panel.
-        next_holder=next((r["start_frame"] for r in merged if r["match_id"]==mid and r["start_frame"]>f),None)
-        if next_holder is not None:stop=min(stop,next_holder)
-        row=dict(own) if own else {"match_id":mid,"names":{},"colours":{},"unseen_intervals":[]}
-        if own:
-            used_holders.add(id(own))
-            start=min(own["start_frame"],max(lo,edge))
-            stop=min(hi,max(own["end_frame"],edge+1))
-        start=max(start,max((r["end_frame"] for r in merged if r.get("action_class")=="duel_referee"
-                             and r["match_id"]==mid and r["end_frame"]<=f),default=lo))
-        row.update(start_frame=start,end_frame=stop,manual_frame=f,boundary="verified_manual_panel",
-                   rail_boundary=(own or {}).get("boundary"),source="manual_panel_and_rail" if own else "manual_panel",
-                   unseen_intervals=[gap for gap in row["unseen_intervals"] if gap[1]>start and gap[0]<stop])
-        manual.append(row)
-    manual.sort(key=lambda r:r["manual_frame"])
-    for prev,nxt in zip(manual,manual[1:]):
-        if prev["match_id"]==nxt["match_id"] and prev["end_frame"]>nxt["start_frame"]:
-            cut=max(prev["manual_frame"]+1,nxt["start_frame"])
-            prev["end_frame"]=nxt["start_frame"]=cut
-    result=list(manual)
-    for row in merged:
-        pieces=[(row["start_frame"],row["end_frame"])]
-        for m in manual:
-            if m["match_id"]!=row["match_id"]:continue
-            kept=[]
-            for a,b in pieces:
-                if b<=m["start_frame"] or m["end_frame"]<=a:kept.append((a,b))
-                else:
-                    if a<m["start_frame"]:kept.append((a,m["start_frame"]))
-                    if m["end_frame"]<b:kept.append((m["end_frame"],b))
-            pieces=kept
-        minimum=1 if row.get("action_class")=="duel_referee" else max(2,round(.4*fps))
-        result.extend({**row,"start_frame":a,"end_frame":b} for a,b in pieces if b-a>=minimum)
-    return sorted(result,key=lambda t:(t["start_frame"],t["end_frame"]))

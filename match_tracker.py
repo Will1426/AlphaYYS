@@ -1,29 +1,17 @@
-"""Causal match-local roster, unit seats and player-turn identity at 852 x 480."""
 from collections import Counter, defaultdict, deque
-from contextlib import closing
 from itertools import permutations
 from math import dist
-from pathlib import Path
-import sqlite3
-
 import cv2 as cv
 import numpy as np
-
 from battle_hud import turn_order
 from catalog import DEFAULT_DB
 from seat_registration import ArenaRegistration, CameraLandmarks
 from arena_seats import near_view, fit_formation, projection, track_bands
-from replay_vision import cjk
-
 SIDES = ("ally", "enemy")
 DRAFT_SIDE = {"left": "ally", "right": "enemy"}
 DRAFT_ZONE = {"left": (161, 90, 349, 318), "right": (502, 90, 696, 318)}
 PORTRAIT_MASK = np.sum((np.indices((16, 16)) - 7.5) ** 2, axis=0) <= 45
 SIFT = cv.SIFT_create(nfeatures=180, contrastThreshold=.024)
-# Published arena floor layout, 2022-08-09, illustration 2.
-# https://k.sina.cn/article_1649185463_624c92b7020012ka9.html
-# Ordinals refer to confirmed reveals. Seat indices are in the team's OWN
-# near-camera coordinate system; projection() handles both camera directions.
 PICK_SEAT = {1:2, 2:3, 3:5, 4:1, 5:6}
 FLOOR_PICK = {seat:pick for pick,seat in PICK_SEAT.items()}
 DRAFT_LAYOUT_SOURCE = "confirmed_draft_round_floor_layout"
@@ -33,33 +21,11 @@ LOCAL_IDENTITY_SOURCES = {
 }
 
 
-def read_draft_choice(rec,crops,known):
-    """Resolve multi-crop OCR against unit names. A single fuzzy read cannot name a pick."""
-    if not crops:
-        return None
-    exact,partial=defaultdict(list),defaultdict(list)
-    catalog={cjk(n):n for n in known}
-    for raw,score in rec(crops):
-        word=cjk(raw)
-        if word in catalog and score>=.86:
-            exact[catalog[word]].append(float(score))
-        elif len(word)>=4 and score>=.73:
-            plausible=[n for key,n in catalog.items() if len(key)==len(word)
-                       and sum(a!=b for a,b in zip(word,key))==1]
-            if len(plausible)==1:
-                partial[plausible[0]].append(float(score))
-    votes=exact or {k:v for k,v in partial.items() if len(v)>=2 and max(v)>=.86}
-    ranked=sorted(votes,key=lambda n:(len(votes[n]),len(n),max(votes[n])),reverse=True)
-    if not ranked or (not exact and len(ranked)>1):
-        return None
-    name=ranked[0]
-    return {"name":name,"score":round(max(votes[name]),3),"reads":len(votes[name]),
-            "method":"draft_catalog_exact" if exact else "draft_catalog_consensus"}
-
 
 def patch(frame, xy, radius):
     x, y = map(int, xy)
     return frame[max(0, y-radius):y+radius, max(0, x-radius):x+radius]
+
 
 
 def signature(image):
@@ -74,33 +40,13 @@ def signature(image):
     return pixels / max(float(np.linalg.norm(pixels)), 1e-6)
 
 
+
 class IconIndex:
     """The catalog stores 16x16 RGB portraits, including skin variants."""
     def __init__(self, db, exclude_video=None):
-        vectors, names = [], []
-        with closing(sqlite3.connect(Path(db).resolve().as_uri()+"?mode=ro", uri=True)) as cx:
-            for name, blob in cx.execute("select owner,rgb16 from icon where kind='char'"):
-                image = np.frombuffer(blob, np.uint8).reshape(16, 16, 3)[:, :, ::-1]
-                vector = signature(image)
-                if vector is not None:
-                    vectors.append(vector)
-                    names.append(name)
-        if exclude_video:
-            from equipment_icons import development_crops
-            for name,im in development_crops("portrait",exclude_video):
-                h,w=im.shape[:2]
-                vector=signature(im[round(.125*h):round(.875*h),round(.125*w):round(.875*w)])
-                if vector is not None:
-                    vectors.append(vector)
-                    names.append(name)
-        if not vectors and not exclude_video:
-            from vision_reference import bank, vectors as signatures
-            if bank():
-                self.names = bank()["people"]
-                self.vectors = signatures("card")
-                return
-        self.vectors = np.array(vectors, dtype=np.float32)
-        self.names = np.array(names)
+        from vision_reference import bank, vectors as signatures
+        self.names = bank()["people"]
+        self.vectors = signatures("card")
 
     def read(self, image, allowed=()):
         vector = signature(image)
@@ -122,6 +68,7 @@ class IconIndex:
         return {"unit": str(name), "score": round(score, 3)}
 
 
+
 def keypoints(image):
     if min(image.shape[:2]) < 16:
         return None
@@ -129,6 +76,7 @@ def keypoints(image):
     if desc is None or len(pts) < 8:
         return None
     return np.float32([p.pt for p in pts]), desc
+
 
 
 def geometric_agreement(reference, query):
@@ -153,6 +101,7 @@ def geometric_agreement(reference, query):
     return len(valid)
 
 
+
 def rail_face(frame):
     gray = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
     crop = gray[208:418, 790:852]
@@ -167,6 +116,7 @@ def rail_face(frame):
     if len(rail) >= 2 and rail[-1][1] >= 275:
         return patch(frame, rail[-1], 11), "bottom"
     return None, None
+
 
 
 def ring_side(frame, xy):
@@ -185,6 +135,7 @@ def ring_side(frame, xy):
     if blue>24 and blue>3*red:
         return "ally"
     return None
+
 
 
 class MatchTracker:

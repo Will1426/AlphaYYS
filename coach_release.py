@@ -1,16 +1,10 @@
-"""Correlate a player's last visible choice with an observed manual release.
-
-All coordinates are normalized viewport pixels. No input hooks or suggested
-actions. A command target and the recipients of its effects are separate facts.
-"""
 from collections import deque
 from math import dist
-
 import cv2 as cv
 import numpy as np
-
 from decision_preclick_panel import _flare, _flank_light
 from panel_profile import BUTTON_X, BUTTON_Y
+
 
 
 def pointer(frame):
@@ -43,6 +37,7 @@ def pointer(frame):
     return tip
 
 
+
 def landing(samples, closed):
     """Require two consecutive hits. The pointer may depart during the last video frame."""
     for a, b in zip(samples[-2::-1], samples[::-1]):
@@ -53,8 +48,10 @@ def landing(samples, closed):
             return b
 
 
+
 def button_centres(count):
     return BUTTON_X if count == 4 else BUTTON_X[1:count+1]
+
 
 
 def choice(samples, last):
@@ -84,6 +81,7 @@ def choice(samples, last):
     slot = chosen or on_button
     if slot and slot not in blocked:
         return slot, bool(chosen), bool(on_button)
+
 
 
 def selected_skill(row, slot, catalog, events, release):
@@ -121,8 +119,10 @@ def selected_skill(row, slot, catalog, events, release):
         return pool[0]
 
 
+
 def tone(area):
     return area[:,:,0].astype(np.float32)-area[:,:,2]
+
 
 
 def ring_fade(frame, after, point, side):
@@ -142,6 +142,7 @@ def ring_fade(frame, after, point, side):
     _, strength, _, (u,v) = cv.minMaxLoc(score[10:-10,12:-12])
     if strength >= 17:
         return (x-24+u, y-33+v)
+
 
 
 def point_target(row, side, tip, ring, faces):
@@ -173,6 +174,7 @@ def point_target(row, side, tip, ring, faces):
     return target
 
 
+
 def _accepted(row, side, key, faces, name=None):
     """A command records what was selected, never overrides a KO or a conflicting ID."""
     seat = next((s for s in row["slots"] if s["slot"] == key), None)
@@ -186,6 +188,7 @@ def _accepted(row, side, key, faces, name=None):
     if known or name:
         result["unit"] = known or name
     return result
+
 
 
 def blink_target(sample, side, ring, faces):
@@ -213,6 +216,7 @@ def blink_target(sample, side, ring, faces):
     return _accepted(row, side, key, faces, hint.get("unit"))
 
 
+
 def _large_faces(frame):
     # The picker is independent of the waiting rail and the ground HP bars.
     gray = cv.cvtColor(frame[:151,310:560], cv.COLOR_BGR2GRAY)
@@ -223,6 +227,7 @@ def _large_faces(frame):
     return [(310+int(round(x)),int(round(y))) for x,y,r in found[0] if y>=30]
 
 
+
 def _large_id(frame, centre, side, faces, row, corroborate=None):
     from coach_blink import identify
     from coach_queue import disk
@@ -230,6 +235,7 @@ def _large_id(frame, centre, side, faces, row, corroborate=None):
     views = np.stack([disk(frame,x+dx,y+dy,r) for dx in (-4,-2,0,2,4)
                       for dy in (-4,-2,0,2,4) for r in (20,24,28,32,35) if y+dy>=r])
     return identify(views,faces,side,row,large=True,corroborate=corroborate)
+
 
 
 def central_target(samples, last, post, side, ring, picker, faces):
@@ -294,6 +300,7 @@ def central_target(samples, last, post, side, ring, picker, faces):
         return _accepted(row,side,key,faces,name)
 
 
+
 def beam(frame, side):
     """A tall, parallel-sided selection beam projected from the top of the court."""
     def edges(im):
@@ -332,6 +339,7 @@ def beam(frame, side):
     return float(x),float(m)
 
 
+
 def paired_flare(samples):
     """Two adjacent, individually dominant marks during the last selection pulse."""
     votes = []
@@ -348,6 +356,7 @@ def paired_flare(samples):
     if (slot not in samples[-1]["row"].get("disabled_buttons",())
             and any(a==b==slot for a,b in zip(votes,votes[1:]))):
         return slot,True,False
+
 
 
 def pulse_landing(samples, last, side, ring, closing, faces):
@@ -384,6 +393,7 @@ def pulse_landing(samples, last, side, ring, closing, faces):
     return _accepted(samples[-1]["row"],side,key,faces,h["unit"])
 
 
+
 def staggered_flare(samples, last):
     """At 4 Hz the two chevrons often alternate with blank frames."""
     if not last or not (80<=last["tip"][0]<=760 and 30<=last["tip"][1]<=450):
@@ -399,6 +409,7 @@ def staggered_flare(samples, last):
     if (len(peaks)>=2 and len({n for n,_ in peaks})==1 and samples[-1]["t"]-peaks[-1][1]<=.52
             and peaks[-1][0] not in samples[-1]["row"].get("disabled_buttons",())):
         return peaks[-1][0], True, False
+
 
 
 def target_disc(frame, tip, side):
@@ -428,6 +439,7 @@ def target_disc(frame, tip, side):
         if np.mean((hue & (s>40) & (v>118))[annulus])>=(.26 if side=="ally" else .54):
             pts.append(pos)
     return pts[0] if len(pts)==1 else None
+
 
 
 def repeated_disc(last, prior, after, side, faces):
@@ -462,6 +474,7 @@ def repeated_disc(last, prior, after, side, faces):
                0<=a[1]-z["position"][1]<=86 for z in row["slots"]):
             return None
         return _accepted(row,side,key,faces)
+
 
 
 def without_pointer(samples, post, side, closing, faces):
@@ -528,6 +541,7 @@ def without_pointer(samples, post, side, closing, faces):
         return options[0]
 
 
+
 def expanded_picker(before, after, tip):
     """A tap above overlapping units opens large portrait disks. Do not guess the recipient."""
     x, y = tip
@@ -548,6 +562,7 @@ def expanded_picker(before, after, tip):
         return (sum(dist(c,tip)<23 for c in _large_faces(before))==1
                 and not any(dist(c,tip)<29 for c in _large_faces(after)))
     return False
+
 
 
 def flank_target(sample, prior, ring, faces):
@@ -589,6 +604,7 @@ def flank_target(sample, prior, ring, faces):
     return target
 
 
+
 def stable_changes(previous, current):
     result = {}
     for key, changes in current.items():
@@ -602,6 +618,7 @@ def stable_changes(previous, current):
                 continue
             result.setdefault(key, {})[attr] = value
     return result
+
 
 
 def impact(before, after):
@@ -629,6 +646,7 @@ def impact(before, after):
         if delta:
             changes[key] = delta
     return changes
+
 
 
 class ManualRelease:

@@ -1,67 +1,9 @@
-"""Find the outlined white emulator pointer with a small blue badge at its base."""
 from math import dist
-
 import cv2 as cv
 import numpy as np
 
 
-def pointer_candidates(frame):
-    # Search for the coloured badge first. The white triangular tip and dark
-    # stroke immediately above it distinguish the cursor from a combat icon.
-    ox,oy=66,49
-    roi=frame[oy:443,ox:764]
-    hsv=cv.cvtColor(roi,cv.COLOR_BGR2HSV)
-    h,s,v=cv.split(hsv)
-    blue=((h>=79)&(h<=116)&(s>89)&(v>86)).astype(np.uint8)
-    _,_,stats,centres=cv.connectedComponentsWithStats(blue)
-    gray=cv.cvtColor(roi,cv.COLOR_BGR2GRAY)
-    found=[]
-    for (left,top,w,d,n),(cx,cy) in zip(stats[1:],centres[1:]):
-        if not (2<=w<=14 and 2<=d<=10 and 3<=n<=71 and .32<d/w<2.5 and int(cx)>20 and int(cy)>22):
-            continue
-        fits=[]
-        for size in (9,11,13,15,17,19):
-            x=round(cx-size*.43); y=round(cy-size*.82)
-            if x<2 or y<2 or x+size+2>=roi.shape[1] or y+size+2>=roi.shape[0]:
-                continue
-            for dx,dy in ((0,0),(0,1),(1,0),(-1,0),(0,-1)):
-                tx,ty=x+dx,y+dy
-                # An arrow has a vertical left edge and a descending 45° diagonal.
-                interior=[(.16,.38),(.19,.52),(.23,.63),(.28,.54),(.36,.59),(.47,.62)]
-                outline=[(-.055,.32),(-.055,.55),(-.055,.72),(.25,.21),(.44,.39),(.54,.49)]
-                inner=np.array([gray[ty+round(b*size),tx+round(a*size)] for a,b in interior],float)
-                rim=np.array([gray[ty+round(b*size),tx+round(a*size)] for a,b in outline],float)
-                if inner.mean()<194 or (inner>174).sum()<5 or np.quantile(rim,.35)>104:
-                    continue
-                contrast=(inner.mean()-np.mean(np.sort(rim)[:4]))/255.
-                score=contrast + .08*(np.mean(inner>205))-.06*abs(w/size-.32)
-                if score>=.595:fits.append((score,tx+ox,ty+oy))
-        if fits:
-            found.append(max(fits))
-    return sorted(found,reverse=True)[:12]
 
-
-def stable_pointer(frames):
-    sets=[pointer_candidates(f) for f in frames]
-    groups=[]
-    for i,rows in enumerate(sets):
-        for score,x,y in rows:
-            hits=[(score,x,y)]
-            for j in range(len(sets)):
-                if j!=i:
-                    match=next((p for p in sets[j] if dist((x,y),p[1:])<8),None)
-                    if match:hits.append(match)
-            if len(hits)<max(2,(len(sets)+1)//2):
-                continue
-            rank=np.mean([p[0] for p in hits])+.075*len(hits)
-            pos=np.median([p[1:] for p in hits],axis=0).round().astype(int).tolist()
-            if not any(dist(pos,q[1])<8 for q in groups):groups.append((float(rank),pos))
-    groups.sort(reverse=True)
-    return groups[:4]
-
-
-# The graphic is drawn from the geometry of an ordinary NW-pointing cursor.
-# None of the masks contain samples from a recording.
 def _arrow_masks():
     masks = []
     for height in (10, 13, 16, 19, 23, 28):
@@ -80,9 +22,8 @@ def _arrow_masks():
         kernel=inside.astype(np.float32)/inside.sum()-.5*(left/left.sum()+diagonal/diagonal.sum())
         masks.append((height,np.asarray(kernel,np.float32),inside,left,diagonal))
     return masks
-
-
 _ARROW_MASKS=_arrow_masks()
+
 
 
 def outline_candidates(frame):
@@ -108,17 +49,17 @@ def outline_candidates(frame):
         if all(dist(entry[1],p[1])>7 for p in kept): kept.append(entry)
         if len(kept)>=22:break
     return kept
-
-
 Y, X = np.mgrid[-12:13, -12:13]
 RING = ((X*X+Y*Y < 120) & (X*X+Y*Y > 4)).astype(np.float32)
 RING /= RING.sum()
+
 
 
 def tint(frame):
     b,g,r = cv.split(frame.astype(np.float32))
     return (.78*np.minimum(b-r,g-.89*r)+.22*(b-r),
             .82*np.minimum(r-b,(r+g)*.5-b)+.18*(g-b))
+
 
 
 def disappearing_rings(before, after):

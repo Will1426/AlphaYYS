@@ -1,16 +1,13 @@
-"""Resolve a pick only when the opponent's confirmed-card row advances."""
 from collections import defaultdict
-
 import cv2 as cv
 import numpy as np
-
 from replay_vision import cjk
 from draft_nameplates import Nameplates
 from draft_species import draft_names
 from draft_card_rows import card_row, retained_count
 from live_match_state import DraftRollback
-
 _UNREAD = object()
+
 
 
 def confirmed_cards(frame):
@@ -46,6 +43,7 @@ def confirmed_cards(frame):
     red=[strip(w-left-j*pitch)>mark for j in range(4,-1,-1)]
     count=sum(red)
     return int(count) if all(red[:count]) else None
+
 
 
 class DraftRounds:
@@ -137,7 +135,9 @@ class DraftRounds:
                     continue
                 name=recent[-1]
                 if recent.count(name)<2:
-                    continue
+                    corroborate=getattr(self.names, "confirmed_face", None)
+                    if not corroborate or scene!="draft" or not corroborate(tracker,frame,side,count,name):
+                        continue
                 if tracker.lock_pick(side,count,name):
                     self.confirmed[key]=name
         if count>=5 or scene not in ("draft","other"):

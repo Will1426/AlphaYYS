@@ -1,16 +1,14 @@
-"""Resolve expanded button paths from the measured main row and its actual submenu portraits."""
 from collections import deque
 import base64
 from functools import lru_cache
-
 import cv2 as cv
 import numpy as np
-
 from decision_preclick_panel import _flank_light, _flare, _STRONG_FLANK
 from decision_panel_fit import measure, normalize_buttons
 from decision_evidence import BUTTON_X
-from decision_public_icons import DEFAULT_PATH, OFFICIAL_PATH, PublicSkillIcons, _vector
+from decision_public_icons import PublicSkillIcons, _vector
 from coach_command_menu import button_patches, command_menu, same_buttons
+
 
 
 def unavailable_buttons(frame, count=3):
@@ -29,6 +27,7 @@ def unavailable_buttons(frame, count=3):
     return tuple(locked)
 
 
+
 def submenu_paths(parent, readings):
     """Number the full visible row by x. An unreadable sibling makes the whole row ambiguous."""
     if parent not in range(1,5) or not 2<=len(readings)<=5:
@@ -39,34 +38,13 @@ def submenu_paths(parent, readings):
     return {n:f"{parent}-{i}" for i,(_,n) in enumerate(ordered,1)}
 
 
+
 @lru_cache(maxsize=256)
 def menu_reference(owner):
     """Use declared effects to check short functional labels when the portrait is unreadable."""
-    from shikigami_registry import registry
-    if owner not in registry.names:
-        return {}
-    result = {}
-    for row in registry.skills_of(owner):
-        tags = set()
-        effects = list(row["effects"])
-        for hook in row["triggers"]:
-            effects.extend(hook["effects"])
-        for effect in effects:
-            kind = effect["type"]
-            if kind in ("basic","damage"):
-                tags.add("伤害")
-            if kind=="aura" and effect.get("stat")=="taken" and effect["value"]<1:
-                tags.add("减伤")
-            if kind=="orbs" or effect.get("status",{}).get("orb_discount"):
-                tags.add("鬼火")
-            if kind=="heal":
-                tags.add("治疗")
-            if kind=="shield":
-                tags.add("护盾")
-            if kind=="status" and effect.get("status",{}).get("kind")=="control":
-                tags.add("控制")
-        result[row["name"]] = dict(name=row["name"],slot=row["slot"],kind=row["kind"],tags=tags)
-    return result
+    from duel_book import by_title, tags
+    return {name: dict(row, tags=tags(row)) for name, row in by_title(owner).items()}
+
 
 
 def icon_levels(ref):
@@ -74,6 +52,7 @@ def icon_levels(ref):
         return ref["mean_level"], ref["bright_level"]
     patch = np.frombuffer(base64.b64decode(ref["luma_grid_b64"]), np.uint8).reshape(32,32)[7:25,7:25]
     return patch.mean(), np.percentile(patch, 90)
+
 
 
 class SkillMenu:
@@ -141,6 +120,17 @@ class SkillMenu:
                         and np.percentile(crop,90)>=.70*bright):
                     return True
         return False
+
+    def confirmed_active(self,frame,owner,shaded):
+        """Current artwork for a unique active slot can supersede a cached dim frame."""
+        known=menu_reference(owner)
+        for i in (2,3):
+            if i in shaded:
+                continue
+            choices=[s for s in known.values() if s["slot"]==i]
+            if (len(choices)==1 and choices[0]["kind"]=="active"
+                    and self.lit_button(frame,owner,choices[0]["name"],i)):
+                yield i
 
     def _portrait_agrees(self, frame, owner):
         # The large holder at the foot of the rail is also present on tinted
@@ -235,9 +225,7 @@ class SkillMenu:
     def prepare(self,catalog):
         if not self.tried:
             self.tried=True
-            if catalog and DEFAULT_PATH.is_file() and OFFICIAL_PATH.is_file():
-                self.art=PublicSkillIcons(catalog)
-            elif catalog:
+            if catalog:
                 self.art = PublicSkillIcons.bundled(catalog)
 
     def identify(self, vision, frame, seats, badge=None, loadouts=None):

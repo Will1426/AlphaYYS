@@ -1,11 +1,11 @@
-"""Evidence from the player's open menu in the normalized battle viewport."""
 import cv2 as cv
-import numpy as np
+
 
 
 def player_menu(hud):
     return (hud.get("panel") is True and hud.get("toggle") not in ("自动", "auto")
             and not any(hud.get(k) for k in ("auto_cards", "exit_dialog", "controlled_enemy")))
+
 
 
 def themed_countdown(frame, recognize):

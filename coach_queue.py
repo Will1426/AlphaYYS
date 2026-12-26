@@ -1,18 +1,14 @@
-"""Read the nearest waiting portrait independently of floor-seat registration."""
 from functools import lru_cache
-import json
 from pathlib import Path
-
 import cv2 as cv
 import numpy as np
-
 from draft_card_rows import card_row
 from match_tracker import PICK_SEAT
-
 _Y, _X = np.ogrid[-10.5:11, -10.5:11]
 _MASK = (_X*_X + _Y*_Y < 105) & (_Y < 8)
 _Y, _X = np.ogrid[-14.5:15, -14.5:15]
 _RIM = (np.hypot(_X, _Y) >= 12) & (np.hypot(_X, _Y) < 14)
+
 
 
 def disk(frame, x, y, radius):
@@ -23,6 +19,7 @@ def disk(frame, x, y, radius):
     v = pixels.ravel()
     norm = float(np.linalg.norm(v))
     return v/norm if norm > 200 else np.zeros_like(v)
+
 
 
 @lru_cache(maxsize=1)
@@ -38,6 +35,7 @@ def local_faces():
     return dict(zip(bank()["local_labels"].tolist(), bank()["local_refs"].astype(np.float32) / 512))
 
 
+
 @lru_cache(maxsize=1)
 def client_faces():
     from vision_reference import bank, vectors
@@ -45,6 +43,7 @@ def client_faces():
         return None
     # Anonymous portraits remain competitors, never positive identifications.
     return bank()["rims"], vectors("rail")
+
 
 
 def client_name(frame, views):
@@ -63,8 +62,10 @@ def client_name(frame, views):
         return name
 
 
+
 def neighbours(frame):
     return np.stack([frame[y-8:y+8, 812:828] for y in (99,126,154,181,209,236,264)])
+
 
 
 def isolated_flash(frame, stable):
@@ -88,11 +89,13 @@ def isolated_flash(frame, stable):
                for r in (14,13,15) for y in (291,290,292))
 
 
+
 def unique(scores, floor, margin):
     ordered = sorted(scores.items(), key=lambda pair: -pair[1])
     if ordered and ordered[0][1] >= floor and (
             len(ordered) < 2 or ordered[0][1]-ordered[1][1] >= margin):
         return ordered[0][0]
+
 
 
 def mirror_rim(frame, camp):
@@ -111,6 +114,7 @@ def mirror_rim(frame, camp):
     return camp
 
 
+
 def rim_camp(frame, *, mirror=False):
     # The entire HUD can be tinted blue. The inner red rim has substantially
     # less green than a friendly gold rim, even under that colour transform.
@@ -123,6 +127,7 @@ def rim_camp(frame, *, mirror=False):
     if fraction < .32:
         return mirror_rim(frame,"enemy") if mirror else "enemy"
     return None
+
 
 
 class QueueFaces:

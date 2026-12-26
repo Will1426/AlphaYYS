@@ -1,13 +1,10 @@
-"""Isolate training labels from candidate diagnostics; never read references or retrospectively named seats."""
 from collections import Counter, defaultdict
 import hashlib
-
 import cv2 as cv
 import numpy as np
 import re
-
 from replay_vision import cjk
-from action_semantics import apply_effect_scope, basic_button_path, selects_self, self_targets, skill_row, SCOPED
+
 
 
 def _dimmed_shots(frames):
@@ -28,6 +25,7 @@ def _dimmed_shots(frames):
         previous = small
     if group:
         yield group
+
 
 
 def _star_settlement(frame, ocr):
@@ -88,7 +86,7 @@ def _star_settlement(frame, ocr):
             "native_settlement_proof":"native_title_and_report" if titles else "rank_badge_star_loss_and_report"}
 
 
-"""Supplemental settlement evidence anchored to complete-frame OCR boxes."""
+
 def _anchored_settlement(frame, ocr):
     height,width = frame.shape[:2]
 
@@ -197,6 +195,7 @@ def _anchored_settlement(frame, ocr):
                         return evidence(definitions[cjk(title["text"])],"native_title_score_and_continue",prompt,
                                         [prompt,title,values[0],reward,markers[0]])
     return None
+
 
 
 class MatchResults:
@@ -410,328 +409,3 @@ class MatchResults:
         # A cache sample and its decoded original are not two source observations.
         repeated = len(classic)>=2 or len(native)>=2
         return (values.pop() if len(values)==1 and repeated else None), reads
-
-
-def confirmed_subjects(snapshot):
-    sides = snapshot.get("roster_evidence") or {}
-    subjects = {name for side in sides.values() for name, method in side.items() if method != "draft_preview"}
-    for picks in (snapshot.get("locked_picks") or {}).values():
-        subjects.update(picks.values())
-    return subjects
-
-
-def scoped_version(version, *, subjects, masters, actor=None, target=None, skill=None, souls=(), scope, complete):
-    from replay_scope import admission
-    subjects = set(subjects) | set(version.get("source_review",{}).get("confirmed_appearing_units",()))
-    reason = admission(version)
-    if reason != "modern" or version.get("dataset_scope") == "compatibility_only":
-        balance = {"eligible": False, "reason": reason if reason != "modern" else "compatibility_only",
-                   "status": "outside_training_period", "patch_id": None, "patch_transition": None}
-    else:
-        from replay_balance import assess_balance
-        balance = assess_balance(version, actors=[actor] if actor else (), targets=[target] if target else (),
-                                 roster=sorted(set(subjects) | set(masters.values())), souls=sorted(set(souls)),
-                                 skill=skill, scope=scope, roster_complete=complete)
-    bound = {**version, "balance": balance, "patch_id": balance.get("patch_id"),
-             "patch_transition": balance.get("patch_transition")}
-    if balance["eligible"]:
-        baseline = version.get("visual_catalog_sha") or version.get("catalog_sha")
-        bound["training_catalog_sha"] = baseline
-        bound["training_catalog_basis"] = ("dated_snapshot_with_subject_checks" if version.get("catalog_sha")
-                                            else "reference_snapshot_with_historical_diffs")
-    historical = balance.get("historical_override") or {}
-    if actor and skill and historical.get("actor")==actor and historical.get("skill")==skill:
-        bound["historical_scope_verified"] = historical.get("scope")
-    return bound
-
-
-def candidate_action(e, catalog, version):
-    clock=(e.get("attention_proof") or {}).get("clock",{})
-    if clock.get("action_class") in {"time_rift","guardian","summon","duel_referee"} or clock.get("control_mode") in {"auto","enemy"}:
-        return None,["non_manual_execution"]
-    if "attention_proof" in e:
-        return attention_action(e,catalog,version)
-    d = e["decision_evidence"]
-    actor, name, target = e.get("actor"),e.get("skill"),e.get("target") or {}
-    failures = []
-    row = next((s for s in catalog.skills.get(actor, ()) if s["name"]==name), {})
-    before = e["actor_before"]
-    title = d.get("matched_title") or {}
-    slot = d.get("selected_slot")
-    buttons = [b for b in e["buttons"] if slot and b.get("slot")==slot and b.get("appearance")=="visible"]
-    art = (d.get("public_skill_art") or {}).get("skills", ())
-    agreement = any(b.get("name")==name for b in buttons) or bool(buttons and any(
-        b.get("slot")==slot and b.get("name")==name for b in art))
-    controls = d.get("preclick_controls") or {}
-    proof = controls.get("selected_skill") or {}
-    corroborated = bool(actor and before.get("unit")==actor and proof.get("unit")==actor
-                        and proof.get("skill")==name and slot and proof.get("slot")==slot
-                        and not controls.get("conflicting_actor_sources") and not controls.get("conflicting_selection"))
-    closure = d.get("panel_closure") or {}
-    fit = (closure.get("row_evidence") or {}).get("source")
-    if fit == "two_local_preclick_fits" and not closure.get("verification"):
-        # Short-lived circles can belong to an animation. Here no verified HUD
-        # transition confirmed a manual panel, so require independent input.
-        click = target or d.get("activation_click") or {}
-        pointer_input = (click.get("method") == "moving_pointer_and_target" and
-                         click.get("input_support") in {"coincident_ring_changes","pointer_and_disappearing_ring"})
-        flare = controls.get("paired_selected_flares") or {}
-        selected_input = bool(slot and flare.get("slot")==slot and flare.get("support_frames",0)>=2)
-        if not (pointer_input or selected_input):
-            failures.append("local_panel_fit_without_independent_manual_input")
-    source = proof.get("source")
-    if source == "prior_selected_slot_and_repeated_native_title":
-        prior_s, available_s = proof.get("source_time_s"),proof.get("available_s")
-        corroborated = (corroborated and isinstance(prior_s,(int,float)) and isinstance(available_s,(int,float))
-                        and prior_s < available_s < e["time_s"]-.25)
-    elif source == "public_skill_art":
-        corroborated = corroborated and any(b.get("slot")==slot and b.get("owner")==actor and b.get("name")==name
-                                               and b.get("support_frames",0)>=2 for b in art)
-    elif source == "unique_catalog_display_slot":
-        corroborated = corroborated and row.get("availability") not in {None,"loadout"}
-    else:
-        corroborated = False
-    # Icon identity proves what is installed. A passive cast can show the same
-    # title after a different input. Require the independent selected-state cue.
-    manual_rule = d.get("manual_target_rule") or {}
-    if manual_rule.get("same_title_can_trigger_automatically"):
-        flare = controls.get("paired_selected_flares") or {}
-        if not slot or flare.get("slot") != slot or flare.get("support_frames",0)<2:
-            failures.append("automatic_followup_lacks_independent_selection_cue")
-    agreement = agreement and corroborated
-    owner_confirmed = bool(actor and before.get("unit")==actor and cjk(name or "")==title.get("text"))
-    basic = basic_button_path(e,row,catalog)
-    if not (owner_confirmed or basic):
-        failures.append("actor_or_exact_native_title_uncorroborated")
-    if not (row and agreement):
-        failures.append("selected_button_and_title_not_confirmed")
-    scope = row.get("selection_scope") or version.get("historical_scope_verified") or row.get("scope")
-    if scope in ("enemy","ally") and target.get("side")==scope:
-        value = target.get("unit")
-        if not (value and target.get("slot_id") and target.get("position_evidence") and target.get("name_source")
-                and target.get("method") and not target.get("target_icon_occluded")
-                and target.get("input_support") not in {"prior_ring_geometry_at_moving_pointer","occluded_seat_and_visible_peers"}):
-            failures.append("target_name_or_click_uncorroborated")
-        if any(s["slot_id"]==target.get("slot_id") for s in e["match"]["identity_conflicts"]):
-            failures.append("conflicting_target_identity")
-        spec = {"side":scope,"unit":value,"slot_id":target.get("slot_id")}
-    elif selects_self(row):
-        side=e.get("acting_side") or before.get("side")
-        spec,expected_command=self_targets(actor,side)
-        if target!=spec or e.get("command_target")!=expected_command or e.get("effect_scope")!=row["effect_scope"]:
-            failures.append("scope_not_confirmed")
-    elif scope in SCOPED and not target:
-        spec = e.get("effect_target") or {"scope":scope,"unit":actor if scope=="self" else None}
-        if spec.get("scope")!=(manual_rule.get("primary_effect_scope") or scope):
-            failures.append("scope_not_confirmed")
-    else:
-        failures.append("target_scope_unresolved_or_conflicting")
-        spec = None
-    if (row.get("scope_evidence")=="sourced_patch" and version.get("effective_utc")
-            and version.get("historical_scope_verified") != scope):
-        from replay_version import CN, as_time
-        if (version.get("skill_data_provenance")!="dated_snapshot"
-                and version["decision_patch_as_of"] > as_time(version["effective_utc"]).astimezone(CN).date().isoformat()):
-            failures.append("undated_skill_override_after_recording")
-    if failures:
-        return None, failures
-    command = ({"mode":"select_unit",**spec} if scope in {"ally","enemy"} else {"mode":"no_unit_choice"})
-    if selects_self(row):command=expected_command
-    label = {"actor":actor,"skill":name,"target":spec,"command_target":command,"effect_scope":row.get("effect_scope") or spec.get("scope") or scope,
-             "effect_timing":row.get("effect_timing","on_cast"),
-             "is_basic":row.get("kind") in {"普攻","basic"} and row.get("slot")==1,
-             "confirmation":"exact_title_and_button" if owner_confirmed else "basic_button_actor_and_seat"}
-    if e.get("effect_groups"):
-        label["effect_groups"] = e["effect_groups"]
-    return label, failures
-
-
-def attention_action(event,catalog,version):
-    """Labels may use responses. The policy state and every cue have separate frame bounds."""
-    p=event.get("attention_proof") or {}
-    clock=p.get("clock") or {}
-    start,stop=clock.get("start_frame"),clock.get("end_frame")
-    pre,release=clock.get("state_frame"),clock.get("release_frame")
-    before=(event.get("state") or {}).get("before") or {}
-    if (None in (start,stop,pre,release) or not start<=pre<release<stop
-            or before.get("time_s") is None or round(before["time_s"]*clock["fps"])!=pre
-            or clock.get("manual_panel_count",0)>1):
-        return None,["unconfirmed_same_turn_pre_state"]
-    # The orb reader can fall back to the preceding native frame.
-    orb_time=(before.get("orbs") or {}).get("time_s")
-    if orb_time is not None and not start<=round(orb_time*clock["fps"])<=pre:
-        return None,["orb_state_crosses_turn_boundary"]
-    if p.get("evidence_conflicts"):
-        return None,["conflicting_panel_and_effect_evidence"]
-    if (event.get("input_origin")=="manual_panel" and clock.get("manual_panel_count")==1
-            and clock.get("release_basis") in {"observed_panel","manual_panel_closed","countdown_and_panel_closed"} and clock["source"] in {"manual_panel_and_rail","manual_panel"}
-            and round(event["time_s"]*clock["fps"])==release and event.get("acting_side")=="ally"):
-        # Re-evaluate the independently corroborated pre-click path with its
-        # original gates. No prior export or reference label is consumed.
-        panel={k:v for k,v in event.items() if k!="attention_proof"}
-        label,_=candidate_action(panel,catalog,version)
-        matched=(event["decision_evidence"].get("matched_title") or {})
-        title_frame=round((event["time_s"]+matched.get("offset",0))*clock["fps"])
-        independent=label and (label["confirmation"]=="basic_button_actor_and_seat" or
-                               bool(matched) and release<=title_frame<stop)
-        last_mark=max([release,title_frame]+list(p.get("response_frames") or ()))
-        gap=any(pre<hi and lo<=last_mark for lo,hi in clock.get("unseen_intervals",()))
-        if independent and not gap and (not event.get("target") or p.get("target_source") in {"seat_response","confirmed_input_and_seat"}):
-            if p.get("target_source")!="seat_response" or (
-                    p.get("response_frames") and all(release<=n<stop for n in p["response_frames"])):
-                return {**label,"actor_side":"ally","confirmation":"verified_panel/"+label["confirmation"]},[]
-    actor,name=event.get("actor"),event.get("skill")
-    row=skill_row(event,catalog)
-    if not (row and actor==p.get("actor") and name==p.get("skill") and p.get("actor_confirmed")
-            and p.get("skill_confirmed") and p.get("actor_side") in {"ally","enemy"}):
-        return None,["attention_actor_or_skill_uncorroborated"]
-    marks=p.get("skill_frames") or []
-    valid_marks=(marks==[release-2,release-1] and pre<=release-2 and clock.get("control_mode")=="manual"
-                 if p.get("skill_method")=="last_selected_border" else all(release<=n<stop for n in marks))
-    if not marks or not valid_marks:
-        return None,["skill_evidence_crosses_turn_boundary"]
-    last=max(marks+list(p.get("response_frames") or ()))
-    if any(pre<hi and lo<=last for lo,hi in clock.get("unseen_intervals",())):
-        return None,["rail_disappeared_between_state_and_response"]
-    controls=event["decision_evidence"].get("preclick_controls") or {}
-    rule=event["decision_evidence"].get("manual_target_rule") or {}
-    if (controls.get("conflicting_actor_sources") or controls.get("conflicting_selection")
-            or row.get("availability") in {"passive","summon","granted"} or row.get("kind")=="被动"):
-        return None,["conflicting_or_involuntary_action"]
-    slot=event["decision_evidence"].get("selected_slot")
-    selected=controls.get("selected_skill") or {}
-    if selected.get("skill") and selected["skill"]!=name:
-        return None,["selected_skill_conflicts_with_response"]
-    if rule.get("same_title_can_trigger_automatically"):
-        flare=controls.get("paired_selected_flares") or {}
-        if not slot or flare.get("slot")!=slot or flare.get("support_frames",0)<2:
-            return None,["automatic_followup_lacks_independent_selection_cue"]
-    if p.get("skill_method")=="native_title_and_pre_actor" and len(set(marks))<2 and selected.get("skill")!=name:
-        return None,["single_native_title_without_selected_skill"]
-    scope=row.get("selection_scope") or version.get("historical_scope_verified") or row.get("scope")
-    if scope!=p.get("scope"):return None,["historical_scope_conflicts_with_response"]
-    if (row.get("scope_evidence")=="sourced_patch" and version.get("effective_utc") and
-            version.get("historical_scope_verified")!=scope and version.get("skill_data_provenance")!="dated_snapshot"):
-        from replay_version import CN,as_time
-        if version["decision_patch_as_of"]>as_time(version["effective_utc"]).astimezone(CN).date().isoformat():
-            return None,["undated_skill_override_after_recording"]
-    if selects_self(row):
-        target,command=self_targets(actor,p["actor_side"])
-        if event.get("target")!=target or event.get("command_target")!=command or event.get("effect_scope")!=row["effect_scope"]:
-            return None,["scope_not_confirmed"]
-    elif scope in SCOPED:
-        target=event.get("effect_target") or p.get("effect_target")
-        expected=(rule.get("primary_effect_scope") or scope)
-        if event.get("target") or not target or target.get("scope")!=expected:
-            return None,["scope_not_confirmed"]
-        command={"mode":"no_unit_choice"}
-    else:
-        from attention_evidence import relative_side
-        target=p.get("target") or {}
-        frames=p.get("response_frames") or []
-        if p.get("target_source")=="confirmed_input_and_seat" and event.get("input_origin")=="manual_panel":
-            from attention_evidence import pointer_seat
-            if pointer_seat(event,scope,p["actor_side"])==target and clock.get("manual_panel_count")==1:
-                frames=[release]
-        if not (scope in {"enemy","ally"} and target.get("side")==relative_side(p["actor_side"],scope)
-                and target.get("unit") and target.get("slot_id") and target.get("name_source")
-                and event.get("target")==target and frames and all(release<=n<stop for n in frames)):
-            return None,["unconfirmed_same_turn_named_response"]
-        if any(s["slot_id"]==target["slot_id"] for s in event["match"].get("identity_conflicts",())):
-            return None,["conflicting_target_identity"]
-        target={k:target[k] for k in ("side","unit","slot_id")}
-        command={"mode":"select_unit",**target}
-    return {"actor":actor,"actor_side":p["actor_side"],"skill":name,"target":target,"command_target":command,
-            "effect_scope":row.get("effect_scope") or target.get("scope") or scope,"effect_timing":row.get("effect_timing","on_cast"),
-            "confirmation":p["skill_method"],"is_basic":row.get("kind") in {"普攻","basic"} and row.get("slot")==1},[]
-
-
-def grade(events, evidence, catalog, version):
-    matches = {}
-    participants = {}
-    match_ids = set(evidence.snapshots) | {event["match"]["match_id"] for event in events}
-    for mid in sorted(match_ids):
-        snap = evidence.snapshots.get(mid, {})
-        outcome, settlement_reads = evidence.outcomes(mid)
-        roster, masters, inferred_picks = {}, {}, {}
-        for side in ("ally", "enemy"):
-            picks = dict(snap.get("locked_picks", {}).get(side, {}))
-            missing = set(range(1, 6)) - set(map(int, picks))
-            if len(missing) == 1:
-                confirmed = snap.get("roster_evidence", {}).get(side, {})
-                strong_cast = {"independently_named_player_cast","unique_active_caption_at_hp_track"}
-                extra = {n for n in confirmed if n not in picks.values()
-                         and catalog.units.get(n, {}).get("role") == "shikigami"}
-                if len(extra) == 1:
-                    name = extra.pop()
-                    reads = snap.get("draft_reads", {}).get(side, {}).get(name, 0)
-                    repeated = evidence.final_pick_reads[mid][side].get(name, {}) if missing == {5} else {}
-                    if confirmed[name] in strong_cast and (reads >= 2 or len(repeated) >= 2):
-                        index = missing.pop()
-                        picks[index] = name
-                        inferred_picks[side] = {"ordinal":index,"name":name,"draft_reads":reads,
-                                                "battle_evidence":confirmed[name], "paired_final_nameplate_reads":repeated}
-            if set(map(int, picks.keys())) == set(range(1, 6)) and len(set(picks.values())) == 5:
-                roster[side] = [name for _, name in sorted(picks.items(), key=lambda pair:int(pair[0]))]
-            known = [name for name, method in snap.get("roster_evidence", {}).get(side, {}).items()
-                     if method != "draft_preview" and catalog.units.get(name, {}).get("role") == "onmyoji"]
-            if len(known) == 1:
-                masters[side] = known[0]
-        more = evidence.lineup_art.resolve(mid, masters) if evidence.lineup_art and outcome else {}
-        for side, hit in more.items():
-            if catalog.units.get(hit["unit"], {}).get("role") == "onmyoji":
-                masters[side] = hit["unit"]
-        subjects = confirmed_subjects(snap)
-        complete_roster = len(roster) == 2 and len(masters) == 2
-        gear = evidence.known_souls(mid, set(roster.get("ally", ())) |
-                                    {n for n, reason in snap.get("roster_evidence", {}).get("ally", {}).items()
-                                     if reason != "draft_preview"})
-        souls = {item["set"] for item in gear.values()}
-        participants[mid] = subjects, masters, complete_roster, souls
-        bound = scoped_version(version, subjects=subjects, masters=masters, scope="roster", souls=souls, complete=complete_roster)
-        complete = bool(outcome and complete_roster)
-        lineup = {"picks": roster, "onmyoji": masters, "result": outcome} if complete and bound["balance"]["eligible"] else None
-        reasons = [] if bound["balance"]["eligible"] else [bound["balance"]["reason"]]
-        if not complete_roster:
-            reasons.append("incomplete_confirmed_roster")
-        if not outcome:
-            reasons.append("unconfirmed_settlement")
-        matches[mid] = {"match_id": mid, "tier":"B" if lineup else "C", "visual_tier":"B" if complete else "C",
-                        "version":bound, "gate_reasons":reasons, "training_lineup":lineup,
-                        "confirmed_draft_gear":gear, "post_match_commander_evidence":more, "inferred_picks":inferred_picks, "confirmed_picks":roster, "confirmed_masters":masters,
-                        "result_evidence":settlement_reads, "confirmed_result":outcome, "complete_draft_and_result":complete}
-    for event in events:
-        mid = event["match"]["match_id"]
-        match = matches[mid]
-        subjects, masters, complete_roster, souls = participants[mid]
-        target = event.get("target") or {}
-        bound = scoped_version(version, subjects=subjects | confirmed_subjects(event["match"]), masters=masters,
-                               actor=event.get("actor"), target=(None if skill_row(event,catalog).get("scope") in SCOPED else target.get("unit")), skill=event.get("skill"),
-                               souls=souls | set(event.get("confirmed_soul_sets", ())), scope="action", complete=complete_roster)
-        known_scope=bound.get("historical_scope_verified") or skill_row(event,catalog).get("scope")
-        choice=version.get("manual_choice_sources",{}).get(str(event.get("actor"))+"/"+str(event.get("skill")), {})
-        apply_effect_scope(event,known_scope,choice,skill_row(event,catalog))
-        event["target_scope"]=known_scope
-        if choice:
-            keys=("scope","effects","source","primary_effect_scope","effect_groups","same_title_can_trigger_automatically")
-            event["decision_evidence"]["manual_target_rule"]={key:choice[key] for key in keys if key in choice}
-
-        if event.get("target") and not known_scope:
-            event["decision_evidence"]["selection_interpretation"]="observed_click_skill_scope_unknown"
-        target = event.get("target") or {}
-        candidate, reasons = candidate_action(event, catalog, bound)
-        release_reasons = [] if bound["balance"]["eligible"] else [bound["balance"]["reason"]]
-        if target.get("method") in {"native_expanding_annulus","native_ring_highlight"}:
-            release_reasons.append("native_touch_precision_not_yet_validated_on_real_recordings")
-        action = candidate if not release_reasons else None
-        tier = "A" if action else "B" if match["training_lineup"] else "C"
-        if action:
-            match["tier"]="A"
-        if candidate:
-            match["visual_tier"]="A"
-        event.update(tier=tier, version=bound, training_action=action, training_lineup=match["training_lineup"],
-                     visual_tier="A" if candidate else "B" if match["complete_draft_and_result"] else "C",
-                     gate_reasons=reasons+release_reasons)
-    for mid, match in matches.items():
-        match["turn_tiers"]=dict(Counter(e["tier"] for e in events if e["match"]["match_id"]==mid))
-    return list(matches.values())

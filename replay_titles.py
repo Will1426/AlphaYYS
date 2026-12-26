@@ -1,22 +1,15 @@
-"""Read gold lettering on the brown combat title plaque in a second UI theme."""
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
-import json
 import re
 import sqlite3
 from functools import lru_cache
 from pathlib import Path
-
 import cv2 as cv
 import numpy as np
-from rapidocr_onnxruntime import RapidOCR
-
 from catalog import ROOT, DEFAULT_DB
 from decision_catalog import ensure_catalog
-from replay_analyze import atomic_text, cast_events, compact
-from replay_viewport import read_frame
 from replay_vision import cjk, upscale
+
 
 
 def plaques(frame):
@@ -47,6 +40,7 @@ def plaques(frame):
                               [box for _,box in sorted(choices,reverse=True)[:6]]))
 
 
+
 @lru_cache(maxsize=1)
 def ends():
     path=ROOT/"data"/"title-caps.npz"
@@ -54,6 +48,7 @@ def ends():
         return ()
     with np.load(path) as refs:
         return refs["left"],refs["right"]
+
 
 
 def ornament_pairs(src,warm,ink,ox,oy):
@@ -83,6 +78,7 @@ def ornament_pairs(src,warm,ink,ox,oy):
     return sorted(results,reverse=True)
 
 
+
 def action_dictionary(db, *, read_only=False):
     if not read_only:
         ensure_catalog(db)
@@ -105,68 +101,3 @@ def action_dictionary(db, *, read_only=False):
         for (name,) in cx.execute("SELECT DISTINCT name FROM soul WHERE name IS NOT NULL"):
             entries[cjk(name)].append((name,None,"御魂",None))
     return entries
-
-
-def add_plaques(frames,out,db=DEFAULT_DB,workers=4):
-    meta=json.loads((out/"summary.json").read_text("utf-8"))
-    hz=meta["video"]["sample_hz"]
-    viewport=meta["video"]["viewport"]
-    measured=[json.loads(s) for s in (out/"measurements.jsonl").read_text("utf-8").splitlines()]
-    labels=[json.loads(s) for s in (out/"labels.jsonl").read_text("utf-8").splitlines()]
-    labels=[e for e in labels if e.get("method")!="gold_plaque_ocr"]
-    dictionary=action_dictionary(db)
-    points=defaultdict(list)
-    rec=RapidOCR(intra_op_num_threads=2,inter_op_num_threads=1,rec_batch_num=16)
-    ocr_images=[]
-    positions=[]
-
-    def consume():
-        if not positions:
-            return
-        for (i,box),(raw,score) in zip(positions,rec.text_rec(ocr_images)[0]):
-            clean=cjk(raw)
-            if len(clean)<2 or score<(.91 if len(clean)==2 else .81) or not re.fullmatch(r"[\u3400-\u9fff·・•‧\s]+",raw):
-                continue
-            if clean not in dictionary:
-                continue
-            points[clean].append((i/hz,{"title_box":list(box),"xy":list(box[:2]),
-                                       "score":round(float(score),3),"raw_title":raw}))
-        positions.clear()
-        ocr_images.clear()
-
-    def crop(i):
-        f=read_frame(frames,i,viewport)
-        return [(i,box,upscale(f[box[1]:box[3],box[0]:box[2]])) for box in plaques(f)]
-
-    todo=[r["i"] for r in measured if r["scene"]=="battle"]
-    cv.setNumThreads(1)
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        # Keep image memory bounded even when OCR is slower than detection.
-        for start in range(0,len(todo),96):
-            for crops in pool.map(crop,todo[start:start+96]):
-                for i,box,patch in crops:
-                    positions.append((i,box));ocr_images.append(patch)
-                    if len(positions)>=64:
-                        consume()
-        consume()
-    existing=[e for e in labels if e["type"]=="skill"]
-    for clean,observations in points.items():
-        candidates=dictionary[clean]
-        kinds={"soul_trigger" if item[2]=="御魂" else "skill" for item in candidates}
-        title,_,kind,base=candidates[0]
-        for e in cast_events(observations,hz):
-            if e["score"]<.92 and e["samples"]<2:
-                continue
-            nearby=next((v for v in existing if cjk(v.get("name") or "")==clean and
-                         v["start_s"]<=e["end_s"]+.05 and e["start_s"]<=v["end_s"]+.05 and
-                         np.linalg.norm(np.array(v["xy"])-e["xy"])<48),None)
-            if nearby:
-                continue
-            e.update(type=next(iter(kinds)) if len(kinds)==1 else "ambiguous_title",
-                     name=title,display_kind=kind,method="gold_plaque_ocr",
-                     owner_forms=sorted({r[1] for r in candidates if r[1]}),selected_target=None,target_candidate=None)
-            if base:
-                e["base_skill"]=base
-            labels.append(e)
-    labels.sort(key=lambda e:e.get("time_s",e.get("start_s")))
-    atomic_text(out/"labels.jsonl",compact(labels))

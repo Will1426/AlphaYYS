@@ -1,18 +1,15 @@
-"""Causal enemy cast evidence. A reaction need not advance the normal turn clock."""
 from collections import deque
 from math import isfinite
-
 import cv2 as cv
 import numpy as np
-
 from coach_queue import client_faces, disk, unique
 from coach_gust import kagura_face
 from replay_vision import cjk
-
 _y, _x = np.ogrid[-23.5:24, -23.5:24]
 _ring = (np.hypot(_x, _y) >= 18) & (np.hypot(_x, _y) < 23)
 _ARCS = tuple(_ring & (_x * sx > 0) & (_y * sy > 0)
               for sx in (-1, 1) for sy in (-1, 1))
+
 
 
 def red_current(frame, y):
@@ -25,6 +22,7 @@ def red_current(frame, y):
         b, g, r = region[arc].mean(0)
         votes += int(r-b > 43 and (g-b) < .40*(r-b))
     return votes >= 3
+
 
 
 def current_holder(frame, row, queue):
@@ -70,6 +68,7 @@ def current_holder(frame, row, queue):
                 return "enemy-4", commander, h
 
 
+
 def plaque_boxes(frame, cx, cy):
     """Search for high-frequency gold letters on a rust coloured brush stroke."""
     x0, y0 = max(0, cx-100), max(52, cy-12)
@@ -98,6 +97,7 @@ def plaque_boxes(frame, cx, cy):
     return [b for _,b in sorted(boxes, reverse=True)[:2]]
 
 
+
 def local_words(frame, native, xy, recognize):
     if recognize is None:
         return []
@@ -112,6 +112,7 @@ def local_words(frame, native, xy, recognize):
         crops.append(cv.resize(title,(round(2.4*(u-x)),52),interpolation=cv.INTER_CUBIC))
     values,_ = recognize(crops)
     return [(text,float(score),box) for (text,score),box in zip(values,boxes)]
+
 
 
 def matches(owner, words, captions, xy):
@@ -134,6 +135,7 @@ def matches(owner, words, captions, xy):
             if unit == owner and kind in ("普攻", "技能", "形态") and cjk(title)==token:
                 result[title] = max(score, result.get(title, 0))
     return result
+
 
 
 class EnemyCasts:

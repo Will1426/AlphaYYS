@@ -1,15 +1,9 @@
-"""Localise short, diamond-shaped four-piece procs independently of whose turn it is."""
 from collections import Counter
-
 import cv2 as cv
 import numpy as np
-
 from equipment_icons import inner_vector
-
-
-# soul_version.effect_pieces == 2. These must still compete in the full
-# descriptor search. Removing them first promotes their closest lookalike.
 TWO_PIECE = frozenset("土蜘蛛 胧车 荒骷髅 地震鲶 蜃气楼 鬼灵歌伎 夜荒魂 八咫镜 天羽羽斩 预言星盘 月之石 纺缘锤 稻荷穗箭".split())
+
 
 
 def diamond(frame, x, y):
@@ -38,6 +32,7 @@ def diamond(frame, x, y):
     return good>=3
 
 
+
 class ReactiveGear:
     def __init__(self):
         self.last = {}
@@ -64,7 +59,12 @@ class ReactiveGear:
                     centres.append((x+dx,y+dy))
         if not samples or len(art.classes)<2:
             return None
-        matches=cv.gemm(art.vectors,np.stack(samples).T,1,None,0)
+        vectors = np.stack(samples)
+        # Reject very weak patches cheaply. All close calls and positive
+        # matches still go through the full descriptor and margin checks.
+        if (art.vectors @ vectors.T).max() < .68:
+            return None
+        matches=cv.gemm(art.vectors,vectors,1,None,0,flags=cv.GEMM_2_T)
         scores=matches.max(axis=1)
         i=int(scores.argmax())
         best=float(scores[i])
@@ -91,6 +91,8 @@ class ReactiveGear:
             return
         for s in slots:
             key,unit=s["slot"],s.get("unit")
+            if (key,unit) in self.known:
+                continue
             if (not key.startswith("enemy-") or key=="enemy-4" or not unit or counts[unit]!=1
                     or not s.get("identity") or s.get("conflict") or s.get("life")=="dead"):
                 continue

@@ -1,8 +1,7 @@
-"""Locate mirrored pick rows by the repeated rarity marks at the foot of the ally portraits."""
 from itertools import combinations
-
 import cv2 as cv
 import numpy as np
+
 
 
 def card_row(frame):
@@ -56,6 +55,7 @@ def card_row(frame):
     if lit != sorted(lit, reverse=True):
         return None
     return {"ally":rectangles(xs), "enemy":rectangles(width-xs), "count":int(sum(lit))}
+
 
 
 def retained_count(frame, geometry):

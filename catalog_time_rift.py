@@ -1,27 +1,3 @@
-"""Reviewed time-rift rules in the selected public catalog snapshot (SQLite JSON1)."""
-
-# These are displayed forms and guardian response titles from the decision catalog.
-GUARDIAN_TITLES={"雷帝召来":("晴明","神龙"),"天狐神火":("神乐","白藏主"),
-                 "悲声哀嚎":("源博雅","黑豹"),"净化":("八百比丘尼","孔雀")}
-
-def observed_identity(reads,catalog,participants):
-    facts=set()
-    for r in reads:
-        if r.get("status")!="high-confidence":continue
-        name=r["name"]
-        if name=="时之隙" and r["kind"]=="system":
-            facts.add(("time_rift",None))
-        if r["kind"]!="skill":continue
-        for entry in getattr(catalog,"summons",()):
-            if name==entry["name"] and entry["owner"] in participants and entry.get("form"):
-                facts.add(("summon",entry["form"]))
-        if name in GUARDIAN_TITLES:
-            owner,guardian=GUARDIAN_TITLES[name]
-            if owner in participants:facts.add(("guardian",guardian))
-    return next(iter(facts)) if len(facts)==1 else (None,None)
-
-# Each revision is matched to its own exact level-up clause. An unfamiliar
-# clause yields NULL, so a change in the upstream text cannot silently reuse a discount.
 VIEWS = {
     "time_rift_action": """
 SELECT '时之隙' AS name, 'out_of_turn' AS action_class, 0 AS counted_turns, 0 AS natural_orb_steps,
@@ -67,6 +43,7 @@ FROM ability JOIN json_each(levels) l CROSS JOIN truth holder CROSS JOIN truth u
 }
 
 
+
 def install(connection):
     """Update only derived views in the caller's transaction."""
     for name, select in VIEWS.items():
@@ -79,6 +56,7 @@ def install(connection):
         if previous:
             connection.execute(f"DROP VIEW {name}")
         connection.execute(definition)
+
 
 
 def cost_floors(connection):

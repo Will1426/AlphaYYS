@@ -1,6 +1,3 @@
-"""Queryable decision catalog. Rebuild from the active snapshot and sourced metadata."""
-
-import argparse
 from collections import defaultdict
 from contextlib import closing
 import hashlib
@@ -8,19 +5,14 @@ import json
 from pathlib import Path
 import re
 import sqlite3
-
 import catalog_time_rift
-
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DB = ROOT / "data" / "onmyoji.sqlite"
 PATCH_PATH = ROOT / "data" / "decision-catalog-patch.json"
-if not PATCH_PATH.is_file():
-    PATCH_PATH = ROOT / "public-defaults.json"
 STAT_KEYS = ("atk", "hp", "def", "spd", "cri", "crid", "efh", "efr")
 SCOPES = {"enemy", "ally", "all_enemies", "all_allies", "self", "none", "field", "ally_multiple", "passive", "mixed", "unknown"}
 SKILL_COLUMNS = ("owner", "name", "slot", "scope", "cost", "kind", "form", "source",
                  "scope_evidence", "availability", "resource", "resource_min", "base_name")
-
 DDL = (
     """CREATE TABLE IF NOT EXISTS decision_effect_scope (
         owner TEXT NOT NULL, name TEXT NOT NULL, effect_scope TEXT NOT NULL, effect_timing TEXT NOT NULL,
@@ -56,14 +48,13 @@ DDL = (
         owner TEXT NOT NULL, name TEXT NOT NULL, recipient TEXT NOT NULL,
         PRIMARY KEY(owner,name))""",
 )
-
-# These rules describe the clicked unit, not every unit affected by a cast.
-# A single primary target can produce damage or buffs on the entire field.
 GROUP_ENEMY = r"(?:敌方|敌人|敌军)(?:全体|全员|所有(?:单位|目标))|(?:全体|所有)(?:的)?(?:敌方|敌人|敌军)"
 GROUP_ALLY = r"(?:友方|友军|队友)(?:全体|全员|所有(?:单位|目标))|(?:全体|所有)(?:的)?(?:友方|友军|队友)"
 PARTY = r"(?:非召唤物的?|单个|一名|一个|单体|其他|指定|的){0,3}(?:式神|目标|单位)"
 ENEMY = r"(?:敌方|敌军)" + PARTY
 ALLY = r"(?:友方|友军)" + PARTY
+
+
 
 def infer_scope(kind, slot, effect):
     if kind == "被动" and "【施放】" not in effect:
@@ -96,10 +87,10 @@ def infer_scope(kind, slot, effect):
     if re.search(r"攻击目标|对目标造成|攻击一名敌人", text):
         return "enemy", "effect_clause"
     return "unknown", "insufficient_text"
-
-
 QUOTE = r"[『「“]([^『』「」“”\s，。]{1,22})[』」”]"
 REPLACEMENT = r"(?:将)?(?:被)?(?:替换|更换|切换)(?:成|为)"
+
+
 
 def variants(base_rows):
     by_slot = {r["ordinal"]: r["name"] for r in base_rows}
@@ -134,11 +125,13 @@ def variants(base_rows):
     return {n: value for n, value in results.items() if n not in by_name and not n.startswith("[")}
 
 
+
 def _write_skills(conn, table, rows):
     columns = ",".join(SKILL_COLUMNS)
     placeholders = ",".join("?" for _ in SKILL_COLUMNS)
     conn.executemany(f"INSERT OR REPLACE INTO {table} ({columns}) VALUES({placeholders})",
                      ([s.get(k) for k in SKILL_COLUMNS] for s in rows))
+
 
 
 def revision_key(conn, raw_patch):
@@ -151,6 +144,7 @@ def revision_key(conn, raw_patch):
     schema.update(json.dumps(catalog_time_rift.VIEWS,sort_keys=True).encode())
     return (snapshot[0], schema.hexdigest(),
             hashlib.sha256(raw_patch).hexdigest())
+
 
 
 def refresh(conn, patch_path=PATCH_PATH):
@@ -233,6 +227,7 @@ def refresh(conn, patch_path=PATCH_PATH):
     conn.execute("INSERT OR REPLACE INTO decision_catalog_revision VALUES (1,?,?,?)", (revision,build_id,sha))
 
 
+
 def ensure_catalog(path):
     """Read current catalogs read-only; atomically migrate stale local snapshots once."""
     uri = Path(path).resolve().as_uri()
@@ -254,6 +249,7 @@ def ensure_catalog(path):
         refresh(conn)
 
 
+
 def summon_target_owners(conn):
     """Named, independently targetable summons in this catalog revision."""
     return dict(conn.execute("""
@@ -262,6 +258,7 @@ def summon_target_owners(conn):
         SELECT '龙胆蓝璃',u.name FROM shikigami u JOIN skill s ON s.character_id=u.id
         WHERE u.name='雪御前' AND s.name='龙胆·绽' AND instr(s.effect,'召唤龙胆蓝璃')>0
         ORDER BY 1,2"""))
+
 
 
 class DecisionCatalog:
@@ -304,15 +301,3 @@ class DecisionCatalog:
                 self.owners[skill["name"]].add(skill["owner"])
             row = conn.execute("SELECT * FROM decision_catalog_revision").fetchone()
             self.revision = dict(row)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--db", type=Path, default=DEFAULT_DB)
-    opt = parser.parse_args()
-    with closing(sqlite3.connect(opt.db)) as db, db:
-        db.execute("BEGIN IMMEDIATE")
-        refresh(db)
-    catalog = DecisionCatalog(opt.db)
-    print(f"{len(catalog.units)} units, {sum(map(len, catalog.skills.values()))} owned skills, "
-          f"{len(catalog.grants)} granted skills")

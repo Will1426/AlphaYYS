@@ -1,12 +1,10 @@
-"""Within-match registration from independent HP caps spanning the five floor lanes."""
 from collections import deque
 from itertools import combinations
-
 import numpy as np
-
 from arena_seats import FLOOR, projection
-
 SIDES = ("ally","enemy")
+
+
 
 def lane_fit(bands, near, prior=None):
     # Health ticks and effect streaks often coincide with narrow fractions of a
@@ -75,6 +73,7 @@ def lane_fit(bands, near, prior=None):
                 score-=.12*abs((cx1+34)-426)/max(step,1)
             fits.append((score,model))
     return max(fits,key=lambda f:f[0])[1] if fits else None
+
 
 
 class ArenaRegistration:
@@ -172,6 +171,8 @@ class ArenaRegistration:
             scored[view]=sum(strengths)+.45*min(strengths)
         best=max(scored,key=scored.get);gap=2*scored[best]-sum(scored.values())
         return best if scored[best]>=1.15 and gap>=.58 else None
+
+
 
 class CameraLandmarks:
     """Match only arena landmarks from previously corroborated views in this match."""

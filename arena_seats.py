@@ -1,13 +1,13 @@
-"""Screen-space colored HP tracks and registration of the two arena perspectives."""
 from itertools import combinations
-
 import cv2 as cv
 import numpy as np
+
 
 
 def enemy_avatar_boxes(enemy_bars):
     """The account portrait sits just left of each red HP track in the 852×480 game viewport."""
     return [(x-34,y-15,x+1,y+18) for x,y,*_ in enemy_bars]
+
 
 
 def in_player_avatar(box, regions):
@@ -18,6 +18,7 @@ def in_player_avatar(box, regions):
         return False
     return any(max(0,min(r,right)-max(x,left))*max(0,min(b,bottom)-max(y,top))>=.65*area
                for left,top,right,bottom in regions)
+
 
 
 def _capsules(region):
@@ -50,6 +51,7 @@ def _capsules(region):
     if len(bands["enemy"])<2 or not any(b[y+2,x+4]>r[y+2,x+4] for x,y,_ in bands["ally"]):
         return {"ally":[p for p in bands["ally"] if r[p[1]+2,p[0]+4]>b[p[1]+2,p[0]+4]], "enemy":[]}
     return bands
+
 
 
 def track_bands(frame,*,include_edges=False):
@@ -100,16 +102,6 @@ def track_bands(frame,*,include_edges=False):
     return output
 
 
-def visible_bands(frame):
-    """Combine the capsule and short-track detectors on the same native observation."""
-    from decision_state import detect_health_bars
-    bands=track_bands(frame)
-    for x,y,w,h,color in detect_health_bars(frame):
-        side="enemy" if color=="red" else "ally"
-        if not any(abs(x-u)<9 and abs(y-v)<6 for u,v,_ in bands[side]):
-            bands[side].append((x,y,w))
-    return bands
-
 
 def near_view(bars):
     def centre(points):
@@ -121,12 +113,8 @@ def near_view(bars):
     if ay is None or ey is None or abs(ay-ey)<30:
         return None
     return "ally_near" if ay>ey else "enemy_near"
-
-
-# Five shikigami occupy two staggered rows and the master stands behind
-# the central unit. Indexed in one camera-independent floor coordinate system.
-# Layout describes role-free spacing, never a lineup or a named character.
 FLOOR = np.array([[-2.,.27],[-1.,-.04],[0.,-.27],[-.15,.75],[1.,.10],[2.,.31]],float)
+
 
 
 def fit_formation(records, near, other_y=None, previous=None):
@@ -200,6 +188,7 @@ def fit_formation(records, near, other_y=None, previous=None):
         if len(pairs)>=3 or previous is not None and tuple(models[row])==tuple(np.round(previous,1)):
             return (cx,scale,cy),pairs,float(fit[row])
     return previous,{},0.
+
 
 
 def projection(model,near):

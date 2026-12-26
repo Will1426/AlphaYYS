@@ -1,16 +1,15 @@
-"""Read a target-selection sequence from recorded pixels at the original frame rate."""
 from math import dist
-
 import cv2 as cv
 import numpy as np
-
 from action_semantics import SCOPED
 from replay_viewport import normalized
+
 
 
 def red_glove(frame):
     hsv = cv.cvtColor(frame, cv.COLOR_BGR2HSV)
     return cv.inRange(hsv, (0,78,30), (12,255,235)) | cv.inRange(hsv, (162,78,30), (179,255,235))
+
 
 
 class SelectionReader:
@@ -223,83 +222,11 @@ class SelectionReader:
         return None
 
 
+
 def _button_rims():
     angles=np.arange(0,2*np.pi,.08)
     radius=np.arange(23,33)[:,None]
     y=np.clip(np.rint(445+radius*np.sin(angles)).astype(int)-405,0,74)
     return [(np.clip(np.rint(x+radius*np.cos(angles)).astype(int)-640,0,211),y)
             for x in (682,750)]
-
-
 BUTTON_RIMS=_button_rims()
-
-
-def nearby_bar(bars, point, dy, tolerance):
-    # Use the left edge of the fill. Its length falls as HP is lost.
-    x,y=point
-    ranking=sorted((abs(x-(a+34))+.50*abs(y-b-dy),a,b) for a,b,_,_,_ in bars
-                   if abs(x-a-34)<=27 and abs(y-b-dy)<=tolerance)
-    if not ranking or (len(ranking)>1 and ranking[1][0]-ranking[0][0]<8):
-        return None
-    _,a,b=ranking[0]
-    return a,b
-
-
-def title_actor(event, cut_ins):
-    owners=set(event.get("owner_forms",[]))
-    visible={e["name"] for e in cut_ins if e["start_s"]<=event["end_s"]+.35 and
-             e["end_s"]>=event["start_s"]-.35}
-    if len(owners)==1:
-        name=next(iter(owners))
-        return {"name":name,"method":"skill_owner_and_cut_in" if name in visible else "unique_skill_owner"}
-    matches=visible & owners
-    if len(matches)==1:
-        return {"name":next(iter(matches)),"method":"skill_owners_and_cut_in"}
-    return None
-
-
-def bind_target_names(events, measured, hz, load):
-    """Offline identification needs a stable unit bar, appearance and two named casts."""
-    casts=[]
-    for e in events:
-        box=e.get("title_box")
-        if not e.get("actor") or not box:
-            continue
-        point=((box[0]+box[2])/2,(box[1]+box[3])/2)
-        for i in e.get("caption_frames",[]):
-            bar=nearby_bar(measured[i].get("hud",{}).get("bars",[]),point,21,17)
-            if bar:
-                casts.append((i,bar,e))
-                break
-
-    def portrait(i,bar):
-        a,b=bar
-        return load(i)[b-13:b+12,a-32:a-4]
-
-    for e in events:
-        target=e.get("selected_target")
-        if not target:
-            continue
-        i=max(0,min(len(measured)-1,round(target["last_ring_s"]*hz)))
-        bar=nearby_bar(measured[i].get("hud",{}).get("bars",[]),target["xy"],40,15)
-        if not bar:
-            continue
-        ref=portrait(i,bar)
-        if ref.std()<18:
-            continue
-        identities={}
-        for j,anchor,other in casts:
-            if abs(i-j)>24*hz or dist(bar,anchor)>7:
-                continue
-            if any(row["scene"]!="battle" for row in measured[min(i,j):max(i,j)+1]):
-                continue
-            patch=portrait(j,anchor)
-            similarity=float(cv.matchTemplate(ref,patch,cv.TM_CCOEFF_NORMED)[0,0])
-            if similarity>=.90:
-                identities.setdefault(other["actor"]["name"],[]).append(other["start_s"])
-        if len(identities)==1:
-            name,times=next(iter(identities.items()))
-            if max(times)-min(times)>=2.5:
-                target["target_name"]=name
-                target["name_method"]="two_nearby_named_casts_and_same_bar_portrait"
-                target["name_evidence_s"]=sorted(set(times))

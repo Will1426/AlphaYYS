@@ -1,9 +1,8 @@
-"""Short cast banners, revival and source-timed protection in a live match."""
 from functools import lru_cache
 from pathlib import Path
-
 import cv2 as cv
 import numpy as np
+
 
 
 @lru_cache(maxsize=1)
@@ -17,6 +16,7 @@ def glyph_bank():
         return {name:data[name] for name in data.files}
 
 
+
 def banner(frame, name, bounds):
     ref=glyph_bank().get(name)
     if ref is None:
@@ -28,6 +28,7 @@ def banner(frame, name, bounds):
     return score>=(.79 if name=="息吹" else .70)
 
 
+
 @lru_cache(maxsize=1)
 def dream_icons():
     path=Path(__file__).with_name("coach_dream_icons.npz")
@@ -37,6 +38,7 @@ def dream_icons():
         return () if refs is None else tuple(refs)
     with np.load(path,allow_pickle=False) as data:
         return tuple(data["refs"])
+
 
 
 def read_dream(frame,row,bars):
@@ -63,12 +65,14 @@ def read_dream(frame,row,bars):
         seat.update(dream_source=sources[0]["slot"],dream_charges=charges)
 
 
+
 def portrait(frame):
     # Central area of the acting portrait, excluding its animated rim.
     patch=cv.resize(frame[318:352,803:837],(16,16),interpolation=cv.INTER_AREA)
     v=patch.astype(np.float32).ravel()
     v-=v.mean()
     return v/max(1.,np.linalg.norm(v))
+
 
 
 def frozen_markers(frame, seats):
@@ -88,6 +92,7 @@ def frozen_markers(frame, seats):
                 found.add(key)
                 break
     return frozenset(found)
+
 
 
 class LiveCasts:

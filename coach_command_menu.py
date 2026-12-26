@@ -1,26 +1,25 @@
-"""Read the player's visible skill row. No roster guess from the moving rail."""
 from functools import lru_cache
-from pathlib import Path
-
 import cv2 as cv
-import numpy as np
-
 from panel_profile import BUTTON_X, BUTTON_Y
-from coach_commanders import PRESETS
+REFERENCE_LABELS = {
+    "晴明": ("基础术式", "言灵·星", "言灵·守"),
+    "神乐": ("伞击", "召唤·炼狱", "通灵·疾风"),
+    "源博雅": ("破魔矢", "秘术·豹眼", "秘术·影分身"),
+    "八百比丘尼": ("星之光", "占卜之印", "星之咒"),
+    "源赖光": ("天剑", "鬼神之策", "天下布武"),
+    "藤原道长": ("训诫之音", "破阵奏曲", "神鸟惊弦"),
+}
+
 
 
 @lru_cache(maxsize=1)
 def _references():
     # 16x16 luminance features of the central 75% of each equipped icon.
-    path = Path(__file__).with_name("coach_command_icons.npz")
-    if not path.is_file():
-        from vision_reference import bank, levels
-        if not bank():
-            return {}
-        return dict(zip(bank()["commands"].tolist(), levels("centers").reshape(-1,3,16,16)))
-    with np.load(path, allow_pickle=False) as data:
-        blocks = data["features"].reshape(-1,3,16,16)
-        return dict(zip(data["owners"].tolist(),blocks))
+    from vision_reference import bank, levels
+    if not bank():
+        return {}
+    return dict(zip(bank()["commands"].tolist(), levels("centers").reshape(-1,3,16,16)))
+
 
 
 def button_patches(frame):
@@ -28,6 +27,7 @@ def button_patches(frame):
     y = round(BUTTON_Y + 2)
     return tuple(cv.resize(cv.cvtColor(frame[y-27:y+27,x-27:x+27], cv.COLOR_BGR2GRAY),
                            (22,22), interpolation=cv.INTER_AREA) for x in BUTTON_X)
+
 
 
 def match_icon(patch, ref):
@@ -38,6 +38,7 @@ def match_icon(patch, ref):
     return score, enabled
 
 
+
 def command_menu(patches):
     """Require the basic and independent matching artwork from the same kit."""
     best = None
@@ -46,7 +47,7 @@ def command_menu(patches):
             score, enabled = match_icon(patches[start],refs[0])
             if score < .80:
                 continue
-            basic, *others = PRESETS[owner]
+            basic, *others = REFERENCE_LABELS[owner]
             paths = {basic:"1"} if enabled else {}
             count = 1
             seen = set()
@@ -63,6 +64,7 @@ def command_menu(patches):
             if seen and (best is None or score>best[0]):
                 best = score,owner,paths,count
     return best[1:] if best else None
+
 
 
 def same_buttons(old,new):

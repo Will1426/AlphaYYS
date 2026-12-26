@@ -1,13 +1,12 @@
-"""Read upright CJK glyphs from dynamically localized vertical draft plaques."""
 from collections import defaultdict, OrderedDict
 from pathlib import Path
 import cv2 as cv
 import numpy as np
 from draft_plate_geometry import locate
-from replay_viewport import read_frame
 from decision_catalog import DecisionCatalog, DEFAULT_DB
 from replay_vision import cjk
 from draft_species import draft_names
+
 
 
 def short_read(frame, plate, names):
@@ -50,6 +49,7 @@ def short_read(frame, plate, names):
         return None
     return {"name":names.known[word],"score":round(max(scores),3),"reads":len(scores),
             "method":"localized_vertical_ocr","decoder":"centered_short_inscription"}
+
 
 
 class Nameplates:
@@ -154,17 +154,3 @@ class Nameplates:
     def read(self,frame,side):
         if not isinstance(side,str):side='left' if side<frame.shape[1]/2 else 'right'
         return self.read_frame(frame).get(side)
-
-
-def fill_missing(labels, measured, frames, hz, viewport, db=DEFAULT_DB):
-    existing = {(row["time_s"], row["side"]) for row in labels if row["type"]=="draft_name"}
-    matcher = Nameplates(db=db)
-    for row in measured:
-        index = row["i"]
-        if row["scene"] != "draft" or index % hz:
-            continue
-        sec = index/hz
-        frame=read_frame(frames,index,viewport)
-        for side, result in matcher.read_frame(frame).items():
-            if (sec,side) not in existing:
-                labels.append({"type":"draft_name", "time_s":sec,"side":side,**result})

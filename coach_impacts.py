@@ -1,11 +1,9 @@
-"""Causal opening observations in game coordinates. No access to suggested moves."""
 from collections import deque
 from functools import lru_cache
-
 import cv2 as cv
 import numpy as np
-
 from match_actions import confirmed_action
+
 
 
 def native_view(image, rect):
@@ -19,6 +17,7 @@ def native_view(image, rect):
     tile=image[round((v-y)*h/bh):round((v+b-y)*h/bh),
                round((u-x)*w/bw):round((u+r-x)*w/bw),:3]
     return tile if tile.shape[0]>=650 and abs(tile.shape[1]/tile.shape[0]-852/480)<.035 else None
+
 
 
 def native_lane(image, position):
@@ -62,6 +61,7 @@ def native_lane(image, position):
     return False,fill
 
 
+
 def isolated_number(image, box):
     """Reject a high-scoring fragment of a longer number or adjacent floating text."""
     l,t,r,b=box
@@ -76,6 +76,7 @@ def isolated_number(image, box):
         if (gold.sum(axis=0)>=max(3,.14*(b-t))).sum()>=max(3,.1*(b-t)):
             return False
     return True
+
 
 
 def native_numbers(image, seats, candidates, recognize):
@@ -133,6 +134,7 @@ def native_numbers(image, seats, candidates, recognize):
     return out
 
 
+
 def flower_bar(frame):
     """Small red foreground bar. Its last few pixels survive a covering rear bar."""
     b,g,r=frame[124:169,468:547].astype(np.int16).transpose(2,0,1)
@@ -152,6 +154,7 @@ def flower_bar(frame):
     return None
 
 
+
 def clear_lane(frame,seat):
     if not seat.get("position") or seat.get("life_proof")!="lane":
         return False
@@ -163,6 +166,7 @@ def clear_lane(frame,seat):
     rim=(r[:3].max(0)-r[3:6].min(0)>40).sum()
     pale=(g[5:]>115)&(b[5:]>92)&(g[5:]>=r[5:]-24)
     return bool(rim>=40 and pale.sum(1).max()<=3)
+
 
 
 def crit_digits(frame,number):
@@ -180,24 +184,15 @@ def crit_digits(frame,number):
     return bool(.06<ink.mean()<.53 and red.mean()>.13 and (ink.sum(0)>=3).sum()>=13)
 
 
+
 @lru_cache(maxsize=256)
 def simple_multiplier(name,skill):
-    from shikigami_registry import registry
-    if name not in registry.names:
-        return None
-    for s in registry.skills_of(name,skill_level="max"):
-        if s["name"]!=skill or s["scope"]!="enemy" or len(s["effects"])!=1:
-            continue
-        e=s["effects"][0]
-        if (e["type"] in ("basic","damage") and len(e.get("multipliers",()))==1
-                and set(e)<= {"type","multipliers","level_source"} and not s.get("mechanic")):
-            return float(e["multipliers"][0])
-    return None
-
-
-# Do not explain a special life-bar change as ordinary damage.
+    from duel_book import lookup
+    row = lookup(name, skill)
+    return row.get('multiplier') if row else None
 SPECIAL={"龙珏","石长姬","入内雀","云外镜","蝉冰雪女","平将门","雪御前","天照"}
 SHARING={"白藏主","椒图","笼梦祸津神","入内雀","晨晖惠比寿","一目连"}
+
 
 
 def classify(window, key, before, after):
@@ -253,6 +248,7 @@ def classify(window, key, before, after):
         return "敌方余火未确认",None
     return "待面板复核",(turn,enemy,pre["seats"][enemy]["unit"],own,pre["seats"][own]["unit"],
                         outgoing,before,after,mult,paid,digits[0][2])
+
 
 
 class Opening:

@@ -1,13 +1,10 @@
-"""Recognize the local Kagura portrait missed by the shikigami-only catalog."""
 import base64
 import numpy as np
-
 from attention_clock import rim_side, rim_consensus
 from match_tracker import patch, signature
-
-# Normalized, zero-mean descriptor from the user's labelled manual turn.
 _FACE=np.frombuffer(base64.b64decode("4d7c7+/m4uPe7/H+4dne5N7r9fXz7/DuDhMRBwkO6eHo8Ozx183T4dvb5OX06+jwCA8WGSAc+PT85tns7eTyAAIF0cbI5N7dDxEO49ni5uDp4tvnBAYE+/kB6N3t9/T7DhMR5Nzh7Ofl2dHS7+zu2s3a8Of1/OwLHyUmIiwuDQ8X7+zt7+7z3NPbMDkyISgh5eDc0sfL08bO6eDsJS8uKjY0JjIzGx4pAPcN5dzi1cjU6eXlIikeKC8oEhcW7Ong0snH4dvfJzEvKjQyKzY0KDIxBwYJ1cnQ3NHWCQsGAQH/AgMA6uXm7ezk6OPj1MnPGyEgKjQyKDIxJzEv9fT47OboEBMJICce3tbX5+Pe9vTwCQwE+fn01M3R5eLpGyMkHSMeCw8I6+bm6uTkGh4UIykhCQwBBwn//f/17e7o3Nnp2s/c+Pr7Gh8XFxwTAQH86eHmHyQe/P7x9/js9vbs7/Hw8PL2597nEhQRJSwmLTUuKjEq/vr9EBMOCAsDAAL3+PnvDREJAwACCggLLTYvMTozMDkyIich9/jsAAL2Gh8WGh0ZDQ4SIywpLzgxLzcvIyohIykkGBwaLTYv"),np.int8).astype(np.float32)
 _FACE/=np.linalg.norm(_FACE)
+
 
 
 def kagura_face(frame,point):
@@ -29,6 +26,7 @@ def kagura_face(frame,point):
                 if v is not None and float(v@_FACE)>=.79:
                     return True
     return False
+
 
 
 def read_queue(frame,points,face,seats):

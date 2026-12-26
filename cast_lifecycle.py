@@ -1,29 +1,27 @@
-"""Read the action HUD in normalized video pixels and delimit an observed cast within one holder's turn."""
-from collections import defaultdict
-from math import dist
 import re
-
 import cv2 as cv
 import numpy as np
-
 from decision_panel_fit import parameters, row_score
 from decision_viewport import panel_strength
 from panel_profile import OPEN_RIM, CLOSED_RIM
 from decision_preclick_panel import _flare, _flank_light, _STRONG_FLANK
-from replay_viewport import normalized, rect_for
+
 
 
 def exit_dialog(frame):
     # The modal has a flat parchment panel and a red/orange pair of buttons.
-    h,s,v=cv.split(cv.cvtColor(frame,cv.COLOR_BGR2HSV))
+    if frame.shape[0]<292 or frame.shape[1]<553:
+        return False
+    h,s,v=cv.split(cv.cvtColor(frame[155:292,300:553],cv.COLOR_BGR2HSV))
     def fraction(mask,box):
         x,y,r,b=box
-        return float(mask[y:b,x:r].mean())
+        return float(mask[y-155:b-155,x-300:r-300].mean())
     parchment=(h>=7)&(h<=30)&(s>18)&(s<150)&(v>125)
     red=((h<9)|(h>171))&(s>100)&(v>88)
     amber=(h>=8)&(h<=32)&(s>90)&(v>130)
     return (fraction(parchment,(300,155,553,256))>.70 and
             fraction(red,(315,260,377,292))>.26 and fraction(amber,(446,260,520,292))>.25)
+
 
 
 def rigid_bar_shift(previous,current):
@@ -33,9 +31,28 @@ def rigid_bar_shift(previous,current):
         a=previous.get(side,[]); b=current.get(side,[])
         for x,y,w in a:
             ds.extend((xx-x,yy-y) for xx,yy,ww in b if abs(xx-x)<140 and abs(yy-y)<85)
+    # A qualifying translation must explain at least four pairs, including
+    # both camps. Reject offsets that cannot do that before matching each
+    # pair in both directions. The box encloses the full 3-pixel disk.
+    ds=list(dict.fromkeys((dx,dy) for dx,dy in ds if dx*dx+dy*dy>=16))
+    if not ds:
+        return None
+    if len(ds)<=280:
+        candidates=np.asarray(ds,dtype=float)
+        possible=np.ones(len(ds),dtype=bool)
+        counts=np.zeros(len(ds),dtype=int)
+        for side in ("ally","enemy"):
+            old=previous.get(side,()); new=current.get(side,())
+            if not old or not new:return None
+            shifts=np.asarray([(xx-x,yy-y) for x,y,_ in old for xx,yy,_ in new],dtype=float)
+            support=(np.abs(candidates[:,0,None]-shifts[:,0])<=3.01)
+            support&=(np.abs(candidates[:,1,None]-shifts[:,1])<=3.01)
+            possible&=support.any(axis=1)
+            if not possible.any():return None
+            counts+=support.sum(axis=1)
+        ds=[ds[i] for i in np.flatnonzero(possible & (counts>=4))]
     best=None
     for dx,dy in ds:
-        if not 4<=np.hypot(dx,dy):continue
         votes=[]
         for side in ("ally","enemy"):
             old=previous.get(side,[]); new=current.get(side,[])
@@ -51,6 +68,7 @@ def rigid_bar_shift(previous,current):
         if best is None or len(votes)>len(best):best=votes
     if best is not None:
         return {"kind":"camera_pan","delta_xy":np.median([v[2] for v in best],axis=0).tolist(),"bar_count":len(best)}
+
 
 
 def auto_markers(image,seats):
@@ -70,6 +88,7 @@ def auto_markers(image,seats):
             if len(near)==1:
                 found.append({"kind":kind,"slot_id":near[0]["slot_id"],"unit":near[0].get("unit"),"box":[x,y,x+w,y+ht]})
     return found
+
 
 
 class HudReader:
@@ -139,35 +158,6 @@ class HudReader:
         self.pending.clear()
 
 
-def native_hud(video,raw,report,recognize):
-    fps=raw["fps"];stride=raw["sample_step"]
-    samples={s["frame"]:s for s in raw["samples"]}
-    plans={n for n in samples if n%stride==0 or samples[n].get("rail")}
-    editors={}
-    for event in report["events"]:
-        f=round(event["time_s"]*fps)
-        native=range(max(0,f-round(.50*fps)),f+round(.40*fps)+1)
-        plans.update(native)
-        editors.update((n,event) for n in native)
-    reader=HudReader(recognize)
-    cap=cv.VideoCapture(str(video))
-    try:
-        prior=-10000
-        for n in sorted(plans):
-            if n-prior>max(40,fps*2):cap.set(cv.CAP_PROP_POS_FRAMES,n)
-            else:
-                for _ in range(prior+1,n):cap.grab()
-            ok,image=cap.read()
-            prior=n
-            if ok:reader.sample(n,normalized(image,rect_for(report["viewport"],round(2*n/fps))),
-                                samples.get(n,{}).get("seats",[]),n in samples,editors.get(n))
-        reader.flush()
-    finally:cap.release()
-    raw["hud_frames"]=list(reader.frames.values())
-
-
-MANUAL_RELEASES = {"observed_panel", "manual_panel_closed", "countdown_and_panel_closed"}
-
 
 def manual_edges(hud,fps):
     """Witness an open row, the first closed frame and a second closed frame in the same HUD."""
@@ -195,6 +185,7 @@ def manual_edges(hud,fps):
                 continue
         timed=bool(preceding)
         yield n,last,("countdown_and_panel_closed" if timed else "manual_panel_closed")
+
 
 
 def observed_lifecycle(hud,local,reads,side,manual_frame,fps,step,*,bounds=None):

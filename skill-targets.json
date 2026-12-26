@@ -1,0 +1,2641 @@
+{
+"1101": {
+"skill": "伞击",
+"use": "foe",
+"seen": 17
+},
+"1107": {
+"skill": "召唤·续命",
+"use": "ally_not_self",
+"seen": 17
+},
+"1111": {
+"skill": "通灵·疾风",
+"use": "ally_not_self",
+"seen": 14
+},
+"1501": {
+"skill": "天剑",
+"use": "foe",
+"seen": 11
+},
+"1502": {
+"skill": "天诛·八华斩",
+"use": "foe",
+"seen": 11
+},
+"1504": {
+"skill": "天下布武",
+"use": "foe",
+"seen": 11
+},
+"1601": {
+"skill": "训诫之音",
+"use": "foe",
+"seen": 13563
+},
+"1603": {
+"skill": "琴月齐鸣",
+"use": "ally",
+"seen": 13153
+},
+"1604": {
+"skill": "破阵奏曲",
+"use": "foe",
+"seen": 13153
+},
+"2001": {
+"skill": "花舞",
+"use": "foe",
+"seen": 62
+},
+"2002": {
+"skill": "花之馨息",
+"use": "ally",
+"seen": 46
+},
+"2003": {
+"skill": "桃华灼灼",
+"use": "ally_not_self",
+"seen": 9
+},
+"2011": {
+"skill": "雪球",
+"use": "foe",
+"seen": 215
+},
+"2013": {
+"skill": "暴风雪",
+"use": "foe",
+"seen": 141
+},
+"2051": {
+"skill": "魂之火",
+"use": "foe",
+"seen": 150
+},
+"2054": {
+"skill": "祸福相生",
+"use": "ally",
+"seen": 147
+},
+"2061": {
+"skill": "尾鞭",
+"use": "foe",
+"seen": 29
+},
+"2062": {
+"skill": "泡泡之盾",
+"use": "ally",
+"seen": 24
+},
+"2063": {
+"skill": "泡泡之牢",
+"use": "foe",
+"seen": 15
+},
+"2081": {
+"skill": "妖酒壶",
+"use": "foe",
+"seen": 19
+},
+"2083": {
+"skill": "烈焰之酒",
+"use": "foe",
+"seen": 14
+},
+"2091": {
+"skill": "水流弹",
+"use": "foe",
+"seen": 1
+},
+"2093": {
+"skill": "大河之歌",
+"use": "foe",
+"seen": 1
+},
+"2101": {
+"skill": "活死人",
+"use": "foe",
+"seen": 3
+},
+"2111": {
+"skill": "惩戒",
+"use": "foe",
+"seen": 9
+},
+"2113": {
+"skill": "死亡宣判",
+"use": "foe",
+"seen": 4
+},
+"2121": {
+"skill": "羽刃",
+"use": "foe",
+"seen": 56
+},
+"2123": {
+"skill": "魂之祭献",
+"use": "ally_not_self",
+"seen": 18
+},
+"2131": {
+"skill": "羽刺",
+"use": "foe",
+"seen": 20
+},
+"2133": {
+"skill": "命之祭献",
+"use": "ally",
+"seen": 12
+},
+"2141": {
+"skill": "臭馒头",
+"use": "foe",
+"seen": 9
+},
+"2143": {
+"skill": "饥不择食",
+"use": "foe",
+"seen": 6
+},
+"2151": {
+"skill": "药汤",
+"use": "foe",
+"seen": 113
+},
+"2152": {
+"skill": "汤盆冲撞",
+"use": "foe",
+"seen": 95
+},
+"2153": {
+"skill": "天降之物",
+"use": "foe",
+"seen": 81
+},
+"2161": {
+"skill": "施蛊",
+"use": "foe",
+"seen": 26
+},
+"2163": {
+"skill": "魔蛊毒爆",
+"use": "foe",
+"seen": 12
+},
+"2171": {
+"skill": "风袭",
+"use": "foe",
+"seen": 61
+},
+"2173": {
+"skill": "羽刃暴风",
+"use": "foe",
+"seen": 37
+},
+"2181": {
+"skill": "正义之刺",
+"use": "foe",
+"seen": 16
+},
+"2183": {
+"skill": "群鸦乱舞",
+"use": "foe",
+"seen": 9
+},
+"2191": {
+"skill": "鬼葫芦",
+"use": "foe",
+"seen": 13
+},
+"2193": {
+"skill": "狂啸",
+"use": "self",
+"seen": 3
+},
+"2201": {
+"skill": "心斩",
+"use": "foe",
+"seen": 108
+},
+"2202": {
+"skill": "守护",
+"use": "ally_not_self",
+"seen": 85
+},
+"2203": {
+"skill": "心剑乱舞",
+"use": "foe",
+"seen": 80
+},
+"2211": {
+"skill": "发鞭",
+"use": "foe",
+"seen": 3
+},
+"2212": {
+"skill": "迷烟",
+"use": "foe",
+"seen": 3
+},
+"2213": {
+"skill": "真实之颜",
+"use": "foe",
+"seen": 3
+},
+"2241": {
+"skill": "泪珠",
+"use": "foe",
+"seen": 25
+},
+"2243": {
+"skill": "天之泪",
+"use": "ally",
+"seen": 17
+},
+"2261": {
+"skill": "坏人走开",
+"use": "foe",
+"seen": 33
+},
+"2263": {
+"skill": "汪汪出击",
+"use": "none",
+"seen": 16
+},
+"2267": {
+"skill": "跟我学",
+"use": "foe",
+"seen": 10
+},
+"2271": {
+"skill": "挥斩",
+"use": "foe",
+"seen": 2034
+},
+"2273": {
+"skill": "坚不可破",
+"use": "foe",
+"seen": 1774
+},
+"2281": {
+"skill": "咒锥",
+"use": "foe",
+"seen": 37
+},
+"2283": {
+"skill": "草人替身",
+"use": "foe",
+"seen": 16
+},
+"2301": {
+"skill": "投石",
+"use": "foe",
+"seen": 35
+},
+"2303": {
+"skill": "石像冲击",
+"use": "foe",
+"seen": 26
+},
+"2321": {
+"skill": "钱响叮当",
+"use": "foe",
+"seen": 13
+},
+"2323": {
+"skill": "钱即正义",
+"use": "foe",
+"seen": 12
+},
+"2331": {
+"skill": "棺击",
+"use": "foe",
+"seen": 22
+},
+"2332": {
+"skill": "不弃",
+"use": "foe",
+"seen": 13
+},
+"2333": {
+"skill": "死而复生",
+"use": "none",
+"seen": 3
+},
+"2341": {
+"skill": "水花弹",
+"use": "foe",
+"seen": 219
+},
+"2343": {
+"skill": "涓流",
+"use": "ally",
+"seen": 158
+},
+"2361": {
+"skill": "竹管投掷",
+"use": "foe",
+"seen": 37
+},
+"2362": {
+"skill": "竹之护",
+"use": "self",
+"seen": 37
+},
+"2363": {
+"skill": "爆轰炮",
+"use": "foe",
+"seen": 22
+},
+"2371": {
+"skill": "谁还不听话",
+"use": "foe",
+"seen": 96
+},
+"2372": {
+"skill": "兔子舞",
+"use": "ally",
+"seen": 81
+},
+"2373": {
+"skill": "幸运套环",
+"use": "foe",
+"seen": 67
+},
+"2381": {
+"skill": "吸取",
+"use": "foe",
+"seen": 690
+},
+"2383": {
+"skill": "治愈之光",
+"use": "ally",
+"seen": 541
+},
+"2411": {
+"skill": "香气袭人",
+"use": "foe",
+"seen": 202
+},
+"2413": {
+"skill": "祈愿之舞",
+"use": "ally",
+"seen": 177
+},
+"2421": {
+"skill": "傀儡·出击",
+"use": "foe",
+"seen": 8
+},
+"2423": {
+"skill": "傀儡·爆发",
+"use": "foe",
+"seen": 4
+},
+"2431": {
+"skill": "碎岩",
+"use": "foe",
+"seen": 249
+},
+"2433": {
+"skill": "崩山",
+"use": "foe",
+"seen": 183
+},
+"2471": {
+"skill": "水龙卷",
+"use": "foe",
+"seen": 2
+},
+"2473": {
+"skill": "巨浪",
+"use": "foe",
+"seen": 2
+},
+"2501": {
+"skill": "出千",
+"use": "foe",
+"seen": 189
+},
+"2503": {
+"skill": "岭上开花",
+"use": "foe",
+"seen": 169
+},
+"2521": {
+"skill": "凤火",
+"use": "foe",
+"seen": 27
+},
+"2523": {
+"skill": "凤凰业火",
+"use": "foe",
+"seen": 23
+},
+"2531": {
+"skill": "血袭",
+"use": "foe",
+"seen": 65
+},
+"2533": {
+"skill": "鲜血之拥",
+"use": "foe",
+"seen": 47
+},
+"2541": {
+"skill": "风刃",
+"use": "foe",
+"seen": 21
+},
+"2543": {
+"skill": "狂风刃卷",
+"use": "foe",
+"seen": 9
+},
+"2551": {
+"skill": "鬼面",
+"use": "foe",
+"seen": 492
+},
+"2553": {
+"skill": "怨魂重压",
+"use": "foe",
+"seen": 376
+},
+"2561": {
+"skill": "惊弦",
+"use": "foe",
+"seen": 589
+},
+"2562": {
+"skill": "余音",
+"use": "ally_not_self",
+"seen": 519
+},
+"2563": {
+"skill": "疯魔琴心",
+"use": "foe",
+"seen": 467
+},
+"2571": {
+"skill": "入眠",
+"use": "foe",
+"seen": 243
+},
+"2573": {
+"skill": "食梦者",
+"use": "foe",
+"seen": 183
+},
+"2591": {
+"skill": "森之力",
+"use": "foe",
+"seen": 26
+},
+"2593": {
+"skill": "鹿角冲撞",
+"use": "foe",
+"seen": 16
+},
+"2601": {
+"skill": "蛇行击",
+"use": "foe",
+"seen": 95
+},
+"2603": {
+"skill": "焚身之火",
+"use": "foe",
+"seen": 58
+},
+"2611": {
+"skill": "胖揍",
+"use": "foe",
+"seen": 237
+},
+"2613": {
+"skill": "兄弟之绊",
+"use": "ally",
+"seen": 172
+},
+"2621": {
+"skill": "伞剑",
+"use": "foe",
+"seen": 9
+},
+"2623": {
+"skill": "天翔鹤斩",
+"use": "foe",
+"seen": 4
+},
+"2631": {
+"skill": "意外袭击",
+"use": "foe",
+"seen": 23
+},
+"2633": {
+"skill": "歉意",
+"use": "foe",
+"seen": 17
+},
+"2641": {
+"skill": "文射",
+"use": "foe",
+"seen": 13
+},
+"2643": {
+"skill": "无我",
+"use": "foe",
+"seen": 5
+},
+"2651": {
+"skill": "黑焰",
+"use": "foe",
+"seen": 4
+},
+"2653": {
+"skill": "地狱之手",
+"use": "foe",
+"seen": 2
+},
+"2661": {
+"skill": "幽光",
+"use": "foe",
+"seen": 5
+},
+"2663": {
+"skill": "吸魂灯",
+"use": "foe",
+"seen": 3
+},
+"2671": {
+"skill": "樱落",
+"use": "foe",
+"seen": 8
+},
+"2672": {
+"skill": "复苏",
+"use": "self",
+"seen": 5
+},
+"2673": {
+"skill": "樱吹雪",
+"use": "foe",
+"seen": 4
+},
+"2681": {
+"skill": "赐福",
+"use": "foe",
+"seen": 150
+},
+"2683": {
+"skill": "鲤鱼旗",
+"use": "none",
+"seen": 50
+},
+"2711": {
+"skill": "鬼之假面",
+"use": "foe",
+"seen": 552
+},
+"2713": {
+"skill": "鬼袭",
+"use": "foe",
+"seen": 306
+},
+"2721": {
+"skill": "风符·破",
+"use": "foe",
+"seen": 3
+},
+"2722": {
+"skill": "风符·护",
+"use": "ally",
+"seen": 1
+},
+"2723": {
+"skill": "风神之佑",
+"use": "ally",
+"seen": 2
+},
+"2731": {
+"skill": "摩诃",
+"use": "foe",
+"seen": 4
+},
+"2741": {
+"skill": "火风车",
+"use": "foe",
+"seen": 56
+},
+"2743": {
+"skill": "恶戏之火",
+"use": "any",
+"seen": 42
+},
+"2751": {
+"skill": "笛中剑",
+"use": "foe",
+"seen": 25
+},
+"2753": {
+"skill": "竹语",
+"use": "ally",
+"seen": 10
+},
+"2761": {
+"skill": "屠戮",
+"use": "foe",
+"seen": 13
+},
+"2763": {
+"skill": "黄泉之海",
+"use": "foe",
+"seen": 12
+},
+"2771": {
+"skill": "罪罚·黑",
+"use": "foe",
+"seen": 1078
+},
+"2772": {
+"skill": "魂之怒火",
+"use": "self",
+"seen": 94
+},
+"2773": {
+"skill": "连斩",
+"use": "foe",
+"seen": 825
+},
+"2781": {
+"skill": "罪罚·白",
+"use": "foe",
+"seen": 36
+},
+"2783": {
+"skill": "招魂",
+"use": "foe",
+"seen": 21
+},
+"2791": {
+"skill": "归鸟",
+"use": "foe",
+"seen": 47
+},
+"2793": {
+"skill": "花鸟相闻",
+"use": "ally",
+"seen": 39
+},
+"2801": {
+"skill": "蓬莱玉枝",
+"use": "foe",
+"seen": 626
+},
+"2803": {
+"skill": "龙首之玉",
+"use": "ally",
+"seen": 573
+},
+"2811": {
+"skill": "蹂躏",
+"use": "foe",
+"seen": 1
+},
+"2813": {
+"skill": "烟之鬼",
+"use": "foe",
+"seen": 1
+},
+"2831": {
+"skill": "星轨",
+"use": "foe",
+"seen": 9
+},
+"2832": {
+"skill": "星辰之境",
+"use": "foe",
+"seen": 6
+},
+"2833": {
+"skill": "天罚·星",
+"use": "foe",
+"seen": 5
+},
+"2835": {
+"skill": "天罚·月",
+"use": "foe",
+"seen": 7
+},
+"2851": {
+"skill": "鸩羽",
+"use": "foe",
+"seen": 9
+},
+"2852": {
+"skill": "毒之华",
+"use": "foe",
+"seen": 6
+},
+"2853": {
+"skill": "毒蚀",
+"use": "foe",
+"seen": 5
+},
+"2861": {
+"skill": "风之舞",
+"use": "foe",
+"seen": 9
+},
+"2863": {
+"skill": "千羽风之舞",
+"use": "foe",
+"seen": 8
+},
+"2871": {
+"skill": "流光",
+"use": "foe",
+"seen": 1020
+},
+"2873": {
+"skill": "回梦",
+"use": "ally",
+"seen": 447
+},
+"2881": {
+"skill": "死亡之花",
+"use": "foe",
+"seen": 59
+},
+"2883": {
+"skill": "血之花海",
+"use": "foe",
+"seen": 41
+},
+"2891": {
+"skill": "萌动",
+"use": "foe",
+"seen": 15
+},
+"2893": {
+"skill": "守护之心",
+"use": "ally",
+"seen": 6
+},
+"2901": {
+"skill": "松果一击",
+"use": "foe",
+"seen": 7
+},
+"2903": {
+"skill": "怒气",
+"use": "foe",
+"seen": 3
+},
+"2911": {
+"skill": "墨染",
+"use": "foe",
+"seen": 14
+},
+"2912": {
+"skill": "云游",
+"use": "ally",
+"seen": 11
+},
+"2913": {
+"skill": "万象之书",
+"use": "foe",
+"seen": 11
+},
+"2931": {
+"skill": "瞳炎",
+"use": "foe",
+"seen": 706
+},
+"2933": {
+"skill": "诅咒之眼",
+"use": "foe",
+"seen": 501
+},
+"2934": {
+"skill": "邪光",
+"use": "self",
+"seen": 445,
+"stand_in": true,
+"order": 1
+},
+"2935": {
+"skill": "邪光",
+"use": "self",
+"seen": 247,
+"stand_in": true,
+"order": 2
+},
+"2936": {
+"skill": "邪光",
+"use": "self",
+"seen": 14,
+"stand_in": true,
+"order": 3
+},
+"2941": {
+"skill": "弥弥切丸",
+"use": "foe",
+"seen": 11
+},
+"2943": {
+"skill": "百鬼夜行",
+"use": "foe",
+"seen": 7
+},
+"2951": {
+"skill": "邀月",
+"use": "foe",
+"seen": 15
+},
+"2953": {
+"skill": "清辉月华",
+"use": "ally",
+"seen": 14
+},
+"2961": {
+"skill": "风",
+"use": "foe",
+"seen": 9
+},
+"2963": {
+"skill": "斩",
+"use": "foe",
+"seen": 8
+},
+"2971": {
+"skill": "阳炎",
+"use": "foe",
+"seen": 1448
+},
+"2973": {
+"skill": "滋养",
+"use": "self",
+"seen": 1099
+},
+"2981": {
+"skill": "干扰投掷",
+"use": "foe",
+"seen": 197
+},
+"2983": {
+"skill": "温柔的守护",
+"use": "ally",
+"seen": 177
+},
+"3001": {
+"skill": "灵击",
+"use": "foe",
+"seen": 3
+},
+"3002": {
+"skill": "狐火",
+"use": "foe",
+"seen": 2
+},
+"3003": {
+"skill": "堕天",
+"use": "foe",
+"seen": 2
+},
+"3011": {
+"skill": "降魔杖",
+"use": "foe",
+"seen": 76
+},
+"3013": {
+"skill": "禅意",
+"use": "self",
+"seen": 55
+},
+"3021": {
+"skill": "绵里藏针",
+"use": "foe",
+"seen": 14
+},
+"3022": {
+"skill": "丝缕相连",
+"use": "foe",
+"seen": 11
+},
+"3023": {
+"skill": "穿针引线",
+"use": "foe",
+"seen": 9
+},
+"3041": {
+"skill": "一矢",
+"use": "foe",
+"seen": 66
+},
+"3042": {
+"skill": "狐狩界",
+"use": "ally",
+"seen": 48
+},
+"3043": {
+"skill": "燃爆·破魔箭",
+"use": "foe",
+"seen": 48
+},
+"3061": {
+"skill": "虫之舞",
+"use": "foe",
+"seen": 102
+},
+"3063": {
+"skill": "虫之护",
+"use": "ally",
+"seen": 71
+},
+"3071": {
+"skill": "猫猫召来",
+"use": "foe",
+"seen": 15
+},
+"3072": {
+"skill": "猫合战",
+"use": "self",
+"seen": 9
+},
+"3073": {
+"skill": "猫猫乱斗",
+"use": "foe",
+"seen": 9
+},
+"3091": {
+"skill": "蛇卒·毒牙",
+"use": "foe",
+"seen": 2
+},
+"3093": {
+"skill": "蛇卒·狂暴",
+"use": "foe",
+"seen": 1
+},
+"3101": {
+"skill": "兔狱卒·叱责",
+"use": "foe",
+"seen": 111
+},
+"3103": {
+"skill": "蜜桃·地狱偶像",
+"use": "ally",
+"seen": 96
+},
+"3111": {
+"skill": "注灵",
+"use": "foe",
+"seen": 116
+},
+"3113": {
+"skill": "禁断之面",
+"use": "any",
+"seen": 87
+},
+"3121": {
+"skill": "鬼斩",
+"use": "foe",
+"seen": 34
+},
+"3123": {
+"skill": "鬼影闪",
+"use": "foe",
+"seen": 26
+},
+"3131": {
+"skill": "风之伤",
+"use": "foe",
+"seen": 1
+},
+"3133": {
+"skill": "铁碎牙",
+"use": "foe",
+"seen": 1
+},
+"3151": {
+"skill": "风缠",
+"use": "foe",
+"seen": 5
+},
+"3153": {
+"skill": "羽刃之风",
+"use": "foe",
+"seen": 1
+},
+"3161": {
+"skill": "炎影",
+"use": "foe",
+"seen": 522
+},
+"3163": {
+"skill": "梦山狐影",
+"use": "ally",
+"seen": 375
+},
+"3171": {
+"skill": "神木",
+"use": "foe",
+"seen": 19
+},
+"3173": {
+"skill": "祸根",
+"use": "foe",
+"seen": 12
+},
+"3181": {
+"skill": "吐丝",
+"use": "foe",
+"seen": 14
+},
+"3183": {
+"skill": "虫之毒",
+"use": "foe",
+"seen": 12
+},
+"3201": {
+"skill": "缠击",
+"use": "foe",
+"seen": 19
+},
+"3202": {
+"skill": "雪织",
+"use": "foe",
+"seen": 17
+},
+"3203": {
+"skill": "绯夜散华",
+"use": "foe",
+"seen": 15
+},
+"3211": {
+"skill": "葬仪",
+"use": "foe",
+"seen": 8
+},
+"3212": {
+"skill": "离魂",
+"use": "foe",
+"seen": 6
+},
+"3213": {
+"skill": "荼蘼盛放之棺",
+"use": "self",
+"seen": 6
+},
+"3221": {
+"skill": "鬼爪",
+"use": "foe",
+"seen": 15
+},
+"3223": {
+"skill": "炼狱之门",
+"use": "foe",
+"seen": 11
+},
+"3231": {
+"skill": "扔石头",
+"use": "foe",
+"seen": 89
+},
+"3233": {
+"skill": "再会之音",
+"use": "self",
+"seen": 86
+},
+"3241": {
+"skill": "水袭",
+"use": "foe",
+"seen": 568
+},
+"3242": {
+"skill": "齿甲",
+"use": "ally",
+"seen": 451
+},
+"3243": {
+"skill": "体甲",
+"use": "ally",
+"seen": 451
+},
+"3251": {
+"skill": "魂魄碎裂",
+"use": "foe",
+"seen": 461
+},
+"3252": {
+"skill": "不洁之力",
+"use": "ally_not_self",
+"seen": 237
+},
+"3253": {
+"skill": "神念之影",
+"use": "foe",
+"seen": 351
+},
+"3254": {
+"skill": "神愤之炎",
+"use": "foe",
+"seen": 5
+},
+"3255": {
+"skill": "八岐之影",
+"use": "ally_not_self",
+"seen": 13
+},
+"3256": {
+"skill": "毒液",
+"use": "foe",
+"seen": 251
+},
+"3261": {
+"skill": "狐铃",
+"use": "foe",
+"seen": 197
+},
+"3262": {
+"skill": "狐狩·日曜界",
+"use": "self",
+"seen": 137
+},
+"3263": {
+"skill": "狐狩·月影界",
+"use": "self",
+"seen": 137
+},
+"3271": {
+"skill": "风符·灭",
+"use": "foe",
+"seen": 44
+},
+"3272": {
+"skill": "风符·守",
+"use": "ally",
+"seen": 37
+},
+"3273": {
+"skill": "风止·苍龙坠",
+"use": "foe",
+"seen": 30
+},
+"3281": {
+"skill": "炎刃",
+"use": "foe",
+"seen": 15
+},
+"3283": {
+"skill": "赤影一瞬",
+"use": "foe",
+"seen": 8
+},
+"3301": {
+"skill": "初舞",
+"use": "foe",
+"seen": 1538
+},
+"3302": {
+"skill": "离影",
+"use": "self",
+"seen": 265
+},
+"3303": {
+"skill": "星火满天",
+"use": "ally",
+"seen": 1285
+},
+"3304": {
+"skill": "终舞",
+"use": "foe",
+"seen": 900
+},
+"3306": {
+"skill": "烬染不夜",
+"use": "foe",
+"seen": 766
+},
+"3311": {
+"skill": "恨返",
+"use": "foe",
+"seen": 40
+},
+"3312": {
+"skill": "积重难返",
+"use": "self",
+"seen": 25
+},
+"3313": {
+"skill": "予愿必还",
+"use": "foe",
+"seen": 27
+},
+"3316": {
+"skill": "怨恨袪除",
+"use": "self",
+"seen": 20
+},
+"3321": {
+"skill": "鲸骨·驻",
+"use": "foe",
+"seen": 327
+},
+"3323": {
+"skill": "鱼鳞之备",
+"use": "ally",
+"seen": 192
+},
+"3324": {
+"skill": "鲸骨·开",
+"use": "foe",
+"seen": 306
+},
+"3326": {
+"skill": "方圆之备",
+"use": "ally",
+"seen": 253
+},
+"3331": {
+"skill": "麓鸣·轰",
+"use": "foe",
+"seen": 94
+},
+"3333": {
+"skill": "无尽剑狱",
+"use": "foe",
+"seen": 61
+},
+"3334": {
+"skill": "麓鸣·斩",
+"use": "foe",
+"seen": 24
+},
+"3341": {
+"skill": "川息",
+"use": "foe",
+"seen": 590
+},
+"3342": {
+"skill": "川怒",
+"use": "self",
+"seen": 577
+},
+"3343": {
+"skill": "骁浪海作斩",
+"use": "foe",
+"seen": 406
+},
+"3351": {
+"skill": "左钳接右拳",
+"use": "foe",
+"seen": 91
+},
+"3353": {
+"skill": "螺螺锤",
+"use": "foe",
+"seen": 66
+},
+"3372": {
+"skill": "虚化",
+"use": "self",
+"seen": 1
+},
+"3374": {
+"skill": "天锁斩月",
+"use": "foe",
+"seen": 10
+},
+"3375": {
+"skill": "月牙天冲",
+"use": "foe",
+"seen": 9
+},
+"3376": {
+"skill": "最后的月牙天冲",
+"use": "foe",
+"seen": 5
+},
+"3381": {
+"skill": "曜断",
+"use": "foe",
+"seen": 68
+},
+"3391": {
+"skill": "灵冲",
+"use": "foe",
+"seen": 105
+},
+"3393": {
+"skill": "焚天九尾",
+"use": "foe",
+"seen": 65
+},
+"3411": {
+"skill": "焚天",
+"use": "foe",
+"seen": 1265
+},
+"3413": {
+"skill": "天火怒焱",
+"use": "self",
+"seen": 1035
+},
+"3414": {
+"skill": "烈焰焚天",
+"use": "foe",
+"seen": 842
+},
+"3421": {
+"skill": "听咱一言",
+"use": "foe",
+"seen": 1563
+},
+"3423": {
+"skill": "敌在酒碗处！",
+"use": "foe",
+"seen": 787
+},
+"3431": {
+"skill": "无剑",
+"use": "foe",
+"seen": 91
+},
+"3432": {
+"skill": "真剑·韧心",
+"use": "foe",
+"seen": 88
+},
+"3433": {
+"skill": "天剑·断恶斩",
+"use": "foe",
+"seen": 34
+},
+"3434": {
+"skill": "天剑·断恶斩",
+"use": "foe",
+"seen": 38
+},
+"3441": {
+"skill": "昙无",
+"use": "foe",
+"seen": 36
+},
+"3442": {
+"skill": "昭回",
+"use": "self",
+"seen": 36
+},
+"3443": {
+"skill": "苦海浮生",
+"use": "ally",
+"seen": 20
+},
+"3444": {
+"skill": "落影",
+"use": "foe",
+"seen": 7
+},
+"3445": {
+"skill": "斗转",
+"use": "self",
+"seen": 7
+},
+"3446": {
+"skill": "云岸净空",
+"use": "foe",
+"seen": 2
+},
+"3451": {
+"skill": "降诛",
+"use": "foe",
+"seen": 1105
+},
+"3453": {
+"skill": "修罗骸锁",
+"use": "foe",
+"seen": 813
+},
+"3461": {
+"skill": "川流",
+"use": "foe",
+"seen": 329
+},
+"3463": {
+"skill": "灵鱼抱蕊",
+"use": "foe",
+"seen": 243
+},
+"3471": {
+"skill": "月下花",
+"use": "foe",
+"seen": 101
+},
+"3473": {
+"skill": "神赐良缘",
+"use": "ally",
+"seen": 80
+},
+"3481": {
+"skill": "浮光",
+"use": "foe",
+"seen": 11
+},
+"3483": {
+"skill": "告死暝灯",
+"use": "foe",
+"seen": 4
+},
+"3511": {
+"skill": "逐影",
+"use": "foe",
+"seen": 2
+},
+"3512": {
+"skill": "麓魂·极",
+"use": "foe",
+"seen": 2
+},
+"3513": {
+"skill": "万羽浪行",
+"use": "foe",
+"seen": 2
+},
+"3541": {
+"skill": "墨风",
+"use": "foe",
+"seen": 16
+},
+"3543": {
+"skill": "墨影剑光",
+"use": "foe",
+"seen": 10
+},
+"3551": {
+"skill": "麓影·蚀",
+"use": "foe",
+"seen": 382
+},
+"3552": {
+"skill": "铭海之主",
+"use": "ally",
+"seen": 377
+},
+"3553": {
+"skill": "断末无铭",
+"use": "foe",
+"seen": 319
+},
+"3561": {
+"skill": "千汐",
+"use": "foe",
+"seen": 687
+},
+"3562": {
+"skill": "汐梦",
+"use": "foe",
+"seen": 532
+},
+"3563": {
+"skill": "海潮入梦",
+"use": "none",
+"seen": 196
+},
+"3564": {
+"skill": "永生之汐",
+"use": "ally_not_self",
+"seen": 362
+},
+"3571": {
+"skill": "疾",
+"use": "foe",
+"seen": 32
+},
+"3573": {
+"skill": "岚",
+"use": "foe",
+"seen": 17
+},
+"3581": {
+"skill": "落溟",
+"use": "foe",
+"seen": 2106
+},
+"3582": {
+"skill": "赤色凋零",
+"use": "foe",
+"seen": 848
+},
+"3583": {
+"skill": "殛尽黄泉",
+"use": "foe",
+"seen": 1674
+},
+"3585": {
+"skill": "花烬",
+"use": "ally",
+"seen": 8300,
+"extra_button": true
+},
+"3591": {
+"skill": "壹之型·水面斩击",
+"use": "foe",
+"seen": 24
+},
+"3593": {
+"skill": "叁之型·流流舞",
+"use": "foe",
+"seen": 13
+},
+"3601": {
+"skill": "腿踢",
+"use": "foe",
+"seen": 63
+},
+"3602": {
+"skill": "血鬼术·爆血",
+"use": "ally_not_self",
+"seen": 63
+},
+"3603": {
+"skill": "鬼化",
+"use": "self",
+"seen": 55
+},
+"3604": {
+"skill": "拳打腿踢",
+"use": "foe",
+"seen": 2
+},
+"3611": {
+"skill": "脏兮兮",
+"use": "foe",
+"seen": 38
+},
+"3613": {
+"skill": "一篓打尽",
+"use": "foe",
+"seen": 25
+},
+"3621": {
+"skill": "玉响",
+"use": "foe",
+"seen": 420
+},
+"3622": {
+"skill": "息吹",
+"use": "ally_not_self",
+"seen": 78
+},
+"3623": {
+"skill": "永冬",
+"use": "foe",
+"seen": 270
+},
+"3631": {
+"skill": "天诛",
+"use": "foe",
+"seen": 57
+},
+"3632": {
+"skill": "无垢莲华",
+"use": "foe",
+"seen": 46
+},
+"3633": {
+"skill": "刹那莲华绽放",
+"use": "foe",
+"seen": 39
+},
+"3641": {
+"skill": "红莲诛灭",
+"use": "foe",
+"seen": 302
+},
+"3643": {
+"skill": "炼狱虐杀",
+"use": "foe",
+"seen": 242
+},
+"3651": {
+"skill": "雀啄",
+"use": "foe",
+"seen": 298
+},
+"3652": {
+"skill": "附身",
+"use": "ally_not_self",
+"seen": 252
+},
+"3653": {
+"skill": "腐化",
+"use": "ally_not_self",
+"seen": 192
+},
+"3661": {
+"skill": "存湮",
+"use": "foe",
+"seen": 110
+},
+"3662": {
+"skill": "表里之相",
+"use": "ally",
+"seen": 26
+},
+"3663": {
+"skill": "梦虚空境",
+"use": "foe",
+"seen": 69
+},
+"3664": {
+"skill": "轮回一息",
+"use": "foe",
+"seen": 13
+},
+"3671": {
+"skill": "寒梅裁雪",
+"use": "foe",
+"seen": 9
+},
+"3673": {
+"skill": "绘梦浮生",
+"use": "foe",
+"seen": 6
+},
+"3674": {
+"skill": "繁花坠露",
+"use": "ally_not_self",
+"seen": 2
+},
+"3681": {
+"skill": "融芯化火",
+"use": "foe",
+"seen": 11
+},
+"3683": {
+"skill": "一物一心",
+"use": "ally_not_self",
+"seen": 7
+},
+"3691": {
+"skill": "开锅",
+"use": "foe",
+"seen": 33
+},
+"3693": {
+"skill": "梦想料理",
+"use": "ally_not_self",
+"seen": 23
+},
+"3701": {
+"skill": "寻味飞扑",
+"use": "foe",
+"seen": 9
+},
+"3702": {
+"skill": "蓄食待发",
+"use": "self",
+"seen": 6
+},
+"3703": {
+"skill": "胃口大开",
+"use": "foe",
+"seen": 3
+},
+"3711": {
+"skill": "花纸散",
+"use": "foe",
+"seen": 7
+},
+"3714": {
+"skill": "你是坏人",
+"use": "foe",
+"seen": 5
+},
+"3715": {
+"skill": "别再追我啦",
+"use": "foe",
+"seen": 2
+},
+"3716": {
+"skill": "快躲起来",
+"use": "ally",
+"seen": 2
+},
+"3721": {
+"skill": "琉璃光",
+"use": "foe",
+"seen": 2238
+},
+"3722": {
+"skill": "愿满夜",
+"use": "ally",
+"seen": 2214
+},
+"3723": {
+"skill": "寂光映月",
+"use": "foe",
+"seen": 2184
+},
+"3731": {
+"skill": "赤子",
+"use": "foe",
+"seen": 22
+},
+"3733": {
+"skill": "七夜秘仪",
+"use": "foe",
+"seen": 11
+},
+"3771": {
+"skill": "忍兔飞踢！",
+"use": "foe",
+"seen": 42
+},
+"3772": {
+"skill": "梦心迷兔阵！",
+"use": "foe",
+"seen": 29
+},
+"3773": {
+"skill": "狩梦之乱舞！",
+"use": "foe",
+"seen": 25
+},
+"3793": {
+"skill": "水宿山行",
+"use": "ally",
+"seen": 423
+},
+"3821": {
+"skill": "波缀",
+"use": "foe",
+"seen": 86
+},
+"3823": {
+"skill": "海心落",
+"use": "ally",
+"seen": 71
+},
+"3831": {
+"skill": "灵魂惩戒",
+"use": "foe",
+"seen": 168
+},
+"3832": {
+"skill": "神堕之力",
+"use": "self",
+"seen": 61
+},
+"3833": {
+"skill": "审判仪式",
+"use": "ally_not_self",
+"seen": 78
+},
+"3834": {
+"skill": "蛇神之噬",
+"use": "self",
+"seen": 1
+},
+"3851": {
+"skill": "亡者裁决",
+"use": "foe",
+"seen": 194
+},
+"3853": {
+"skill": "安魂鬼域",
+"use": "foe",
+"seen": 116
+},
+"3881": {
+"skill": "乌翎",
+"use": "foe",
+"seen": 83
+},
+"3883": {
+"skill": "枫起之舞",
+"use": "ally",
+"seen": 250
+},
+"3884": {
+"skill": "叶刃",
+"use": "foe",
+"seen": 322
+},
+"3891": {
+"skill": "雷霆式",
+"use": "foe",
+"seen": 15
+},
+"3893": {
+"skill": "天雷万象",
+"use": "foe",
+"seen": 7
+},
+"3894": {
+"skill": "天威",
+"use": "foe",
+"seen": 133,
+"extra_button": true
+},
+"3901": {
+"skill": "陨星",
+"use": "foe",
+"seen": 1780
+},
+"3902": {
+"skill": "星罗云布",
+"use": "ally",
+"seen": 1552
+},
+"3903": {
+"skill": "星流霆击",
+"use": "foe",
+"seen": 1389
+},
+"3921": {
+"skill": "四色堇",
+"use": "foe",
+"seen": 18
+},
+"3923": {
+"skill": "弥天叶唳",
+"use": "foe",
+"seen": 13
+},
+"3931": {
+"skill": "水无垠",
+"use": "foe",
+"seen": 12
+},
+"3932": {
+"skill": "心净明",
+"use": "ally_not_self",
+"seen": 10
+},
+"3933": {
+"skill": "万法皆空",
+"use": "ally",
+"seen": 4
+},
+"3941": {
+"skill": "空亡",
+"use": "foe",
+"seen": 37
+},
+"3942": {
+"skill": "虚诞月落",
+"use": "none",
+"seen": 17
+},
+"3943": {
+"skill": "月烬天极",
+"use": "foe",
+"seen": 18
+},
+"3951": {
+"skill": "流明",
+"use": "foe",
+"seen": 365
+},
+"3953": {
+"skill": "飞彩凝辉",
+"use": "ally",
+"seen": 344
+},
+"3971": {
+"skill": "洞爷湖斩击",
+"use": "foe",
+"seen": 378
+},
+"3973": {
+"skill": "银白之魂",
+"use": "foe",
+"seen": 249
+},
+"3991": {
+"skill": "言动",
+"use": "foe",
+"seen": 442
+},
+"3993": {
+"skill": "真言奥秘",
+"use": "foe",
+"seen": 191
+},
+"3995": {
+"skill": "诳默",
+"use": "self",
+"seen": 800,
+"stand_in": true,
+"order": 1
+},
+"3996": {
+"skill": "诳默",
+"use": "self",
+"seen": 151,
+"stand_in": true,
+"order": 2
+},
+"3997": {
+"skill": "诳默",
+"use": "self",
+"seen": 3,
+"stand_in": true,
+"order": 3
+},
+"5501": {
+"skill": "流羽风",
+"use": "foe",
+"seen": 2
+},
+"5503": {
+"skill": "迷离之境",
+"use": "foe",
+"seen": 2
+},
+"5521": {
+"skill": "净秽",
+"use": "foe",
+"seen": 58
+},
+"5523": {
+"skill": "正念",
+"use": "none",
+"seen": 38
+},
+"5551": {
+"skill": "流光之箭",
+"use": "foe",
+"seen": 148
+},
+"5553": {
+"skill": "萤光落世",
+"use": "foe",
+"seen": 107
+},
+"5561": {
+"skill": "神光",
+"use": "foe",
+"seen": 107
+},
+"5563": {
+"skill": "神圣裁决",
+"use": "foe",
+"seen": 61
+},
+"5571": {
+"skill": "湮灭",
+"use": "foe",
+"seen": 12
+},
+"5572": {
+"skill": "神赐之吻",
+"use": "ally_not_self",
+"seen": 12
+},
+"5573": {
+"skill": "灭世之舞",
+"use": "foe",
+"seen": 10
+},
+"5611": {
+"skill": "湍刃",
+"use": "foe",
+"seen": 16
+},
+"5612": {
+"skill": "涛泷之佑",
+"use": "self",
+"seen": 11
+},
+"5613": {
+"skill": "泷之决荡",
+"use": "ally_not_self",
+"seen": 11
+},
+"5621": {
+"skill": "汐念",
+"use": "foe",
+"seen": 393
+},
+"5622": {
+"skill": "鲛人歌",
+"use": "ally_not_self",
+"seen": 352
+},
+"5623": {
+"skill": "鲸息洄梦",
+"use": "self",
+"seen": 354
+},
+"5641": {
+"skill": "音符纷飞",
+"use": "foe",
+"seen": 9
+},
+"5642": {
+"skill": "羁绊二重奏",
+"use": "self",
+"seen": 7
+},
+"5643": {
+"skill": "守护定格",
+"use": "ally_not_self",
+"seen": 7
+},
+"5661": {
+"skill": "礼教",
+"use": "foe",
+"seen": 4
+},
+"5663": {
+"skill": "委以重任",
+"use": "ally_not_self",
+"seen": 4
+},
+"5681": {
+"skill": "麓魂·破刃",
+"use": "foe",
+"seen": 263
+},
+"5683": {
+"skill": "麓魂·远征",
+"use": "foe",
+"seen": 212
+},
+"5691": {
+"skill": "探温",
+"use": "foe",
+"seen": 89
+},
+"5693": {
+"skill": "洗筋伐髓",
+"use": "none",
+"seen": 53
+},
+"5711": {
+"skill": "帆流",
+"use": "foe",
+"seen": 15
+},
+"5713": {
+"skill": "猛鲨起浪",
+"use": "ally_not_self",
+"seen": 11
+},
+"5721": {
+"skill": "烟华",
+"use": "foe",
+"seen": 10
+},
+"5722": {
+"skill": "如影  ",
+"use": "self",
+"seen": 10
+},
+"5723": {
+"skill": "夜幕华彩",
+"use": "foe",
+"seen": 8
+},
+"5731": {
+"skill": "龙叱",
+"use": "foe",
+"seen": 520
+},
+"5732": {
+"skill": "龙息之力",
+"use": "self",
+"seen": 289
+},
+"5733": {
+"skill": "飞龙行道",
+"use": "foe",
+"seen": 367
+},
+"5751": {
+"skill": "封阳刀法",
+"use": "foe",
+"seen": 18
+},
+"5752": {
+"skill": "龙韬豹略",
+"use": "self",
+"seen": 41
+},
+"5753": {
+"skill": "望月星河",
+"use": "foe",
+"seen": 15
+},
+"5754": {
+"skill": "封阳刀法·寒雪",
+"use": "foe",
+"seen": 7
+},
+"5755": {
+"skill": "封阳刀法·晴空",
+"use": "foe",
+"seen": 35
+},
+"5756": {
+"skill": "望月星河·雪影",
+"use": "foe",
+"seen": 4
+},
+"5757": {
+"skill": "望月星河·艳阳",
+"use": "foe",
+"seen": 28
+},
+"5761": {
+"skill": "疗愈",
+"use": "ally",
+"seen": 2
+},
+"5763": {
+"skill": "疗愈的药草",
+"use": "self",
+"seen": 2
+},
+"5791": {
+"skill": "浴音而生",
+"use": "foe",
+"seen": 15
+},
+"5793": {
+"skill": "世间之曲",
+"use": "foe",
+"seen": 11
+},
+"5811": {
+"skill": "青短",
+"use": "foe",
+"seen": 498
+},
+"5813": {
+"skill": "五光斩",
+"use": "foe",
+"seen": 261
+},
+"5821": {
+"skill": "管弦奏",
+"use": "foe",
+"seen": 6
+},
+"5823": {
+"skill": "律动巡游",
+"use": "ally",
+"seen": 5
+},
+"5841": {
+"skill": "岁痕之断",
+"use": "foe",
+"seen": 38
+},
+"5842": {
+"skill": "曜时之旅",
+"use": "self",
+"seen": 25
+},
+"5843": {
+"skill": "烬时之斩",
+"use": "foe",
+"seen": 24
+},
+"5851": {
+"skill": "骸袭",
+"use": "foe",
+"seen": 9
+},
+"5852": {
+"skill": "花吻烈魂",
+"use": "ally",
+"seen": 9
+},
+"5853": {
+"skill": "黄泉战旗",
+"use": "foe",
+"seen": 9
+},
+"5871": {
+"skill": "疾风",
+"use": "foe",
+"seen": 7
+},
+"5873": {
+"skill": "火焰",
+"use": "foe",
+"seen": 1
+},
+"5881": {
+"skill": "火神招来",
+"use": "foe",
+"seen": 65
+},
+"5883": {
+"skill": "雷帝招来",
+"use": "foe",
+"seen": 63
+},
+"5921": {
+"skill": "凌空一击",
+"use": "foe",
+"seen": 41
+},
+"5922": {
+"skill": "时隙轮转",
+"use": "self",
+"seen": 37
+},
+"5923": {
+"skill": "骄阳长明",
+"use": "foe",
+"seen": 22
+},
+"5931": {
+"skill": "锋芒前奏",
+"use": "foe",
+"seen": 135
+},
+"5932": {
+"skill": "霞光小调",
+"use": "foe",
+"seen": 121
+},
+"5933": {
+"skill": "午夜猎歌",
+"use": "foe",
+"seen": 74
+},
+"5941": {
+"skill": "摇铃",
+"use": "foe",
+"seen": 31
+},
+"5942": {
+"skill": "灵梦",
+"use": "self",
+"seen": 28
+},
+"5943": {
+"skill": "梦引之声",
+"use": "ally",
+"seen": 25
+},
+"5961": {
+"skill": "捕梦",
+"use": "foe",
+"seen": 119
+},
+"5963": {
+"skill": "美梦赐予",
+"use": "ally_not_self",
+"seen": 119
+},
+"5981": {
+"skill": "回春舞",
+"use": "foe",
+"seen": 1
+},
+"6001": {
+"skill": "是身如幻",
+"use": "foe",
+"seen": 23
+},
+"6002": {
+"skill": "爱见舍离",
+"use": "foe",
+"seen": 21
+},
+"6003": {
+"skill": "寂灭现前",
+"use": "any",
+"seen": 15
+},
+"6011": {
+"skill": "焰途",
+"use": "foe",
+"seen": 4
+},
+"6013": {
+"skill": "智火长明",
+"use": "ally",
+"seen": 4
+},
+"6021": {
+"skill": "铃刀",
+"use": "foe",
+"seen": 12
+},
+"6022": {
+"skill": "焚心照夜",
+"use": "ally_not_self",
+"seen": 10
+},
+"6023": {
+"skill": "与我燎原",
+"use": "ally_not_self",
+"seen": 6
+},
+"6024": {
+"skill": "天火破妄",
+"use": "foe",
+"seen": 2
+},
+"6031": {
+"skill": "震拳",
+"use": "foe",
+"seen": 3
+},
+"6032": {
+"skill": "戒·定·慧",
+"use": "self",
+"seen": 3
+},
+"6033": {
+"skill": "撼天伏魔棍",
+"use": "foe",
+"seen": 2
+},
+"6041": {
+"skill": "当骰一击",
+"use": "foe",
+"seen": 843
+},
+"6042": {
+"skill": "时也运也",
+"use": "foe",
+"seen": 674
+},
+"6043": {
+"skill": "狐影戏法",
+"use": "foe",
+"seen": 594
+},
+"6051": {
+"skill": "扬音",
+"use": "foe",
+"seen": 16
+},
+"6053": {
+"skill": "天依万象",
+"use": "ally",
+"seen": 12
+},
+"6081": {
+"skill": "叩岩",
+"use": "foe",
+"seen": 636
+},
+"6082": {
+"skill": "磐长纪",
+"use": "any",
+"seen": 620
+},
+"6083": {
+"skill": "永恒回响",
+"use": "foe",
+"seen": 411
+},
+"6111": {
+"skill": "劲羽",
+"use": "foe",
+"seen": 294
+},
+"6112": {
+"skill": "心羽之佑",
+"use": "self",
+"seen": 286
+},
+"6113": {
+"skill": "万风钧落",
+"use": "foe",
+"seen": 186
+},
+"6121": {
+"skill": "祸兆",
+"use": "foe",
+"seen": 657
+},
+"6122": {
+"skill": "祸茧结成",
+"use": "ally_not_self",
+"seen": 322
+},
+"6123": {
+"skill": "祸身示现",
+"use": "foe",
+"seen": 551
+},
+"6131": {
+"skill": "刻界牌",
+"use": "foe",
+"seen": 123
+},
+"6132": {
+"skill": "心界",
+"use": "foe",
+"seen": 81
+},
+"6133": {
+"skill": "无界拓印",
+"use": "foe",
+"seen": 95
+},
+"33831": {
+"skill": "残阳无影·侵掠",
+"use": "foe",
+"seen": 41
+},
+"33843": {
+"skill": "胧月无眠·风疾",
+"use": "foe",
+"seen": 5
+},
+"35910": {
+"skill": "拾之型·生生流转",
+"use": "foe",
+"seen": 13
+},
+"37131": {
+"skill": "你是坏人",
+"use": "self",
+"seen": 3
+},
+"37132": {
+"skill": "别再追我啦",
+"use": "self",
+"seen": 2
+},
+"37133": {
+"skill": "快躲起来",
+"use": "self",
+"seen": 2
+},
+"37911": {
+"skill": "重峦·云",
+"use": "foe",
+"seen": 57
+},
+"37912": {
+"skill": "重峦·山",
+"use": "foe",
+"seen": 42
+},
+"37913": {
+"skill": "重峦·岿",
+"use": "foe",
+"seen": 509
+},
+"39221": {
+"skill": "四时一隅·春",
+"use": "ally",
+"seen": 13
+},
+"39222": {
+"skill": "四时一隅·夏",
+"use": "ally",
+"seen": 13
+},
+"39223": {
+"skill": "四时一隅·秋",
+"use": "ally",
+"seen": 13
+},
+"39224": {
+"skill": "四时一隅·冬",
+"use": "ally",
+"seen": 13
+},
+"35724": {
+"skill": "迅·庇羽",
+"use": "ally",
+"seen": 460,
+"window": "extra"
+},
+"35725": {
+"skill": "迅·猎目",
+"use": "foe",
+"seen": 460,
+"window": "extra"
+},
+"35726": {
+"skill": "迅·击空",
+"use": "foe",
+"seen": 316,
+"window": "extra"
+},
+"37331": {
+"skill": "一之楔·止息",
+"use": "none",
+"seen": 175,
+"window": "extra_curse",
+"options": [
+"回合前",
+"回合后"
+]
+},
+"37332": {
+"skill": "二之楔·涸魂",
+"use": "none",
+"seen": 175,
+"window": "extra_curse",
+"options": [
+"回合前",
+"回合后"
+]
+},
+"37333": {
+"skill": "三之楔·竭血",
+"use": "none",
+"seen": 175,
+"window": "extra_curse",
+"options": [
+"回合前",
+"回合后"
+]
+},
+"37334": {
+"skill": "四之楔·腐髓",
+"use": "none",
+"seen": 175,
+"window": "extra_curse",
+"options": [
+"回合前",
+"回合后"
+]
+},
+"37335": {
+"skill": "五之楔·颤骨",
+"use": "none",
+"seen": 175,
+"window": "extra_curse",
+"options": [
+"回合前",
+"回合后"
+]
+},
+"37336": {
+"skill": "六之楔·祸心",
+"use": "none",
+"seen": 175,
+"window": "extra_curse",
+"options": [
+"回合前",
+"回合后"
+]
+},
+"37337": {
+"skill": "七之楔·封命",
+"use": "none",
+"seen": 175,
+"window": "extra_curse",
+"options": [
+"回合前",
+"回合后"
+]
+},
+"3383": {
+"skill": "残阳无影",
+"use": "none",
+"seen": 8,
+"window": "extra_moon",
+"options": [
+"侵掠",
+"飞流",
+"风疾",
+"不动"
+]
+},
+"3384": {
+"skill": "胧月无眠",
+"use": "none",
+"seen": 8,
+"window": "extra_moon",
+"options": [
+"侵掠",
+"飞流",
+"风疾",
+"不动"
+]
+},
+"3998": {
+"skill": "诳默",
+"use": "self",
+"seen": 1,
+"stand_in": true,
+"order": 4
+},
+"5976": {
+"skill": "合守",
+"use": "self",
+"seen": 1,
+"extra_button": true
+}
+}

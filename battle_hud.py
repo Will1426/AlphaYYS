@@ -1,13 +1,8 @@
-"""Measure independent, screen-visible PvP HUD elements at the normalized resolution."""
 from functools import lru_cache
-
 import cv2 as cv
 import numpy as np
-
-
-REFEREE_NAME = "裁决鬼王"
-# The current referee has vertical sides and a vertex at twelve and six o'clock.
 _REFEREE_HEX = np.array([[.5,0],[1,.25],[1,.75],[.5,1],[0,.75],[0,.25]])
+
 
 
 def current_referee(frame, ranks):
@@ -46,11 +41,13 @@ def current_referee(frame, ranks):
     return None
 
 
+
 @lru_cache(maxsize=4)
 def circle_edge(radius):
     ring = np.zeros((2*radius+3,2*radius+3),np.float32)
     cv.circle(ring,(radius+1,radius+1),radius,1,1,cv.LINE_8)
     return ring / ring.sum()
+
 
 
 def turn_order(gray):
@@ -79,6 +76,7 @@ def turn_order(gray):
     return [[x,y+32] for x,y in sorted(best,key=lambda p:p[1])]
 
 
+
 def orb_counter(gray, templates):
     scores=[]
     for key,x,y in (("battle_orbs",378,460),("battle_orbs_alt",373,458),
@@ -91,39 +89,3 @@ def orb_counter(gray, templates):
             roi=gray[y-9:min(480,y+h+9),anchor-11:anchor+w+11]
             scores.append(float(cv.matchTemplate(roi,patch,cv.TM_CCOEFF_NORMED).max()))
     return round(max(scores,default=0),3)
-
-
-def health_bands(frame):
-    # Each bar has a narrow coloured fill over a darker border. Retain its visible
-    # extent; a partially filled bar gives no exact unit centre or maximum HP.
-    crop=frame[100:425,160:726]
-    hsv=cv.cvtColor(crop,cv.COLOR_BGR2HSV)
-    masks=[
-        ("red",cv.inRange(hsv,(0,111,77),(9,255,255)) | cv.inRange(hsv,(171,111,77),(179,255,255))),
-        ("gold",cv.inRange(hsv,(14,83,110),(43,255,255))),
-        ("green",cv.inRange(hsv,(45,90,87),(90,255,255))),
-    ]
-    luminance=cv.cvtColor(crop,cv.COLOR_BGR2GRAY)
-    bars=[]
-    kernel=np.ones((1,21),np.uint8)
-    for tint,mask in masks:
-        mask=cv.morphologyEx(mask,cv.MORPH_OPEN,kernel)
-        for x,y,w,h,area in cv.connectedComponentsWithStats(mask)[2][1:]:
-            if not (23<=w<=74 and 2<=h<=8 and area>=w*h*.57 and y+h+3<len(mask)):
-                continue
-            inner=luminance[y:y+h,x+2:x+w-2]
-            border=luminance[y+h:y+h+3,x+2:x+w-2]
-            if float(inner.mean())-float(border.mean()) < 18:
-                continue
-            bars.append([int(x+160),int(y+100),int(w),int(h),tint])
-    return bars
-
-
-def evidence(frame, templates):
-    gray=cv.cvtColor(frame,cv.COLOR_BGR2GRAY)
-    rail=turn_order(gray)
-    orbs=orb_counter(gray,templates)
-    bars=health_bands(frame)
-    spread=(len(bars)>=3 and np.ptp([r[0] for r in bars])>=70 and np.ptp([r[1] for r in bars])>=12)
-    flags={"turn_order":len(rail)>=4,"orbs":orbs>=.78,"health_bars":bool(spread)}
-    return {"visible":flags,"turn_portraits":rail,"orb_score":orbs,"bars":bars}

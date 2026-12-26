@@ -1,13 +1,10 @@
-"""Measure decision-time HUD features in registered 852 x 480 game pixels."""
 from functools import lru_cache
 from pathlib import Path
 import re
-
 import cv2 as cv
 import numpy as np
-
-from battle_hud import turn_order
 from catalog import ROOT
+
 
 
 @lru_cache(maxsize=1)
@@ -21,10 +18,12 @@ def _counter_eight():
         return templates["battle_orbs"]
 
 
+
 @lru_cache(maxsize=1)
 def _number_reader():
     from rapidocr_onnxruntime import RapidOCR
     return RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1).text_rec
+
 
 
 def hud_balance(frame, recognize):
@@ -43,6 +42,7 @@ def hud_balance(frame, recognize):
         # The progress cells need a separate anchor. Do not assume zero progress.
         return {"current": votes[0], "maximum": 8, "progress": None}
     return None
+
 
 
 def read_orbs(frame, recognizer=None):
@@ -92,6 +92,7 @@ def read_orbs(frame, recognizer=None):
     return result
 
 
+
 def wish_crescents(frame, current):
     """Inaba's additional cells follow /8's normal balance. Selected costs turn gold."""
     if type(current) is not int or not 0 <= current <= 8:
@@ -109,54 +110,6 @@ def wish_crescents(frame, current):
     return count
 
 
-def action_order(frame):
-    """Sorted top to bottom. Positions are display coordinates, not speed estimates."""
-    centers = turn_order(cv.cvtColor(frame, cv.COLOR_BGR2GRAY))
-    return [{"x": x, "y": y, "y_norm": round(y / (frame.shape[0]-1), 5)} for x, y in centers]
-
-
-def detect_health_bars(frame):
-    hsv = cv.cvtColor(frame, cv.COLOR_BGR2HSV)
-    masks = {
-        "red": cv.inRange(hsv, (0, 84, 70), (10, 255, 255)) | cv.inRange(hsv, (170, 84, 70), (179, 255, 255)),
-        "gold": cv.inRange(hsv, (13, 58, 83), (44, 255, 255)),
-        "green": cv.inRange(hsv, (45, 85, 66), (89, 255, 255)),
-    }
-    bars = []
-    for color, mask in masks.items():
-        # Limit detection to the battlefield, excluding the rail, portraits and HUD.
-        roi = mask[94:428, 124:725]
-        lines = cv.morphologyEx(roi, cv.MORPH_OPEN, np.ones((1, 9), np.uint8))
-        for x, y, width, height, area in cv.connectedComponentsWithStats(lines)[2][1:]:
-            if 9 <= width <= 72 and 3 <= height <= 7 and area >= .66 * width * height:
-                bars.append((int(x+124), int(y+94), int(width), int(height), color))
-    return bars
-
-
-def _assign(slots, bars):
-    pairs = []
-    for i, slot in enumerate(slots):
-        point = slot.get("bar_xy")
-        if point:
-            sx, sy = point[0]+33, point[1]+36
-        elif slot.get("xy"):
-            sx, sy = slot["xy"]
-        else:
-            continue
-        for j, (x, y, width, height, color) in enumerate(bars):
-            dx, dy = sx-(x+33), sy-(y+36)
-            if abs(dx) <= 22 and abs(dy) <= 20:
-                expected = "enemy" if color == "red" else "ally"
-                if slot.get("side") in ("enemy", "ally") and slot["side"] != expected:
-                    continue
-                pairs.append((dx*dx + dy*dy, i, j))
-    chosen, claimed = {}, set()
-    for distance, i, j in sorted(pairs):
-        if i not in chosen and j not in claimed:
-            chosen[i] = j
-            claimed.add(j)
-    return chosen
-
 
 def _length_reference(bars):
     # Estimate maximum length only with multiple agreeing long HP fills in this
@@ -165,6 +118,7 @@ def _length_reference(bars):
     if len(widths) >= 2 and np.ptp(widths) <= 5:
         return int(round(float(np.median(widths))))
     return None
+
 
 
 def _track_length(frame, x, y, filled, height):
@@ -182,6 +136,7 @@ def _track_length(frame, x, y, filled, height):
         return None
     boundary = int(widths[np.argmax(np.where(valid, edge, -1))])
     return max(boundary, filled)
+
 
 
 def _shield(frame, x, y, height, width):
@@ -234,107 +189,3 @@ def _shield(frame, x, y, height, width):
                 gray[cy+2,2:n].mean()>161 and np.mean(np.abs(np.diff(line[2:n])))<6):
             candidates.append((n,cy-10))
     return max(candidates, default=(None, None))
-
-
-def _slot_record(slot):
-    return {"slot_id": slot.get("slot_id", slot.get("id")), "side": slot.get("side"),
-            "unit": slot.get("unit") or slot.get("name"), "slot_xy": slot.get("xy"),
-            "bar_xy": None, "hp_fill_px": None, "hp_track_px": None, "hp_ratio": None,
-            "white_shield_px": None, "white_shield_ratio": None, "shield_row_offset": None,
-            "track_source": None, "measurement": "unseen_or_occluded"}
-
-
-def _slot_snapshot(frame, slots):
-    candidates = detect_health_bars(frame)
-    matches = _assign(slots, candidates)
-    selected = [candidates[j] for j in matches.values()]
-    full = _length_reference(selected)
-    records = []
-    for i, slot in enumerate(slots):
-        record = _slot_record(slot)
-        if i in matches:
-            x,y,filled,height,color = candidates[matches[i]]
-            record.update(bar_xy=[x,y], hp_fill_px=filled, bar_color=color, measurement="color_run")
-            measured = _track_length(frame, x, y, filled, height)
-            denominator = measured or full
-            if denominator is not None and filled <= denominator+3:
-                shield, offset = _shield(frame, x, y, height, denominator)
-                record.update(hp_track_px=denominator, hp_ratio=round(min(1., filled/denominator), 4),
-                              track_source="visible_endcap" if measured else "same_frame_long_bars_estimate",
-                              white_shield_px=shield, shield_row_offset=offset,
-                              white_shield_ratio=round(shield/denominator, 4) if shield is not None else None)
-        records.append(record)
-    return records
-
-
-def _compare(first, second):
-    """Only confirm individual measurements when two nearby frames agree."""
-    result = []
-    stable_count = 0
-    for a,b in zip(first,second):
-        r = dict(b)
-        stable = (a["bar_xy"] is not None and b["bar_xy"] is not None
-                  and np.linalg.norm(np.subtract(a["bar_xy"], b["bar_xy"])) <= 8
-                  and abs(a["hp_fill_px"]-b["hp_fill_px"]) <= 3)
-        if stable:
-            stable_count += 1
-            r["measurement"] = "stable_color_run"
-        elif r["hp_fill_px"] is not None:
-            r["measurement"] = "unstable_color_run"
-        # Require spatial & temporal agreement before reporting a shield ratio.
-        if not (stable and a["white_shield_px"] is not None and b["white_shield_px"] is not None
-                and abs(a["white_shield_px"]-b["white_shield_px"]) <= 3
-                and abs(a["shield_row_offset"]-b["shield_row_offset"]) <= 2):
-            r.update(white_shield_px=None, white_shield_ratio=None, shield_row_offset=None)
-        result.append(r)
-    return stable_count, result
-
-
-def extract_state(before_frames, settlement_frames, slots, recognizer=None):
-    """Current/settlement features plus timestamps in absolute video seconds.
-
-    Call with normalized BGR samples and only slots from this battle. Unknown
-    names/health/shields are null. The HP ratio uses a visible full-width estimate.
-    """
-    before_frames = sorted(before_frames, key=lambda v:v[0])
-    settlement_frames = sorted(settlement_frames, key=lambda v:v[0])
-    empty = [_slot_record(slot) for slot in slots]
-    pre = {"time_s": None, "orbs": None, "action_order": [], "slots": empty}
-    post = {"time_s": None, "previous_time_s": None, "stable_slots": 0,
-            "stable": False, "slots": empty}
-    if before_frames:
-        t, frame = before_frames[-1]
-        hist = [_slot_snapshot(f, slots) for _, f in before_frames[-2:]]
-        rows = _compare(*hist)[1] if len(hist) == 2 else hist[0]
-        if len(hist) == 1:
-            for row in rows:
-                row.update(white_shield_px=None, white_shield_ratio=None, shield_row_offset=None)
-        orb = read_orbs(frame, recognizer)
-        if orb["current"] is None and len(before_frames) > 1:
-            orb = read_orbs(before_frames[-2][1], recognizer)
-            orb["time_s"] = round(before_frames[-2][0], 3)
-        else:
-            orb["time_s"] = round(t, 3)
-        pre.update(time_s=round(t,3), orbs=orb, action_order=action_order(frame), slots=rows)
-    previous = None
-    best = None
-    for time,frame in settlement_frames:
-        rows = _slot_snapshot(frame, slots)
-        if previous:
-            previous_time, old = previous
-            if .04 <= time-previous_time <= .55:
-                count, checked = _compare(old, rows)
-                visible = sum(a["bar_xy"] is not None or b["bar_xy"] is not None for a,b in zip(old,rows))
-                stable = count >= 1 and count / max(1, visible) >= .7
-                score = (stable, count, visible, time)
-                if best is None or score > best:
-                    best = score
-                    post.update(time_s=round(time,3), previous_time_s=round(previous_time,3),
-                                stable_slots=count, stable=stable, slots=checked)
-        previous = time, rows
-    # Pixel observations remain available when a persistent roster seat cannot be assigned.
-    from decision_unbound_state import supplement
-    observations = supplement(before_frames, settlement_frames, slots)
-    return {"before": pre, "settlement": post, "bar_observations": observations,
-            "coordinates": "normalized 852x480 pixels; action_order.y_norm = y/479 top to bottom",
-            "ratio_basis": "visible bar pixels; see track_source for detected or estimated track length; white shield is a repeated secondary-strip estimate"}

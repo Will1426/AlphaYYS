@@ -1,10 +1,11 @@
-"""Spatially distributed arena movement on registered game frames; no pointer required."""
 import cv2 as cv
 import numpy as np
 
 
+
 def thumbnail(bgr):
     return cv.pyrDown(cv.cvtColor(bgr,cv.COLOR_BGR2GRAY))
+
 
 
 def measure(first, last):
@@ -49,17 +50,3 @@ def measure(first, last):
     local=bool(np.any(np.linalg.norm(dst-src,axis=1)>2*bound))
     kind="field_motion" if magnitude>bound else "local_motion" if local else "stable"
     return {"kind":kind,"support_cells":len(field),"shift_fraction":round(magnitude/float(np.hypot(w,h)),5)}
-
-
-def target_evidence(hits, moving):
-    if not moving:
-        return hits
-    # Camera motion can change raw lengths, tile counts and screen positions.
-    # Two stable ratio readings or localized text may still establish a real impact.
-    kept=[]
-    for hit in hits:
-        signals=[s for s in hit["signals"] if s["registered"] and
-                 (s.get("normalized_bar") or s["type"] in {"number","resist"})]
-        if signals and hit.get("bound") and hit.get("unit"):
-            kept.append({**hit,"signals":signals})
-    return kept

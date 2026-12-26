@@ -1,6 +1,6 @@
-"""Public name checks. Absent art never supplies an identity or cooldown."""
 from collections import defaultdict
 from functools import lru_cache
+
 
 
 @lru_cache(maxsize=1)
@@ -12,6 +12,7 @@ def client_index():
     return dict.fromkeys(map(tuple, data["titles"].tolist())), dict(data["skins"].tolist())
 
 
+
 def portrait_owner(face):
     """Only explicit, uniquely mapped skin keys, never an inference from the model name."""
     aliases = client_index()[1]
@@ -20,16 +21,18 @@ def portrait_owner(face):
     return next(iter(possible)) if len(possible)==1 else None
 
 
+
 @lru_cache(maxsize=1)
 def owners_by_title():
-    from shikigami_registry import registry
+    from duel_book import NAMES, skills_of
     table = defaultdict(set)
-    for name in registry.names:
-        for skill in registry.skills_of(name):
+    for name in NAMES:
+        for skill in skills_of(name):
             table[skill["name"]].add(name)
     for name, title, _, _ in client_index()[0]:
         table[title].add(name)
     return dict(table)
+
 
 
 def compatible_title(owner, title, reported=None):

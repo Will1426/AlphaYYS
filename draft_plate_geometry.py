@@ -1,8 +1,7 @@
-"""Locate vertical paper nameplates in either team's half, then read their glyphs."""
 from dataclasses import dataclass
-
 import cv2 as cv
 import numpy as np
+
 
 
 @dataclass
@@ -33,6 +32,7 @@ class Plate:
             if cells:
                 variants.append(cv.hconcat(cells))
         return variants
+
 
 
 def _text_line(gray, box, side):
@@ -70,6 +70,7 @@ def _text_line(gray, box, side):
     if not np.isfinite(scores[best]):return None
     score,pitch,start,count=float(scores[best]),float(pitch[best]),float(y+first[best]),int(count[best])
     return Plate(side,box,score,pitch,start,count)
+
 
 
 def locate(frame):

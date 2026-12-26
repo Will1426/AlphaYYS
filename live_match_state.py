@@ -1,8 +1,7 @@
-"""Boundaries measured in capture time; zero confirmed cards is a valid draft row."""
-
 DRAFT_GRACE = 4.0
 LOADING_GRACE = 12.0
 BATTLE_GRACE = 2.5
+
 
 
 def visible_stage(scene, count=None, ban=False):
@@ -11,6 +10,7 @@ def visible_stage(scene, count=None, ban=False):
     if scene == "draft" or count is not None or ban:
         return "draft"
     return None
+
 
 
 class MatchPresence:
@@ -63,6 +63,7 @@ class MatchPresence:
         return None
 
 
+
 class DraftRollback:
     """Three uninterrupted opening-row readings following a confirmed multi-card row."""
     def __init__(self, count=None):
@@ -77,6 +78,7 @@ class DraftRollback:
         if count is not None and count >= 2:
             self.had_multiple = True
         return False
+
 
 
 class ClearedScreen:

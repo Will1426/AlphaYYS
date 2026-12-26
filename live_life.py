@@ -1,9 +1,7 @@
-"""Confirm defeat from continuous, independent floor and action-rail observations."""
 from collections import defaultdict
 import numpy as np
-
-
 TEMPORARY_CUES = frozenset(("雷冢","归源术","离殇","雪折","川怒","幻化"))
+
 
 
 class SeatLife:

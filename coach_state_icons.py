@@ -1,23 +1,17 @@
-"""Local atlas reader. Only corroborated observations enter the decision state."""
 from functools import lru_cache
-
 import cv2 as cv
 import numpy as np
-
 from coach_client_index import compatible_title
-
-
-# Narrow allowlist, not a lookup of the first entry in a shared icon group.
 SINGLE = {"status_seal_both":"双封", "status_seal_passive":"被动封印", "status_disarm":"缴械",
           "status_control_guard":"免控", "status_deep_sleep":"深度睡眠", "status_asleep":"沉睡"}
 LINKS = {"status_mirror_guard":("禅心云外镜","万法皆空","神镜庇佑"),
          "status_dream":("神无月","美梦赐予","入梦"),
          "status_serpent_bond":("八岐大蛇","不洁之力","不洁之力"),
          "status_king_guard":("鬼王酒吞童子","天火怒焱","免控")}
-# Shared graphics with more than one possible control type need a named cast.
 CONTROL = {"status_stun":("眩晕","晕眩"),"status_freeze":("冰冻",),"status_sleep":("睡眠",),
            "status_silence":("沉默",),"status_confusion":("混乱",)}
 WANTED = SINGLE.keys() | LINKS.keys() | CONTROL.keys()
+
 
 
 def vectors(cells):
@@ -31,14 +25,17 @@ def vectors(cells):
     return values / np.maximum(np.linalg.norm(values,axis=1,keepdims=True),1.)
 
 
+
 @lru_cache(maxsize=1)
 def atlas():
     from vision_reference import bank, vectors
     if not bank():
         return None
     names = bank()["conditions"].tolist()
-    wanted = np.array([i for i, key in enumerate(names) if key in WANTED])
-    return names, vectors("states"), wanted
+    refs = vectors("states")
+    wanted = np.array([i for i, key in enumerate(names) if key in WANTED], dtype=int)
+    return (names, refs, wanted) if len(wanted) else None
+
 
 
 def locate(frame, seats, bank):
@@ -86,13 +83,13 @@ def locate(frame, seats, bank):
     return output
 
 
+
 @lru_cache(maxsize=256)
 def declared_controls(owner, name):
-    from shikigami_registry import registry
-    if owner not in registry.names:
-        return set()
-    return {effect["status"]["name"] for skill in registry.skills_of(owner) if skill["name"]==name
-            for effect in skill["effects"] if effect.get("status",{}).get("kind")=="control"}
+    from duel_book import lookup
+    row = lookup(owner, name)
+    return set(row.get('controls', ())) if row else set()
+
 
 
 class StatusReader:

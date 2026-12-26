@@ -1,11 +1,8 @@
-"""Compare a live turn portrait to the confirmed pick cards from this match only."""
 from collections import defaultdict
-
 import cv2 as cv
-import numpy as np
-
 from draft_card_rows import card_row
 from match_tracker import rail_face
+
 
 
 class DraftPortraits:

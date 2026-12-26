@@ -1,19 +1,12 @@
-"""Identity evidence from a stationary, disappearing and reappearing waiting portrait.
-
-Only small portrait interiors enter the temporal buffer. A missing disk is
-never a death and a pulse is never, by itself, a command.
-"""
 from collections import Counter, deque
 from functools import lru_cache
 from pathlib import Path
-
 import cv2 as cv
 import numpy as np
-
 from coach_queue import disk, client_faces, local_faces, unique, _RIM, _MASK
 from match_tracker import FLOOR_PICK
-
 CENTRES = (99, 126, 154, 181, 209, 236, 264, 291)
+
 
 
 def rail_crop(frame):
@@ -23,6 +16,7 @@ def rail_crop(frame):
         return None
     region = frame[round(h*62/480):round(h*312/480), round(w*798/852):round(w*843/852), :3]
     return cv.resize(region, (45, 250), interpolation=cv.INTER_AREA)
+
 
 
 @lru_cache(maxsize=1)
@@ -47,6 +41,7 @@ def commander_faces():
     return out
 
 
+
 def side_at(strip, i):
     y = CENTRES[i]-62
     b, g, r = strip[y-15:y+15, 7:37][_RIM].mean(axis=0)
@@ -57,6 +52,7 @@ def side_at(strip, i):
         return "ally"
     if part < .32:
         return "enemy"
+
 
 
 def identify(views, faces, side, row, *, large=False, corroborate=None):
@@ -84,6 +80,7 @@ def identify(views, faces, side, row, *, large=False, corroborate=None):
         seat = next((s for s in row.get("slots", ()) if s["slot"] == key), {})
         if seat.get("unit") in (None, master) and not seat.get("conflict"):
             return key, master
+
 
 
 def _pulses(times, crops):
@@ -125,6 +122,7 @@ def _pulses(times, crops):
                 results.append((i, len(runs), times[hi]))
     if results and len({r[0] for r in results}) == 1:
         return results[-1]
+
 
 
 def release_gap(samples, stamp):
@@ -179,6 +177,7 @@ def release_gap(samples, stamp):
                 continue
             found.append((int(i),float(ts[hi])))
     return found[0] if len(found)==1 else None
+
 
 
 class RailWitness:
